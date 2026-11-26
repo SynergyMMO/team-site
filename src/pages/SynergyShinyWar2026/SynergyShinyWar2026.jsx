@@ -170,18 +170,29 @@ export default function SynergyShinyWar2026() {
                 </div>}
                 <div className={styles.bossStage}>
                   <div className={styles.halo} />
-                  <img
-                    className={styles.bossSprite}
-                    src={getLocalPokemonGif(team.name)}
-                    onError={onGifError(team.name)}
-                    alt={team.name}
-                    width="192"
-                    height="192"
-                  />
+                  <div className={styles.bossFigures}>
+                    <img
+                      className={styles.captainPortrait}
+                      src={team.captainImage}
+                      alt={team.captain}
+                      width="100"
+                      height="150"
+                      loading="lazy"
+                    />
+                    <img
+                      className={styles.bossSprite}
+                      src={getLocalPokemonGif(team.name)}
+                      onError={onGifError(team.name)}
+                      alt={team.name}
+                      width="192"
+                      height="192"
+                    />
+                  </div>
                 </div>
                 <p className={styles.bossLabel}>Legendary boss</p>
                 <h3>{team.name}</h3>
                 <p className={styles.captain}>Captain: {team.captain}</p>
+                <p className={styles.captainQuote}><q>{team.captainQuote}</q></p>
                 <details className={styles.roster}>
                   <summary>Team roster <span>{team.roster.length} {team.roster.length === 1 ? 'player' : 'players'}</span></summary>
                   {team.roster.length ? (

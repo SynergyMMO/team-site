@@ -1,12 +1,12 @@
 {
   "teams": [
-    { "id": "cobalion", "name": "Cobalion", "captain": "Bloom", "players": [] },
-    { "id": "terrakion", "name": "Terrakion", "captain": "Hyper", "players": [] },
-    { "id": "virizion", "name": "Virizion", "captain": "BaldBabyBat", "players": [] }
+    { "id": "cobalion", "name": "Cobalion", "captain": "TimmyTwoTaper", "captainImage": "/images/TimmyTwoTaper.png", "captainQuote": "If you’re going to piss like a puppy stay on the porch and let the big dogs eat.", "players": [] },
+    { "id": "terrakion", "name": "Terrakion", "captain": "QuisbyTV", "captainImage": "/images/Quisby.png", "captainQuote": "To be ballin, you have to be b-all-in, It’s always shits and giggles until someone giggles and shits", "players": [] },
+    { "id": "virizion", "name": "Virizion", "captain": "SheepieNei", "captainImage": "/images/sheepienei.png", "captainQuote": "Virizion of course ❤️", "players": [] }
   ],
   "exampleHits": [
-    { "team": "cobalion", "player": "Bloom", "pokemon": "Cobalion", "points": 100 },
-    { "team": "terrakion", "player": "Hyper", "pokemon": "Terrakion", "points": 50 },
-    { "team": "virizion", "player": "BaldBabyBat", "pokemon": "Virizion", "points": 25 }
+    { "team": "cobalion", "player": "TimmyTwoTaper", "pokemon": "Cobalion", "points": 100 },
+    { "team": "terrakion", "player": "QuisbyTV", "pokemon": "Terrakion", "points": 50 },
+    { "team": "virizion", "player": "SheepieNei", "pokemon": "Virizion", "points": 25 }
   ]
 }

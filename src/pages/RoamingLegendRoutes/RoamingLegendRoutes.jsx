@@ -184,7 +184,7 @@ export default function RoamingLegendRoutes() {
         <span className={styles.live}>SINGLE ENCOUNTER FIELD GUIDE</span>
       </div>
       <div className={styles.hero}>
-        <div><p className={`${styles.eyebrow} ${styles.accent}`}>{ENABLED_REGIONS.join(' & ').toUpperCase()} / ROUTE BREAKDOWN</p><h1>{route}</h1><p className={styles.subtitle}>{region} / Grass singles and recorded grass or Sweet Scent hordes · No Surf hordes</p></div>
+        <div><p className={`${styles.eyebrow} ${styles.accent}`}>{ENABLED_REGIONS.join(' & ').toUpperCase()} / ROUTE BREAKDOWN</p><h1>{route}</h1><p className={styles.subtitle}>{region}</p></div>
         <div className={styles.heroSide} key={`${region}:${route}`}>
           <OverviewList label="HELD ITEMS" entries={overview.items} formatName={entry => formatItem(entry.name)} />
           <OverviewList label="CATCH RISKS" entries={overview.warnings} formatName={entry => entry.name} />
