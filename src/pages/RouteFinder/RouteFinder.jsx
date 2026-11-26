@@ -5,6 +5,13 @@ import { useInGameClock } from '../../hooks/useInGameClock'
 import { getAssetUrl } from '../../utils/assets'
 import { getLocalPokemonGif, normalizePokemonName, onGifError } from '../../utils/pokemon'
 import pokemonData from '../../data/pokemmo_data/pokemon-data.json'
+import {
+  buildSeasonalExclusives,
+  getHordeType,
+  normalizePokemonKey,
+  normalizeSeason,
+  SEASONS,
+} from './seasonalExclusives'
 import styles from './RouteFinder.module.css'
 const routePlannerContributors = [
   { name: 'SheepieNei', contributions: 24, percent: '15.4%' },
@@ -90,7 +97,7 @@ const HORDE_WEIGHT = {
   '5x': 1.7,
 }
 
-const SEASON_OPTIONS = ['All', 'Spring', 'Summer', 'Autumn', 'Winter']
+const SEASON_OPTIONS = ['All', ...SEASONS]
 const TIME_OPTIONS = ['All', 'Day', 'Night', 'Morning']
 
 function normalizeSearch(value) {
@@ -102,35 +109,11 @@ function normalizeSearch(value) {
     .replace(/\s+/g, ' ')
 }
 
-function normalizePokemonKey(value) {
-  return normalizeSearch(value)
-    .replace(/[♀]/g, 'f')
-    .replace(/[♂]/g, 'm')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
 function formatPokemonName(name) {
   return String(name || '')
     .split('-')
     .map(part => part ? `${part.charAt(0).toUpperCase()}${part.slice(1)}` : part)
     .join('-')
-}
-
-function normalizeSeason(value) {
-  const season = String(value || '').trim().toLowerCase()
-  if (season === 'spring') return 'Spring'
-  if (season === 'summer') return 'Summer'
-  if (season === 'autumn' || season === 'fall') return 'Autumn'
-  if (season === 'winter') return 'Winter'
-  if (season === 'any') return 'Any'
-  return 'Any'
-}
-
-function getHordeType(encounter) {
-  if (encounter?.is_horde_5x) return '5x'
-  if (encounter?.is_horde_3x) return '3x'
-  return 'none'
 }
 
 function getHordeRank(hordeType) {
@@ -741,6 +724,59 @@ function SpeciesBadge({ name }) {
   )
 }
 
+function SeasonalExclusivePokemon({ pokemon, isOpen, onToggle, detailsId }) {
+  return (
+    <button
+      type="button"
+      className={`${styles.seasonalPokemon} ${styles.seasonalPokemonToggle}`}
+      aria-label={`${isOpen ? 'Hide' : 'Show'} ${pokemon.name} hordes`}
+      aria-expanded={isOpen}
+      aria-controls={detailsId}
+      onClick={onToggle}
+      title={pokemon.name}
+    >
+      <img
+        src={getLocalPokemonGif(pokemon.name)}
+        alt=""
+        onError={onGifError(pokemon.name)}
+        loading="lazy"
+      />
+    </button>
+  )
+}
+
+function SeasonalPokemonDetails({ pokemon, detailsId }) {
+  return (
+    <div className={styles.seasonalPokemonDetails} id={detailsId} hidden={!pokemon}>
+      {pokemon && (
+        <>
+          <strong>{pokemon.name}</strong>
+          <ul className={styles.seasonalPokemonEncounters}>
+            {pokemon.encounters.map((encounter, index) => {
+              const location = encounter.location_name_full || encounter.location_name || encounter.location || 'Unknown route'
+              const region = encounter.region_name || 'Unknown region'
+              const times = PERIODS
+                .filter(period => parseRarityPercent(encounter[`rarity_${period.id}`], encounter) > 0)
+                .map(period => period.label)
+
+              return (
+                <li key={`${region}-${location}-${index}`}>
+                  <strong>{location}</strong>
+                  <span>{region}</span>
+                  <span>
+                    {formatMethodLabel(encounter.type)} · {getHordeType(encounter)} Horde ·{' '}
+                    {times.length > 0 ? times.join(' / ') : 'Time not listed'}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
+    </div>
+  )
+}
+
 function formatPercentValue(value) {
   if (!Number.isFinite(value)) return '0%'
   return `${value.toFixed(value >= 10 ? 1 : 2)}%`
@@ -760,6 +796,7 @@ export default function RouteFinder() {
   const [seasonFilter, setSeasonFilter] = useState('All')
   const [timeFilter, setTimeFilter] = useState('All')
   const [openResultId, setOpenResultId] = useState('')
+  const [openSeasonalPokemonId, setOpenSeasonalPokemonId] = useState('')
   const inGameClock = useInGameClock()
 
   useDocumentHead({
@@ -773,6 +810,10 @@ export default function RouteFinder() {
   })
 
   const pokemonIndex = useMemo(() => buildPokemonIndex(), [])
+  const seasonalExclusives = useMemo(
+    () => buildSeasonalExclusives(pokemonIndex.byKey.values()),
+    [pokemonIndex]
+  )
   const selectedPokemonKey = useMemo(() => resolvePokemonKey(pokemonSearch, pokemonIndex), [pokemonSearch, pokemonIndex])
   const evolutionKeys = useMemo(() => {
     if (!selectedPokemonKey) return new Set()
@@ -851,6 +892,50 @@ export default function RouteFinder() {
           Current in-game state: <strong>{inGameClock.day}</strong>, <strong>{inGameClock.period}</strong>, <strong>{inGameClock.season}</strong>.
         </p>
       </section>
+
+      <details className={styles.seasonalExclusives}>
+        <summary className={styles.seasonalExclusivesSummary}>
+          <span>Seasonal Exclusives</span>
+          <span>
+            {Object.values(seasonalExclusives).reduce((total, pokemon) => total + pokemon.length, 0)} Pokemon
+          </span>
+        </summary>
+        <div className={styles.seasonalExclusivesContent}>
+          <p>Pokemon whose horde encounters are available in only one season. Click gif to show where</p>
+          <div className={styles.seasonalExclusivesGrid}>
+            {SEASONS.map(season => (
+              <section
+                key={season}
+                className={styles.seasonalExclusivesSeason}
+                data-season={season.toLowerCase()}
+              >
+                <h2>{season}<span>{seasonalExclusives[season].length}</span></h2>
+                {seasonalExclusives[season].length > 0 ? (
+                  <>
+                    <div className={styles.seasonalPokemonList}>
+                      {seasonalExclusives[season].map(pokemon => (
+                        <SeasonalExclusivePokemon
+                          key={pokemon.key}
+                          pokemon={pokemon}
+                          isOpen={openSeasonalPokemonId === pokemon.key}
+                          detailsId={`seasonal-details-${season.toLowerCase()}`}
+                          onToggle={() => setOpenSeasonalPokemonId(current => current === pokemon.key ? '' : pokemon.key)}
+                        />
+                      ))}
+                    </div>
+                    <SeasonalPokemonDetails
+                      pokemon={seasonalExclusives[season].find(pokemon => pokemon.key === openSeasonalPokemonId)}
+                      detailsId={`seasonal-details-${season.toLowerCase()}`}
+                    />
+                  </>
+                ) : (
+                  <p className={styles.seasonalExclusivesEmpty}>No seasonal exclusives found.</p>
+                )}
+              </section>
+            ))}
+          </div>
+        </div>
+      </details>
 
       <section className={styles.filters} aria-label="Hunt Planner filters">
         <label>

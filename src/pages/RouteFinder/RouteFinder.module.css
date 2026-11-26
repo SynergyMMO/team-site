@@ -26,6 +26,165 @@
   margin-top: 8px;
 }
 
+.seasonalExclusives {
+  margin: 0 0 20px;
+  border: 1px solid rgba(119, 224, 196, 0.3);
+  border-radius: 12px;
+  background: rgba(7, 18, 27, 0.9);
+}
+
+.seasonalExclusivesSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  color: #e7fff5;
+  font-weight: 800;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.seasonalExclusivesSummary span:last-child {
+  color: #9ed9c1;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.seasonalExclusivesContent {
+  padding: 0 16px 16px;
+}
+
+.seasonalExclusivesContent > p {
+  margin: 0 0 12px;
+  color: #b8d8e8;
+  font-size: 0.9rem;
+}
+
+.seasonalExclusivesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.seasonalExclusivesSeason {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(148, 212, 241, 0.2);
+  border-top: 2px solid var(--season-color);
+  border-radius: 9px;
+  background: rgba(13, 30, 42, 0.82);
+}
+
+.seasonalExclusivesSeason[data-season='spring'] { --season-color: #75d69b; }
+.seasonalExclusivesSeason[data-season='summer'] { --season-color: #f0c579; }
+.seasonalExclusivesSeason[data-season='autumn'] { --season-color: #eca578; }
+.seasonalExclusivesSeason[data-season='winter'] { --season-color: #a5d9f1; }
+
+.seasonalExclusivesSeason h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 10px;
+  color: var(--season-color);
+  font-size: 1rem;
+}
+
+.seasonalExclusivesSeason h2 span {
+  color: #b8d8e8;
+  font-size: 0.8rem;
+}
+
+.seasonalExclusivesEmpty {
+  margin: 0;
+  color: #9bb9c8;
+  font-size: 0.86rem;
+}
+
+.seasonalPokemonList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  align-items: start;
+  gap: 7px;
+}
+
+.seasonalPokemon {
+  overflow: hidden;
+  border: 1px solid rgba(148, 212, 241, 0.18);
+  border-radius: 8px;
+  background: rgba(8, 24, 36, 0.75);
+}
+
+.seasonalPokemonToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.seasonalPokemonToggle:hover {
+  background: rgba(70, 145, 133, 0.16);
+}
+
+.seasonalPokemonToggle:focus-visible {
+  outline: 2px solid rgba(118, 223, 198, 0.8);
+  outline-offset: -2px;
+}
+
+.seasonalPokemonToggle img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.seasonalPokemonDetails {
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid rgba(148, 212, 241, 0.18);
+  border-radius: 8px;
+  color: #ecf8ff;
+  background: rgba(8, 24, 36, 0.75);
+}
+
+.seasonalPokemonDetails > strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+.seasonalPokemonEncounters {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seasonalPokemonDetails[hidden] {
+  display: none;
+}
+
+.seasonalPokemonEncounters li {
+  display: grid;
+  gap: 2px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  color: #cce4f0;
+  background: rgba(14, 43, 58, 0.82);
+  font-size: 0.78rem;
+}
+
+.seasonalPokemonEncounters li strong {
+  color: #f0fbff;
+}
+
+.seasonalPokemonEncounters li span:last-child {
+  color: #9ed9c1;
+}
+
 .memoryPopup {
   position: absolute;
   top: 46px;
@@ -382,6 +541,12 @@
 
 @media (max-width: 900px) {
   .filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .seasonalExclusivesGrid {
     grid-template-columns: 1fr;
   }
 }
