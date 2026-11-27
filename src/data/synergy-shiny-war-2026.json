@@ -2,7 +2,7 @@
   "teams": [
     { "id": "cobalion", "name": "Cobalion", "captain": "TimmyTwoTaper", "captainImage": "/images/TimmyTwoTaper.png", "captainQuote": "If you’re going to piss like a puppy stay on the porch and let the big dogs eat.", "players": [] },
     { "id": "terrakion", "name": "Terrakion", "captain": "QuisbyTV", "captainImage": "/images/Quisby.png", "captainQuote": "To be ballin, you have to be b-all-in, It’s always shits and giggles until someone giggles and shits", "players": [] },
-    { "id": "virizion", "name": "Virizion", "captain": "SheepieNei", "captainImage": "/images/sheepienei.png", "captainQuote": "Virizion of course ❤️", "players": [] }
+    { "id": "virizion", "name": "Virizion", "captain": "SheepieNei", "captainImage": "/images/sheepienei.png", "captainQuote": "Be as sharp as the scared sword and as graceful as the fallen leaf.", "players": [] }
   ],
   "exampleHits": [
     { "team": "cobalion", "player": "TimmyTwoTaper", "pokemon": "Cobalion", "points": 100 },
