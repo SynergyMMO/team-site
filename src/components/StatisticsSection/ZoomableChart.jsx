@@ -144,12 +144,13 @@ export default function ZoomableChart({ children }) {
       <div
         className={styles.zoomableContent}
         style={{
-          transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-          transformOrigin: '0 0',
+          transform: `translate(${pan.x}px, ${pan.y}px)`,
           cursor: stateRef.current.isPanning ? 'grabbing' : 'grab',
         }}
       >
-        {children}
+        <div style={{ zoom, width: `${zoom * 100}%` }}>
+          {children}
+        </div>
       </div>
       <div className={styles.zoomControls}>
         <button
