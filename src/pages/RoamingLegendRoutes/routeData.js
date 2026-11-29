@@ -12,7 +12,7 @@ export const ROUTES = {
   ],
 }
 
-export const ENABLED_REGIONS = ['Johto']
+export const ENABLED_REGIONS = ['Kanto', 'Johto']
 export const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter']
 const TIMES = ['morning', 'day', 'night']
 const TIME_LABELS = { morning: 'M', day: 'D', night: 'N' }
