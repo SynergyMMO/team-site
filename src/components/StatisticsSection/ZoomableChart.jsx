@@ -148,6 +148,7 @@ export default function ZoomableChart({ children }) {
           cursor: stateRef.current.isPanning ? 'grabbing' : 'grab',
         }}
       >
+        {/* Preserve the chart's original layout width while rendering it at the zoomed size. */}
         <div style={{ zoom, width: `${zoom * 100}%` }}>
           {children}
         </div>

@@ -29,6 +29,7 @@
   border-radius: 12px;
   width: 95vw;
   max-width: 1400px;
+  min-width: 0;
   height: 85vh;
   display: flex;
   flex-direction: column;
