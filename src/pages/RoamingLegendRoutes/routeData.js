@@ -1,6 +1,6 @@
 export const ROUTES = {
   Kanto: [
-    'Route 3', 'Route 4', 'Route 5', 'Route 6', 'Route 7', 'Route 11',
+    'Route 3', 'Route 5',
     'Route 16', 'Route 17', 'Route 21 (North)', 'Route 24', 'Berry Forest',
     'Bond Bridge', 'Canyon Entrance', 'Cape Brink', 'Five Isle Meadow',
     'Kindle Road', 'Pattern Bush', 'Ruin Valley', 'Sevault Canyon', 'Viridian Forest',

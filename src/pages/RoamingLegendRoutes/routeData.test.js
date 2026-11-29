@@ -6,6 +6,10 @@ import { formatRate, getRouteEncounters, getRouteOverview, getSeasonRows, isRare
 const pokemon = JSON.parse(readFileSync(new URL('../../data/pokemmo_data/pokemon-data.json', import.meta.url), 'utf8'))
 
 test('every configured route has outdoor single-grass encounters', () => {
+  assert.deepEqual(
+    ROUTES.Kanto.filter(route => ['Route 4', 'Route 6', 'Route 7', 'Route 11'].includes(route)),
+    []
+  )
   for (const [region, routes] of Object.entries(ROUTES)) {
     for (const route of routes) {
       const entries = getRouteEncounters(pokemon, region, route)
