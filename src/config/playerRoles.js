@@ -1,6 +1,6 @@
 
 export const ROLE_MEMBERS = {
-  'Shiny Hunter of the Month!': ["NuttyProfessor"],
+  'Shiny Hunter of the Month!': ["TimmyTwoTaper"],
   Owner: ['Hyper', 'Bloom', 'BaldBabyBat'],
   Admin: ["ItsTurn", "TFastest"],
   Moderator: ["Indica", "Russoto", "Stinky", "Zempex", "Timmy", "ApparentlyAustin", "TimmyTwoTaper", "Faia"],
