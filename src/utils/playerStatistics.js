@@ -802,7 +802,7 @@ export const calculatePlayerStatistics = (data) => {
 
     const ownedShinyEntries = shinyEntries.filter((s) => !isSoldPokemon(s))
 
-    const rareShinies = ownedShinyEntries.filter((s) => isRarePokemon(s.Pokemon))
+    const rareShinies = ownedShinyEntries.filter((s) => isRarePokemon(s.Pokemon) || isTruthyFlag(s.Alpha))
     const rareCount = rareShinies.length
     const rarePokemons = [...new Set(rareShinies.map((s) => s.Pokemon))]
 
