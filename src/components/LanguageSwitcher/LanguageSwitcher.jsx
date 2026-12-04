@@ -101,10 +101,11 @@ function FlagIcon({ language }) {
   if (language === 'ko') {
     return (
       <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
-        <rect width="60" height="40" fill="#C60C30" />
-        <circle cx="30" cy="20" r="10" fill="#003478" />
-        <circle cx="30" cy="20" r="6" fill="#C60C30" />
-        <line x1="30" y1="20" x2="30" y2="10" stroke="#003478" strokeWidth="1.5" />
+        <rect width="60" height="40" fill="#FFFFFF" stroke="#999" strokeWidth="1" />
+        {/* Taegeuk (yin-yang) */}
+        <circle cx="30" cy="20" r="10" fill="#C60C30" />
+        <circle cx="30" cy="14" r="5" fill="#003478" />
+        <circle cx="30" cy="14" r="2.5" fill="#C60C30" />
       </svg>
     )
   }
