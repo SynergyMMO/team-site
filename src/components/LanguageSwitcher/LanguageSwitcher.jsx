@@ -123,9 +123,12 @@ function FlagIcon({ language }) {
     return (
       <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
         <rect width="60" height="40" fill="#BA0C2F" />
-        <rect x="24" width="12" height="40" fill="#002868" />
-        <rect y="16" width="60" height="8" fill="#002868" />
-        <rect x="26" y="18" width="8" height="4" fill="#BA0C2F" />
+        {/* White outline of cross */}
+        <rect x="22" y="0" width="16" height="40" fill="#FFFFFF" />
+        <rect x="0" y="14" width="60" height="12" fill="#FFFFFF" />
+        {/* Blue cross */}
+        <rect x="24" y="0" width="12" height="40" fill="#002868" />
+        <rect x="0" y="16" width="60" height="8" fill="#002868" />
       </svg>
     )
   }
