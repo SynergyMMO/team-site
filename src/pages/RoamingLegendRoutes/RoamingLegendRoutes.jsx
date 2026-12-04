@@ -3,11 +3,50 @@ import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { getLocalPokemonGif } from '../../utils/pokemon'
 import { getDangerousPokemonWarnings } from '../../utils/dangerousPokemonWarnings'
+import { getTranslatedPokemonName } from '../../utils/translateData'
 import pokemonData from '../../data/pokemmo_data/pokemon-data.json'
 import { ENABLED_REGIONS, formatRate, getRouteEncounters, getRouteOverview, getSeasonRows, isRareTarget, ROUTES, SEASONS } from './routeData'
 import styles from './RoamingLegendRoutes.module.css'
 
 const SEASON_SYMBOLS = { Spring: '✳', Summer: '☀', Autumn: '✦', Winter: '❄' }
+const WARNING_MESSAGE_KEYS = {
+  'Self Destruct': 'selfDestruct',
+  Explosion: 'selfDestruct',
+  'Take Down': 'recoil',
+  'Double Edge': 'recoil',
+  'Brave Bird': 'recoil',
+  'Flare Blitz': 'recoil',
+  'Head Smash': 'recoil',
+  'Wild Charge': 'recoil',
+  'Wood Hammer': 'recoil',
+  Submission: 'recoil',
+  Sketch: 'sketch',
+  Roar: 'runaway',
+  Whirlwind: 'runaway',
+  Curse: 'curse',
+  'High Jump Kick': 'jumpKick',
+  'Jump Kick': 'jumpKick',
+  Outrage: 'confusion',
+  Thrash: 'confusion',
+  'Petal Dance': 'confusion',
+  Teleport: 'teleport',
+  Memento: 'memento',
+  'Follow Me': 'redirect',
+  'Final Gambit': 'finalGambit',
+  'Ally Switch': 'allySwitch',
+  Metronome: 'metronome',
+  'Perish Song': 'perishSong',
+  'Rage Powder': 'ragePowder',
+  Trick: 'stealItem',
+  Covet: 'stealItem',
+  Switcharoo: 'stealItem',
+  'Life Orb': 'lifeOrb',
+}
+
+function getWarningMessage(warning, t) {
+  const key = WARNING_MESSAGE_KEYS[warning.name]
+  return key ? t(`roamingLegendRoutes.warningMessages.${key}`) : warning.message
+}
 
 function formatItem(item) {
   const special = { twistedspoon: 'TwistedSpoon', silverpowder: 'SilverPowder' }
@@ -15,18 +54,20 @@ function formatItem(item) {
 }
 
 function EncounterCard({ row, time }) {
+  const { t, i18n } = useTranslation()
   const { pokemon, encounters } = row
-  const name = pokemon.name_translations?.en?.name || pokemon.name
+  const name = getTranslatedPokemonName(pokemon.name, i18n.resolvedLanguage || i18n.language)
   const target = isRareTarget(pokemon)
   const first = encounters[0]
   const size = first.is_horde_5x ? 5 : first.is_horde_3x ? 3 : 1
-  const method = first.type === 'Sweet Scent' ? 'SCENT' : 'GRASS'
+  const method = t(`roamingLegendRoutes.encounterMethods.${first.type === 'Sweet Scent' ? 'sweetScent' : 'grass'}`)
   const descriptions = [...new Set(encounters.map(encounter => {
     const level = encounter.min_level === encounter.max_level
       ? encounter.min_level : `${encounter.min_level}–${encounter.max_level}`
-    return `Lv ${level} · ${formatRate(encounter, time)}`
+    return `${t('roamingLegendRoutes.level')} ${level} · ${formatRate(encounter, time, t('roamingLegendRoutes.all'))}`
   }))]
   const warnings = getDangerousPokemonWarnings(pokemon, encounters)
+  const warningMessage = warning => getWarningMessage(warning, t)
 
   return (
     <article
@@ -35,12 +76,12 @@ function EncounterCard({ row, time }) {
       title={[
         name,
         ...descriptions,
-        pokemon.held_items.length ? `Items: ${pokemon.held_items.map(item => formatItem(item.item_name)).join(', ')}` : '',
-        ...warnings.map(warning => `${warning.name}: ${warning.message}`),
+        pokemon.held_items.length ? `${t('roamingLegendRoutes.items')}: ${pokemon.held_items.map(item => formatItem(item.item_name)).join(', ')}` : '',
+        ...warnings.map(warning => `${warning.name}: ${warningMessage(warning)}`),
       ].filter(Boolean).join('\n')}
     >
       <div className={styles.sprite}>
-        <span hidden aria-label={`${name} GIF unavailable`}>?</span>
+        <span hidden aria-label={t('roamingLegendRoutes.gifUnavailable', { name })}>?</span>
         <img
           src={getLocalPokemonGif(pokemon.name)}
           alt=""
@@ -59,12 +100,12 @@ function EncounterCard({ row, time }) {
         </div>
         <div className={styles.rates}>{descriptions.join(' / ')}</div>
         {pokemon.held_items.length > 0 && (
-          <div className={styles.items}><span>ITEM</span> {pokemon.held_items.map(item => formatItem(item.item_name)).join(' · ')}</div>
+          <div className={styles.items}><span>{t('roamingLegendRoutes.item')}</span> {pokemon.held_items.map(item => formatItem(item.item_name)).join(' · ')}</div>
         )}
         {warnings.length > 0 && (
           <div className={styles.warnings}>
             {warnings.map(warning => (
-              <span key={`${warning.type}:${warning.name}`} className={styles.warning} tabIndex={0} title={warning.message} aria-label={`${warning.name}: ${warning.message}`}>
+              <span key={`${warning.type}:${warning.name}`} className={styles.warning} tabIndex={0} title={warningMessage(warning)} aria-label={`${warning.name}: ${warningMessage(warning)}`}>
                 ! {warning.name}
               </span>
             ))}
@@ -76,6 +117,7 @@ function EncounterCard({ row, time }) {
 }
 
 function SeasonPanel({ season, entries, time, encounterMode }) {
+  const { t } = useTranslation()
   const singles = getSeasonRows(entries, season, time, false)
   const hordes = getSeasonRows(entries, season, time, true)
   const rares = singles.filter(row => isRareTarget(row.pokemon))
@@ -89,7 +131,7 @@ function SeasonPanel({ season, entries, time, encounterMode }) {
         <div className={styles.sectionLabel}><span>{label}</span><b>{rows.length}</b></div>
         <div className={styles.monList}>
           {rows.length ? rows.map(row => <EncounterCard key={`${row.pokemon.name}:${row.key}`} row={row} time={time} />)
-            : <p className={styles.empty}>{empty}</p>}
+            : <p className={styles.empty}>{t(empty)}</p>}
         </div>
       </div>
     )
@@ -98,36 +140,37 @@ function SeasonPanel({ season, entries, time, encounterMode }) {
   return (
     <section className={`${styles.season} ${styles[season.toLowerCase()]}`}>
       <header className={styles.seasonHeader}>
-        <div><span className={styles.seasonIndex}>SEASON / {String(SEASONS.indexOf(season) + 1).padStart(2, '0')}</span><h2>{season}</h2></div>
+        <div><span className={styles.seasonIndex}>{t('roamingLegendRoutes.seasonIndex', { number: String(SEASONS.indexOf(season) + 1).padStart(2, '0') })}</span><h2>{t(`roamingLegendRoutes.seasons.${season}`)}</h2></div>
         <span className={styles.seasonSymbol} aria-hidden="true">{SEASON_SYMBOLS[season]}</span>
       </header>
       <div className={styles.seasonContent}>
         {showSingles && <>
-          {group('RARE TARGETS · TIER 0–2', rares, 'No rare targets at this time.')}
-          {group('OTHER GRASS SINGLES', otherSingles, 'No other singles at this time.')}
+          {group(t('roamingLegendRoutes.rareTargets'), rares, 'roamingLegendRoutes.noRareTargets')}
+          {group(t('roamingLegendRoutes.otherSingles'), otherSingles, 'roamingLegendRoutes.noOtherSingles')}
         </>}
-        {showHordes && group('HORDES', hordes, 'No hordes recorded for this time.')}
+        {showHordes && group(t('roamingLegendRoutes.hordes'), hordes, 'roamingLegendRoutes.noHordes')}
       </div>
     </section>
   )
 }
 
 function OverviewList({ label, entries, formatName }) {
+  const { t, i18n } = useTranslation()
   return (
     <details className={styles.overviewList}>
       <summary>
         <span>{label}</span>
-        <span className={styles.overviewPreview}>{entries.length ? entries.map(formatName).join(' · ') : 'None recorded'}</span>
+        <span className={styles.overviewPreview}>{entries.length ? entries.map(formatName).join(' · ') : t('roamingLegendRoutes.noneRecorded')}</span>
         <b>{entries.length} ▾</b>
       </summary>
       <div className={styles.overviewPopover}>
-        <strong>{label} · all seasons and times</strong>
+        <strong>{label} · {t('roamingLegendRoutes.allSeasonsAndTimes')}</strong>
         {entries.length ? entries.map(entry => (
           <div className={styles.overviewEntry} key={`${entry.type || 'item'}:${entry.name}`}>
             <span>{formatName(entry)}</span>
-            <small>{entry.pokemon.join(', ')}{entry.message ? ` — ${entry.message}` : ''}</small>
+            <small>{entry.pokemon.map(name => getTranslatedPokemonName(name, i18n.resolvedLanguage || i18n.language)).join(', ')}{entry.message ? ` — ${getWarningMessage(entry, t)}` : ''}</small>
           </div>
-        )) : <p>None recorded.</p>}
+        )) : <p>{t('roamingLegendRoutes.noneRecorded')}.</p>}
       </div>
     </details>
   )
@@ -153,8 +196,8 @@ export default function RoamingLegendRoutes() {
   }, [])
 
   useDocumentHead({
-    title: 'Roaming Legend Routes | Team Synergy - PokeMMO',
-    description: `Compare seasonal ${ENABLED_REGIONS.join(' and ')} roaming legendary routes, grass encounters, hordes, held items, and dangerous moves in PokeMMO.`,
+    title: t('roamingLegendRoutes.title'),
+    description: t('roamingLegendRoutes.description', { regions: ENABLED_REGIONS.map(value => t(`roamingLegendRoutes.regions.${value}`)).join(' & ') }),
     canonicalPath: '/roaming-legend-routes/',
   })
 
@@ -175,42 +218,42 @@ export default function RoamingLegendRoutes() {
       else await studioRef.current.requestFullscreen()
       setFullscreenError('')
     } catch (error) {
-      setFullscreenError(`Could not change fullscreen mode: ${error.message}`)
+      setFullscreenError(error.message)
     }
   }
 
   return (
     <div ref={studioRef} className={styles.studio}>
       <div className={styles.topbar}>
-        <div className={styles.brand}><span className={styles.brandMark}>S</span><div><span className={styles.eyebrow}>TEAM SYNERGY / HUNTING GUIDE</span><strong>ROAMING LEGEND <em>ROUTES</em></strong></div></div>
-        <span className={styles.live}>SINGLE ENCOUNTER FIELD GUIDE</span>
+        <div className={styles.brand}><span className={styles.brandMark}>S</span><div><span className={styles.eyebrow}>{t('roamingLegendRoutes.brandEyebrow')}</span><strong>{t('roamingLegendRoutes.brandTitle')}</strong></div></div>
+        <span className={styles.live}>{t('roamingLegendRoutes.liveLabel')}</span>
       </div>
       <div className={styles.hero}>
-        <div><p className={`${styles.eyebrow} ${styles.accent}`}>{ENABLED_REGIONS.join(' & ').toUpperCase()} / ROUTE BREAKDOWN</p><h1>{route}</h1><p className={styles.subtitle}>{region}</p></div>
+        <div><p className={`${styles.eyebrow} ${styles.accent}`}>{t('roamingLegendRoutes.routeBreakdown', { regions: ENABLED_REGIONS.map(value => t(`roamingLegendRoutes.regions.${value}`)).join(' & ') })}</p><h1>{route}</h1><p className={styles.subtitle}>{t(`roamingLegendRoutes.regions.${region}`)}</p></div>
         <div className={styles.heroSide} key={`${region}:${route}`}>
-          <OverviewList label="HELD ITEMS" entries={overview.items} formatName={entry => formatItem(entry.name)} />
-          <OverviewList label="CATCH RISKS" entries={overview.warnings} formatName={entry => entry.name} />
-          <small>All seasons &amp; times · select for Pokémon and details</small>
+          <OverviewList label={t('roamingLegendRoutes.heldItems')} entries={overview.items} formatName={entry => formatItem(entry.name)} />
+          <OverviewList label={t('roamingLegendRoutes.catchRisks')} entries={overview.warnings} formatName={entry => entry.name} />
+          <small>{t('roamingLegendRoutes.overviewHint')}</small>
         </div>
       </div>
-      <div className={styles.controls} aria-label="Route controls">
-        <label>REGION<select value={region} onChange={changeRegion}>{ENABLED_REGIONS.map(value => <option key={value}>{value}</option>)}</select></label>
-        <label className={styles.routeControl}>LOCATION<select value={route} onChange={event => setRoute(event.target.value)}>{ROUTES[region].map(value => <option key={value}>{value}</option>)}</select></label>
-        <label>VIEW<select value={season} onChange={event => setSeason(event.target.value)}><option value="all">All seasons</option>{SEASONS.map(value => <option key={value}>{value}</option>)}</select></label>
-        <label>TIME<select value={time} onChange={event => setTime(event.target.value)}><option value="all">All times</option><option value="morning">Morning</option><option value="day">Day</option><option value="night">Night</option></select></label>
-        <label>ENCOUNTERS<select value={encounterMode} onChange={event => setEncounterMode(event.target.value)}><option value="all">Singles + hordes</option><option value="singles">Singles only</option><option value="hordes">Hordes only</option></select></label>
+      <div className={styles.controls} aria-label={t('roamingLegendRoutes.routeControls')}>
+        <label>{t('roamingLegendRoutes.region')}<select value={region} onChange={changeRegion}>{ENABLED_REGIONS.map(value => <option key={value} value={value}>{t(`roamingLegendRoutes.regions.${value}`)}</option>)}</select></label>
+        <label className={styles.routeControl}>{t('roamingLegendRoutes.location')}<select value={route} onChange={event => setRoute(event.target.value)}>{ROUTES[region].map(value => <option key={value}>{value}</option>)}</select></label>
+        <label>{t('roamingLegendRoutes.view')}<select value={season} onChange={event => setSeason(event.target.value)}><option value="all">{t('roamingLegendRoutes.allSeasons')}</option>{SEASONS.map(value => <option key={value} value={value}>{t(`roamingLegendRoutes.seasons.${value}`)}</option>)}</select></label>
+        <label>{t('roamingLegendRoutes.time')}<select value={time} onChange={event => setTime(event.target.value)}><option value="all">{t('roamingLegendRoutes.allTimes')}</option><option value="morning">{t('roamingLegendRoutes.times.morning')}</option><option value="day">{t('roamingLegendRoutes.times.day')}</option><option value="night">{t('roamingLegendRoutes.times.night')}</option></select></label>
+        <label>{t('roamingLegendRoutes.encounters')}<select value={encounterMode} onChange={event => setEncounterMode(event.target.value)}><option value="all">{t('roamingLegendRoutes.allEncounters')}</option><option value="singles">{t('roamingLegendRoutes.singlesOnly')}</option><option value="hordes">{t('roamingLegendRoutes.hordesOnly')}</option></select></label>
         <button type="button" onClick={() => changeRoute(-1)} aria-label={t('common.previous')} title={t('common.previous')}>←</button>
         <button type="button" onClick={() => changeRoute(1)} aria-label={t('common.next')} title={t('common.next')}>→</button>
-        <button className={styles.fullscreen} type="button" onClick={toggleFullscreen}>FULLSCREEN</button>
+        <button className={styles.fullscreen} type="button" onClick={toggleFullscreen}>{t('roamingLegendRoutes.fullscreen')}</button>
       </div>
-      {fullscreenError && <p className={styles.error} role="alert">{fullscreenError}</p>}
-      <div className={styles.legend}><span>● TIER 0–2 TARGET</span><span>! CATCH RISK</span><span>LURE = LURE REQUIRED</span><span className={styles.legendNote}>M / D / N = morning / day / night · Hover or focus a Pokémon for full details</span></div>
-      {!entries.length ? <p className={styles.error} role="alert">No encounter data found for {route} in {region}.</p> : (
+      {fullscreenError && <p className={styles.error} role="alert">{t('roamingLegendRoutes.fullscreenError', { error: fullscreenError })}</p>}
+      <div className={styles.legend}><span>{t('roamingLegendRoutes.legendRareTarget')}</span><span>{t('roamingLegendRoutes.legendCatchRisk')}</span><span>{t('roamingLegendRoutes.legendLure')}</span><span className={styles.legendNote}>{t('roamingLegendRoutes.legendDetails')}</span></div>
+      {!entries.length ? <p className={styles.error} role="alert">{t('roamingLegendRoutes.noEncounterData', { route, region: t(`roamingLegendRoutes.regions.${region}`) })}</p> : (
         <div className={`${styles.seasons} ${visibleSeasons.length === 1 ? styles.singleView : ''}`}>
           {visibleSeasons.map(value => <SeasonPanel key={`${region}:${route}:${value}`} season={value} entries={entries} time={time} encounterMode={encounterMode} />)}
         </div>
       )}
-      <div className={styles.footer}><span><strong>YOU CAN NOT SWEET SCENT LEGENDARIES</strong> · Move warnings are estimates from level-up data; verify in-game.</span><span>{String(routeIndex + 1).padStart(2, '0')} / {ROUTES[region].length}</span></div>
+      <div className={styles.footer}><span><strong>{t('roamingLegendRoutes.cannotSweetScent')}</strong> · {t('roamingLegendRoutes.warningDisclaimer')}</span><span>{String(routeIndex + 1).padStart(2, '0')} / {ROUTES[region].length}</span></div>
     </div>
   )
 }

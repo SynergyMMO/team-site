@@ -57,7 +57,22 @@ function FlagIcon({ language }) {
     return (
       <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
         <rect width="60" height="40" fill="#DE2910" />
-        <polygon points="30,10 35,25 50,25 38,34 43,49 30,40 17,49 22,34 10,25 25,25" fill="#FFDE00" />
+        {/* Large star */}
+        <polygon points="12,8 14.5,13 20,13 15.5,17 18,22 12,18 6,22 8.5,17 4,13 9.5,13" fill="#FFDE00" />
+        {/* Four smaller stars */}
+        <polygon points="30,6 31,8.5 33.5,8.5 31.5,10 32.5,12.5 30,11 27.5,12.5 28.5,10 26.5,8.5 29,8.5" fill="#FFDE00" />
+        <polygon points="38,10 39,12.5 41.5,12.5 39.5,14 40.5,16.5 38,15 35.5,16.5 36.5,14 34.5,12.5 37,12.5" fill="#FFDE00" />
+        <polygon points="34,18 35,20.5 37.5,20.5 35.5,22 36.5,24.5 34,23 31.5,24.5 32.5,22 30.5,20.5 33,20.5" fill="#FFDE00" />
+        <polygon points="26,24 27,26.5 29.5,26.5 27.5,28 28.5,30.5 26,29 23.5,30.5 24.5,28 22.5,26.5 25,26.5" fill="#FFDE00" />
+      </svg>
+    )
+  }
+
+  if (language === 'vi') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="60" height="40" fill="#CE1126" />
+        <polygon points="30,10 33,18 41.5,18 35.25,23 38.25,31 30,26 21.75,31 24.75,23 18.5,18 27,18" fill="#FFDE00" />
       </svg>
     )
   }

@@ -53,7 +53,7 @@ export function getRouteEncounters(pokemonData, region, location) {
   })
 }
 
-export function formatRate(encounter, time) {
+export function formatRate(encounter, time, allLabel = 'All') {
   const times = time === 'all' ? TIMES : [time]
   const available = times.filter(period =>
     encounter[`rarity_${period}`] && encounter[`rarity_${period}`] !== '--'
@@ -62,7 +62,7 @@ export function formatRate(encounter, time) {
   const first = encounter[`rarity_${available[0]}`]
   if (time === 'all' && available.length === 3 &&
     available.every(period => encounter[`rarity_${period}`] === first)) {
-    return `All ${first}`
+    return `${allLabel} ${first}`
   }
   return available.map(period => `${TIME_LABELS[period]} ${encounter[`rarity_${period}`]}`).join(' · ')
 }

@@ -58,6 +58,7 @@ test('rates distinguish time of day and preserve lure availability', () => {
   assert.equal(formatRate(encounter, 'all'), 'M 5% · D 5%')
   assert.equal(formatRate(encounter, 'night'), '')
   assert.equal(formatRate({ rarity_morning: 'Lure', rarity_day: 'Lure', rarity_night: 'Lure' }, 'all'), 'All Lure')
+  assert.equal(formatRate({ rarity_morning: 'Lure', rarity_day: 'Lure', rarity_night: 'Lure' }, 'all', 'Toute la journée'), 'Toute la journée Lure')
 })
 
 test('route overview combines item holders and distinct warning types across encounters', () => {

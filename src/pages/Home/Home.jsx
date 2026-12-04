@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import RoamingLegendaries from '../../components/RoamingLegendaries/RoamingLegendaries'
-import LanguageSwitcher from '../../components/LanguageSwitcher/LanguageSwitcher'
 import { getAssetUrl } from '../../utils/assets'
 import styles from './Home.module.css'
 import { useInGameClock } from '../../hooks/useInGameClock'
@@ -69,7 +68,6 @@ export default function Home() {
 
   return (
     <div className={styles.container}>
-      <LanguageSwitcher variant="homepage" />
       <h1 className="seo-optimized">
         {t('home.title')}
       </h1>

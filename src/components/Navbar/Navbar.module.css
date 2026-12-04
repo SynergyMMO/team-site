@@ -9,8 +9,17 @@
   display: flex;
   align-items: center;
   min-height: 60px;
-  padding-right: 130px;
+  padding-right: 20px;
   box-sizing: border-box;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.navRightSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .list {
@@ -142,10 +151,6 @@
 }
 
 .discordLink {
-  position: fixed;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
   display: inline-block;
   z-index: 1003;
   flex-shrink: 0;
@@ -164,10 +169,6 @@
 }
 
 .infoLink {
-  position: fixed;
-  right: 72px;
-  top: 50%;
-  transform: translateY(-50%);
   display: grid;
   place-items: center;
   width: 28px;
@@ -195,15 +196,9 @@
 
 @media (max-width: 900px) {
   .nav {
-    padding-right: 110px;
+    padding-right: 20px;
   }
   
-  .discordLink {
-    right: 10px;
-  }
-  .infoLink {
-    right: 58px;
-  }
   .discordLink img {
     height: 36px;
     width: 36px;
@@ -459,8 +454,12 @@
     display: none;
   }
 
-  /* Hide desktop Discord icon on mobile */
+  /* Hide desktop Discord icon and right section on mobile */
   .discordLink {
+    display: none;
+  }
+
+  .navRightSection {
     display: none;
   }
 
@@ -470,6 +469,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding-right: 60px;
   }
 }
 

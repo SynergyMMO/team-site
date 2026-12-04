@@ -116,24 +116,27 @@ export default function Navbar() {
         ))}
       </ul>
 
-      <NavLink
-        to="/credits/"
-        className={({ isActive }) => `${styles.infoLink} ${isActive ? styles.infoActive : ''}`}
-        aria-label={t('navigation.credits')}
-        title={t('navigation.credits')}
-      >
-        i
-      </NavLink>
+      <div className={styles.navRightSection}>
+        <LanguageSwitcher />
+        <NavLink
+          to="/credits/"
+          className={({ isActive }) => `${styles.infoLink} ${isActive ? styles.infoActive : ''}`}
+          aria-label={t('navigation.credits')}
+          title={t('navigation.credits')}
+        >
+          i
+        </NavLink>
 
-      {/* Discord icon for desktop */}
-      <a
-        href="https://discord.gg/2BEUq6fWAj"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={styles.discordLink}
-      >
-        <img src={getAssetUrl('images/discord.png')} alt="Discord" width="42" height="42" />
-      </a>
+        {/* Discord icon for desktop */}
+        <a
+          href="https://discord.gg/2BEUq6fWAj"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.discordLink}
+        >
+          <img src={getAssetUrl('images/discord.png')} alt="Discord" width="42" height="42" />
+        </a>
+      </div>
 
       {/* Mobile menu overlay */}
       <div
