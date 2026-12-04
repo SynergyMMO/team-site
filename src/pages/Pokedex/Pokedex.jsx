@@ -223,10 +223,13 @@ export default function Pokedex() {
   const formatEggGroupName = (group) => {
     if (!group) return ""
     const lowerGroup = group.toLowerCase()
-    if (lowerGroup === "watera") return "Water A"
-    if (lowerGroup === "waterb") return "Water B"
-    if (lowerGroup === "waterc") return "Water C"
-    return group.charAt(0).toUpperCase() + group.slice(1).replace('-', ' ')
+    return t(`eggGroups.${lowerGroup}`, group.charAt(0).toUpperCase() + group.slice(1).replace('-', ' '))
+  }
+
+  const formatTypeName = (type) => {
+    if (!type) return ""
+    const lowerType = type.toLowerCase()
+    return t(`types.${lowerType}`, type.charAt(0).toUpperCase() + type.slice(1))
   }
 
   const normalizeEncounterSeason = (seasonValue) => {
@@ -903,7 +906,7 @@ const rarityOptions = useMemo(() => {
           pokemonInfo.push(`Egg Groups: ${pokemonDetails.egg_groups.join(', ')}`)
         }
         if (Array.isArray(pokemonDetails.types) && pokemonDetails.types.length) {
-          pokemonInfo.push(`Types: ${pokemonDetails.types.join(', ')}`)
+          pokemonInfo.push(`Types: ${pokemonDetails.types.map(formatTypeName).join(', ')}`)
         }
         if (pokemonDetails.capture_rate !== undefined && pokemonDetails.capture_rate !== null) {
           pokemonInfo.push(`Catch Rate: ${pokemonDetails.capture_rate}`)
@@ -1173,7 +1176,7 @@ const rarityOptions = useMemo(() => {
                       )
                     }}
                   >
-                    {option.charAt(0).toUpperCase() + option.slice(1)}
+                    {formatTypeName(option)}
                   </button>
                 ))}
               </div>

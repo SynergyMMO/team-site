@@ -199,7 +199,7 @@ export default function ParticleViewer() {
                       handlePlayVideo(particlesData[prevIndex])
                     }}
                   >
-                    ◀ Previous
+                    ◀ {t('common.previous')}
                   </button>
                   <button 
                     className={styles.navButton}
@@ -209,7 +209,7 @@ export default function ParticleViewer() {
                       handlePlayVideo(particlesData[nextIndex])
                     }}
                   >
-                    Next ▶
+                    {t('common.next')} ▶
                   </button>
                 </div>
                 <div className={styles.speedControls}>

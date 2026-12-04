@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { getLocalPokemonGif } from '../../utils/pokemon'
 import { getDangerousPokemonWarnings } from '../../utils/dangerousPokemonWarnings'
@@ -133,6 +134,7 @@ function OverviewList({ label, entries, formatName }) {
 }
 
 export default function RoamingLegendRoutes() {
+  const { t } = useTranslation()
   const [region, setRegion] = useState(ENABLED_REGIONS[0])
   const [route, setRoute] = useState(ROUTES[ENABLED_REGIONS[0]][0])
   const [season, setSeason] = useState('all')
@@ -197,8 +199,8 @@ export default function RoamingLegendRoutes() {
         <label>VIEW<select value={season} onChange={event => setSeason(event.target.value)}><option value="all">All seasons</option>{SEASONS.map(value => <option key={value}>{value}</option>)}</select></label>
         <label>TIME<select value={time} onChange={event => setTime(event.target.value)}><option value="all">All times</option><option value="morning">Morning</option><option value="day">Day</option><option value="night">Night</option></select></label>
         <label>ENCOUNTERS<select value={encounterMode} onChange={event => setEncounterMode(event.target.value)}><option value="all">Singles + hordes</option><option value="singles">Singles only</option><option value="hordes">Hordes only</option></select></label>
-        <button type="button" onClick={() => changeRoute(-1)} aria-label="Previous route">←</button>
-        <button type="button" onClick={() => changeRoute(1)} aria-label="Next route">→</button>
+        <button type="button" onClick={() => changeRoute(-1)} aria-label={t('common.previous')} title={t('common.previous')}>←</button>
+        <button type="button" onClick={() => changeRoute(1)} aria-label={t('common.next')} title={t('common.next')}>→</button>
         <button className={styles.fullscreen} type="button" onClick={toggleFullscreen}>FULLSCREEN</button>
       </div>
       {fullscreenError && <p className={styles.error} role="alert">{fullscreenError}</p>}

@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { parseGIF, decompressFrames } from "https://cdn.jsdelivr.net/npm/gifuct-js@2.1.2/+esm";
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
 import { useDocumentHead } from "../../hooks/useDocumentHead";
@@ -331,7 +332,7 @@ function applyColorMapToSprite(sprite, colorMap) {
   };
 }
 
-function SpriteCanvasPreview({ sprite, title, onPickColor, isPaused, selectedFrame }) {
+function SpriteCanvasPreview({ sprite, title, onPickColor, isPaused, selectedFrame, t }) {
   const canvasRef = useRef(null);
   const timeoutRef = useRef(null);
   const frameRequestRef = useRef(null);
@@ -519,7 +520,7 @@ function SpriteCanvasPreview({ sprite, title, onPickColor, isPaused, selectedFra
     return (
       <div className={styles["mod-preview-placeholder"]}>
         <div className={styles["mod-preview-title"]}>{title}</div>
-        <div className={styles["helper-text"]}>Upload a sprite to preview it here.</div>
+        <div className={styles["helper-text"]}>{t('spriteRecolour.uploadSpritePreview')}</div>
       </div>
     );
   }
@@ -551,7 +552,7 @@ function SpriteCanvasPreview({ sprite, title, onPickColor, isPaused, selectedFra
             onClick={handleClick}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            title={onPickColor ? "Click a colour to open it in the palette editor" : undefined}
+            title={onPickColor ? t('spriteRecolour.hoverToPausePreview') : undefined}
             style={{
               width: displayWidth,
               height: displayHeight,
@@ -610,6 +611,7 @@ function normalizePokemonSearch(value) {
 }
 
 export default function SpriteRecolour() {
+  const { t } = useTranslation();
   const fileInputRef = useRef();
   const canvasRef = useRef();
   const colorInputRefs = useRef({});
@@ -656,13 +658,13 @@ export default function SpriteRecolour() {
   const activeFrameCount = modCreatorSprites.front?.currentFrames?.length || modCreatorSprites.back?.currentFrames?.length ||0;
   const breadcrumbs = [
     { name: "Home", url: "/" },
-    { name: "Sprite Recolour Tool", url: "/sprite-recolour/" }
+    { name: t('spriteRecolour.title'), url: "/sprite-recolour/" }
   ];
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Sprite Recolour Tool",
+    "name": t('spriteRecolour.title'),
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Web",
     "url": "https://synergymmo.com/sprite-recolour/",
@@ -1277,9 +1279,9 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
 
   return (
     <div className={styles["page-container"]}>
-      <h1>Sprite Recolour Tool</h1>
+      <h1>{t('spriteRecolour.title')}</h1>
 
-      <div className={styles["tab-list"]} role="tablist" aria-label="Sprite recolour modes">
+      <div className={styles["tab-list"]} role="tablist" aria-label={t('spriteRecolour.spriteRecolourer')}>
         <button
           type="button"
           role="tab"
@@ -1288,7 +1290,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
           aria-selected={activeTab === "sprite-recolourer"}
           onClick={() => setActiveTab("sprite-recolourer")}
         >
-          Sprite Recolourer
+          {t('spriteRecolour.spriteRecolourer')}
         </button>
         <button
           type="button"
@@ -1298,25 +1300,25 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
           aria-selected={activeTab === "mod-creator"}
           onClick={() => setActiveTab("mod-creator")}
         >
-          Mod Creator
+          {t('spriteRecolour.modCreator')}
         </button>
       </div>
       {activeTab === "sprite-recolourer" && (
         <>
           <div className={styles["picker-panel"]}>
             <div className={styles["search-panel"]}>
-              <label className={styles["panel-label"]}>Choose a Pokemon GIF</label>
+              <label className={styles["panel-label"]}>{t('spriteRecolour.choosePokemonGif')}</label>
               <SearchBar
                 value={pokemonSearch}
                 onChange={setPokemonSearch}
-                placeholder="Search for a Pokemon..."
+                placeholder={t('spriteRecolour.searchPokemon')}
                 suggestions={pokemonOptions.map((option) => option.label)}
                 onSuggestionSelect={handlePokemonSelect}
               />
             </div>
 
             <div className={styles["upload-panel"]}>
-              <label className={styles["panel-label"]} htmlFor="fileInput">Or upload your own GIF</label>
+              <label className={styles["panel-label"]} htmlFor="fileInput">{t('spriteRecolour.uploadOwnGif')}</label>
               <input
                 type="file"
                 accept="image/gif,image/png,image/jpeg,image/webp"
@@ -1334,7 +1336,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
               onChange={(e) => setShinySprite(e.target.checked)}
               style={{ marginRight: 6 }}
             />
-            Toggle shiny sprite
+            {t('spriteRecolour.toggleShinySprite')}
           </label>
           <label style={{ display: "block", margin: "10px 0" }}>
             <input
@@ -1343,13 +1345,13 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
               onChange={(e) => setIsPaused(e.target.checked)}
               style={{ marginRight: 6 }}
             />
-            Pause Animation
+            {t('spriteRecolour.pauseAnimation')}
           </label>
 
 
           {selectedSourceLabel && (
             <div className={styles["selected-source"]}>
-              Loaded: <strong>{selectedSourceLabel}</strong>
+              {t('spriteRecolour.loaded')} <strong>{selectedSourceLabel}</strong>
             </div>
           )}
 
@@ -1361,7 +1363,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
               onClick={handlePreviewClick}
               onMouseEnter={handlePreviewMouseEnter}
               onMouseLeave={handlePreviewMouseLeave}
-              title="Hover to pause the preview, then click a colour to open it in the palette editor"
+              title={t('spriteRecolour.hoverToPausePreview')}
               style={{
                 border: "1px solid #ccc",
                 imageRendering: "pixelated",
@@ -1373,22 +1375,22 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
             {frameInfo && (
               <div style={{ marginTop: 8, fontSize: "0.95rem" }}>
                 {frameInfo}
-                <span> - hover to pause, then click a colour in the preview to open that colour in the palette editor.</span>
+                <span>{t('spriteRecolour.hoverClickColourHelper')}</span>
               </div>
             )}
           </div>
 
-          {loading && <div>Processing...</div>}
+          {loading && <div>{t('spriteRecolour.processing')}</div>}
 
 
            {originalPalette.length > 0 && (
             <div style={{ margin: "1em 0" }}>
-              <button onClick={handleRandomizePalette}>Randomize Palette</button>
+              <button onClick={handleRandomizePalette}>{t('spriteRecolour.randomizePalette')}</button>
             </div>
           )}
           {originalPalette.length > 0 && (
             <div className={styles["palette-list"]}>
-              <h2>Palette</h2>
+              <h2>{t('spriteRecolour.palette')}</h2>
               {originalPalette.map(({ hex }) => (
                 <div
                   className={styles["palette-color"]}
@@ -1409,7 +1411,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
                     else delete colorInputRefs.current[hex];
                   }}
                   style={isFirefox ? { width: 50, cursor: 'pointer', opacity: 0.7 } : undefined}
-                  title={isFirefox ? "Click to pick a color or edit hex below" : undefined}
+                  title={isFirefox ? t('spriteRecolour.colorPickerTitleFirefox') : undefined}
                 />
 
                 {/* Hex text input */}
@@ -1439,7 +1441,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
                     })
                   }}
                   placeholder="#000000"
-                  title="Edit hex color here"
+                  title={t('spriteRecolour.editHexColorTitle')}
                 />
 
 
@@ -1453,10 +1455,10 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
           {hasGif && (
             <>
               <button onClick={handleDownload} disabled={loading}>
-                Download Current Frame as PNG
+                {t('spriteRecolour.downloadCurrentFramePng')}
               </button>
               <button onClick={handleDownloadGif} disabled={loading} style={{ marginLeft: 8 }}>
-                Download as GIF
+                {t('spriteRecolour.downloadAsGif')}
               </button>
             </>
           )}
@@ -1467,18 +1469,18 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
         <div className={styles["mod-creator-layout"]}>
           <div className={styles["picker-panel"]}>
             <div className={styles["search-panel"]}>
-              <label className={styles["panel-label"]}>Choose a Pokemon</label>
+              <label className={styles["panel-label"]}>{t('spriteRecolour.choosePokemon')}</label>
               <SearchBar
                 value={modPokemonSearch}
                 onChange={setModPokemonSearch}
-                placeholder="Search for a Pokemon..."
+                placeholder={t('spriteRecolour.searchPokemon')}
                 suggestions={modCreatorPokemonOptions.map((option) => option.label)}
                 onSuggestionSelect={handleModPokemonSelect}
               />
             </div>
 
             <div className={styles["upload-panel"]}>
-              <label className={styles["panel-label"]} htmlFor="frontGifInput">Front gif</label>
+              <label className={styles["panel-label"]} htmlFor="frontGifInput">{t('spriteRecolour.frontGif')}</label>
               <input
                 type="file"
                 accept="image/gif,image/png,image/jpeg,image/webp"
@@ -1489,7 +1491,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
             </div>
 
             <div className={styles["upload-panel"]}>
-              <label className={styles["panel-label"]} htmlFor="backGifInput">Back Gif</label>
+              <label className={styles["panel-label"]} htmlFor="backGifInput">{t('spriteRecolour.backGif')}</label>
               <input
                 type="file"
                 accept="image/gif,image/png,image/jpeg,image/webp"
@@ -1502,7 +1504,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
 
           {selectedModPokemonLabel && (
             <div className={styles["selected-source"]}>
-              Loaded for mod creator: <strong>{selectedModPokemonLabel}</strong>
+              {t('spriteRecolour.loadedForModCreator')} <strong>{selectedModPokemonLabel}</strong>
             </div>
           )}
 
@@ -1514,7 +1516,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
               onChange={(e) => setIsShinyPreview(e.target.checked)}
               style={{ marginRight: 6 }}
             />
-            Toggle shiny sprites
+            {t('spriteRecolour.toggleShinySprites')}
           </label>
           <label style={{ display: "block", margin: "10px 0" }}>
             <input
@@ -1523,7 +1525,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
               onChange={(e) => setIsPaused(e.target.checked)}
               style={{ marginRight: 6 }}
             />
-            Pause Animation
+            {t('spriteRecolour.pauseAnimation')}
           </label>
           </div>
 
@@ -1531,18 +1533,20 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
           <div className={styles["mod-preview-grid"]}>
             <SpriteCanvasPreview
               sprite={modCreatorSprites.front}
-              title="Front"
+              title={t('spriteRecolour.front')}
               onPickColor={(hex) => handleModPreviewColorPick("front", hex)}
               isPaused={isPaused}
               selectedFrame={selectedFrame}
+              t={t}
             />
 
             <SpriteCanvasPreview
               sprite={modCreatorSprites.back}
-              title="Back"
+              title={t('spriteRecolour.back')}
               onPickColor={(hex) => handleModPreviewColorPick("back", hex)}
               isPaused={isPaused}
               selectedFrame={selectedFrame}
+              t={t}
             />
 
           </div>
@@ -1552,7 +1556,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
 
             <div style={{ marginTop: 10 }}>
               <label>
-                Frame: {selectedFrame} / {activeFrameCount - 1}
+                {t('spriteRecolour.frame')} {selectedFrame} / {activeFrameCount - 1}
               </label>
 
               <input
@@ -1602,7 +1606,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
 
           
           <div style={{ marginTop: 12 }}>
-            <label>Texture Name:</label>
+            <label>{t('spriteRecolour.textureName')}:</label>
             <input
               type="text"
               value={textureName}
@@ -1618,18 +1622,18 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
                 checked={addSparkles}
                 onChange={(e) => setAddSparkles(e.target.checked)}
               />
-              {" "}Sparkles?
+              {" "}{t('spriteRecolour.sparkles')}
             </label>
 
             {addSparkles && (
               <div style={{ marginTop: 8 }}>
-                <label>Sparkles Color: </label>
+                <label>{t('spriteRecolour.sparklseColor')} </label>
                 <input
                   type="color"
                   value={sparklesColor}
                   onChange={(e) => setSparklesColor(e.target.value)}
                   style={isFirefox ? { width: 50, cursor: 'pointer', opacity: 0.7, marginRight: 6 } : undefined}
-                  title={isFirefox ? "Click to pick a color" : undefined}
+                  title={isFirefox ? t('spriteRecolour.colorPickerTitleFirefox') : undefined}
                 />
                 {isFirefox && (
                   <input
@@ -1655,7 +1659,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
                       textAlign: 'center'
                     }}
                     placeholder="#ffffff"
-                    title="Edit hex color here"
+                    title={t('spriteRecolour.editHexColorTitle')}
                   />
                 )}
               </div>
@@ -1670,7 +1674,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
                 checked={isBigSprite}
                 onChange={(e) => setIsBigSprite(e.target.checked)}
               />
-              {" "}Big Sprite?
+              {" "}{t('spriteRecolour.bigSprite')}
             </label>
           </div>
 
@@ -1682,22 +1686,22 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
                 onChange={(e) => setIsShiny(e.target.checked)}
                 style={{ marginRight: 6 }}
               />
-              Shiny?
+              {t('spriteRecolour.shiny')}
             </label>
           </div>
 
 
-          {modLoadingKey && <div>Processing...</div>}
+          {modLoadingKey && <div>{t('spriteRecolour.processing')}</div>}
 
           {selectedModPokemonId && modCreatorSprites.front && modCreatorSprites.back && (
             <button onClick={handleDownloadModZip} disabled={Boolean(modLoadingKey)}>
-              Download Mod
+              {t('spriteRecolour.downloadMod')}
             </button>
           )}
 
             {(modCreatorSprites.front || modCreatorSprites.back) && (
               <div style={{ margin: "1em 0" }}>
-                <button onClick={handleRandomizeModPalette}>Randomize Palette</button>
+                <button onClick={handleRandomizeModPalette}>{t('spriteRecolour.randomizePalette')}</button>
               </div>
             )}
 
@@ -1705,7 +1709,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
             {modPaletteSections.map(({ key, label, sprite }) => (
               <div className={styles["mod-palette-card"]} key={key}>
                 <h2>{label}</h2>
-                {!sprite && <p className={styles["helper-text"]}>Upload a sprite to edit this palette.</p>}
+                {!sprite && <p className={styles["helper-text"]}>{t('spriteRecolour.uploadSpriteEditPalette')}</p>}
                 {sprite?.palette?.length > 0 && (
                 <div className={styles["palette-list"]}>
                   {sprite.palette.map(({ hex }) => (
@@ -1728,7 +1732,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
                           else delete modColorInputRefs.current[key][hex];
                         }}
                         style={isFirefox ? { width: 50, cursor: 'pointer', opacity: 0.7 } : undefined}
-                        title={isFirefox ? "Click to pick a color or edit hex below" : undefined}
+                        title={isFirefox ? t('spriteRecolour.colorPickerTitle') : undefined}
                       />
                       <input
                         type="text"
@@ -1756,7 +1760,7 @@ const handleModFileChange = React.useCallback(async (side, fileOrUrl) => {
                           })
                         }}
                         placeholder="#000000"
-                        title="Edit hex color here"
+                        title={t('spriteRecolour.editHexColorTitle')}
                       />
                       <span>{hex}</span>
                     </div>

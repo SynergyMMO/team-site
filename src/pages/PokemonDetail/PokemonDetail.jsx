@@ -770,6 +770,18 @@ export default function PokemonDetail() {
   }), [])
   const spriteName = spriteAliasMap[pokemonName?.toLowerCase()] || pokemonName
 
+  const formatEggGroupName = (group) => {
+    if (!group) return ""
+    const lowerGroup = group.toLowerCase()
+    return t(`eggGroups.${lowerGroup}`, group.charAt(0).toUpperCase() + group.slice(1).replace('-', ' '))
+  }
+
+  const formatTypeName = (type) => {
+    if (!type) return ""
+    const lowerType = type.toLowerCase()
+    return t(`types.${lowerType}`, type.charAt(0).toUpperCase() + type.slice(1))
+  }
+
   // Calculate branch count from evolution chain (only for branching Pokemon)
   useEffect(() => {
     if (!hasBranchingEvolutions(pokemon?.name)) {
@@ -982,76 +994,64 @@ export default function PokemonDetail() {
     return results
   }, [pokemonName])
 
-// Capitalize first letter helper
-const capitalize = (str) =>
-  str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
+  // Capitalize first letter helper
+  const capitalize = (str) =>
+    str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
 
-// Format egg group names - handles special water groups
-const formatEggGroupName = (group) => {
-  if (!group) return "";
-  const lowerGroup = group.toLowerCase();
-  // Special handling for water groups
-  if (lowerGroup === "watera") return "Water A";
-  if (lowerGroup === "waterb") return "Water B";
-  if (lowerGroup === "waterc") return "Water C";
-  // Default: capitalize and replace hyphens with spaces
-  return capitalize(group).replace('-', ' ');
-};
+  // Format types → "Dark / Ghost"
+  const formatTypes = (types) =>
+    types?.map(capitalize).join(" / ") || "Unknown";
 
-// Format types → "Dark / Ghost"
-const formatTypes = (types) =>
-  types?.map(capitalize).join(" / ") || "Unknown";
+  // Format egg groups → "Field & Fairy"
+  const formatEggGroups = (eggs) =>
+    eggs?.length ? eggs.map(formatEggGroupName).join(" & ") : "Unknown";
 
-// Format egg groups → "Field & Fairy"
-const formatEggGroups = (eggs) =>
-  eggs?.length ? eggs.map(formatEggGroupName).join(" & ") : "Unknown";
+  // Build EXACT description format requested
+  const buildDescription = (pokemon) => {
+    if (!pokemon) return "Explore Pokémon in the PokeMMO Shiny Dex.";
 
-// Build EXACT description format requested
-const buildDescription = (pokemon) => {
-  if (!pokemon) return "Explore Pokémon in the PokeMMO Shiny Dex.";
+    const name = capitalize(pokemon.displayName);
+    const types = formatTypes(pokemon.types);
+    const eggGroups = formatEggGroups(pokemon.eggGroups);
 
-  const name = capitalize(pokemon.displayName);
-  const types = formatTypes(pokemon.types);
-  const eggGroups = formatEggGroups(pokemon.eggGroups);
+    return `${name} PokeMMO guide - Type: ${types}, Egg Group: ${eggGroups}. Find encounter locations, shiny hunting spots, tier rarity, and strategies in PokeMMO.`;
+  };
 
-  return `${name} PokeMMO guide - Type: ${types}, Egg Group: ${eggGroups}. Find encounter locations, shiny hunting spots, tier rarity, and strategies in PokeMMO.`;
-};
+  const breadcrumbs = pokemon ? [
+    { name: 'Home', url: '/' },
+    { name: 'PokeMMO Pokédex', url: '/pokedex' },
+    { name: capitalize(pokemon.displayName), url: `/pokemon/${pokemonName?.toLowerCase()}/` }
+  ] : [
+    { name: 'Home', url: '/' },
+    { name: 'PokeMMO Pokédex', url: '/pokedex' }
+  ];
 
-const breadcrumbs = pokemon ? [
-  { name: 'Home', url: '/' },
-  { name: 'PokeMMO Pokédex', url: '/pokedex' },
-  { name: capitalize(pokemon.displayName), url: `/pokemon/${pokemonName?.toLowerCase()}/` }
-] : [
-  { name: 'Home', url: '/' },
-  { name: 'PokeMMO Pokédex', url: '/pokedex' }
-];
+  useDocumentHead({
+    title: pokemon
+      ? `${capitalize(pokemon.displayName)} PokeMMO Hunting Guide | Encounter Locations & Tier`
+      : "Pokémon Details | PokeMMO Shiny Dex",
 
-useDocumentHead({
-  title: pokemon
-    ? `${capitalize(pokemon.displayName)} PokeMMO Hunting Guide | Encounter Locations & Tier`
-    : "Pokémon Details | PokeMMO Shiny Dex",
+    description: buildDescription(pokemon),
 
-  description: buildDescription(pokemon),
+    canonicalPath: `/pokemon/${pokemonName?.toLowerCase()}/`,
 
-  canonicalPath: `/pokemon/${pokemonName?.toLowerCase()}/`,
+    robots: !isLoading && !pokemon ? 'noindex, follow' : undefined,
+    url: `https://synergymmo.com/pokemon/${pokemonName?.toLowerCase()}/`,
 
-  robots: !isLoading && !pokemon ? 'noindex, follow' : undefined,
-  url: `https://synergymmo.com/pokemon/${pokemonName?.toLowerCase()}/`,
+    ogImage: animatedShinyGif,
 
-  ogImage: animatedShinyGif,
+    twitterCard: "summary_large_image",
 
-  twitterCard: "summary_large_image",
+    twitterTitle: pokemon
+      ? `${capitalize(pokemon.displayName)} PokeMMO Shiny Hunt | Tier & Locations`
+      : "Pokémon Details | PokeMMO Shiny Dex",
 
-  twitterTitle: pokemon
-    ? `${capitalize(pokemon.displayName)} PokeMMO Shiny Hunt | Tier & Locations`
-    : "Pokémon Details | PokeMMO Shiny Dex",
+    twitterDescription: buildDescription(pokemon),
 
-  twitterDescription: buildDescription(pokemon),
+    twitterImage: animatedShinyGif,
 
-  twitterImage: animatedShinyGif,
-
-  breadcrumbs: breadcrumbs
-});
+    breadcrumbs: breadcrumbs
+  });
 
 
 
@@ -1464,7 +1464,7 @@ useDocumentHead({
                   className={styles.type}
                   style={{ backgroundColor: TYPE_COLORS[type] }}
                 >
-                  {type.charAt(0).toUpperCase() + type.slice(1)}
+                  {formatTypeName(type)}
                 </span>
               ))}
             </div>
@@ -1595,8 +1595,8 @@ useDocumentHead({
                       <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>{t('pokemonDetail.fourXWeakTo')}</span>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                         {combined.fourxWeak.map(type => (
-                          <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(239, 68, 68, 0.3)', border: '2px solid rgba(239, 68, 68, 0.7)', borderRadius: '6px', fontSize: '0.9rem', fontWeight: '600', color: '#fca5a5', textTransform: 'capitalize' }}>
-                            {type}
+                          <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(239, 68, 68, 0.3)', border: '2px solid rgba(239, 68, 68, 0.7)', borderRadius: '6px', fontSize: '0.9rem', fontWeight: '600', color: '#fca5a5' }}>
+                            {formatTypeName(type)}
                           </span>
                         ))}
                       </div>
@@ -1608,8 +1608,8 @@ useDocumentHead({
                       <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>{t('pokemonDetail.weakTo')}</span>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                         {combined.twoXWeak.map(type => (
-                          <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(239, 68, 68, 0.2)', border: '1px solid rgba(239, 68, 68, 0.5)', borderRadius: '6px', fontSize: '0.9rem', color: '#fca5a5', textTransform: 'capitalize' }}>
-                            {type}
+                          <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(239, 68, 68, 0.2)', border: '1px solid rgba(239, 68, 68, 0.5)', borderRadius: '6px', fontSize: '0.9rem', color: '#fca5a5' }}>
+                            {formatTypeName(type)}
                           </span>
                         ))}
                       </div>
@@ -1621,8 +1621,8 @@ useDocumentHead({
                       <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>{t('pokemonDetail.resistsHalf')}</span>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                         {combined.halfDmg.map(type => (
-                          <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(74, 222, 128, 0.2)', border: '1px solid rgba(74, 222, 128, 0.5)', borderRadius: '6px', fontSize: '0.9rem', color: '#86efac', textTransform: 'capitalize' }}>
-                            {type}
+                          <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(74, 222, 128, 0.2)', border: '1px solid rgba(74, 222, 128, 0.5)', borderRadius: '6px', fontSize: '0.9rem', color: '#86efac' }}>
+                            {formatTypeName(type)}
                           </span>
                         ))}
                       </div>
@@ -1634,8 +1634,8 @@ useDocumentHead({
                       <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>{t('pokemonDetail.resistsQuarter')}</span>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                         {combined.quarterDmg.map(type => (
-                          <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(74, 222, 128, 0.3)', border: '2px solid rgba(74, 222, 128, 0.7)', borderRadius: '6px', fontSize: '0.9rem', fontWeight: '600', color: '#86efac', textTransform: 'capitalize' }}>
-                            {type}
+                          <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(74, 222, 128, 0.3)', border: '2px solid rgba(74, 222, 128, 0.7)', borderRadius: '6px', fontSize: '0.9rem', fontWeight: '600', color: '#86efac' }}>
+                            {formatTypeName(type)}
                           </span>
                         ))}
                       </div>
@@ -1647,8 +1647,8 @@ useDocumentHead({
                       <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>{t('pokemonDetail.immuneTo')}</span>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                         {combined.immune.map(type => (
-                          <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(168, 85, 247, 0.2)', border: '1px solid rgba(168, 85, 247, 0.5)', borderRadius: '6px', fontSize: '0.9rem', color: '#d8b4fe', textTransform: 'capitalize' }}>
-                            {type}
+                          <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(168, 85, 247, 0.2)', border: '1px solid rgba(168, 85, 247, 0.5)', borderRadius: '6px', fontSize: '0.9rem', color: '#d8b4fe' }}>
+                            {formatTypeName(type)}
                           </span>
                         ))}
                       </div>
@@ -2329,8 +2329,8 @@ return ( <section className={styles.infoCard}> <h2 className={styles.cardTitle}>
           <summary>Explore more Pokémon</summary>
           <nav aria-label="Related Pokémon links">
             <Link to="/pokedex/">PokeMMO Pokédex</Link>
-            {prevPokemon && <Link to={`/pokemon/${prevPokemon}/`}>Previous Pokémon</Link>}
-            {nextPokemon && <Link to={`/pokemon/${nextPokemon}/`}>Next Pokémon</Link>}
+            {prevPokemon && <Link to={`/pokemon/${prevPokemon}/`}>{t('common.previous')} {t('common.pokemon')}</Link>}
+            {nextPokemon && <Link to={`/pokemon/${nextPokemon}/`}>{t('common.next')} {t('common.pokemon')}</Link>}
           </nav>
         </details>
       )}

@@ -891,7 +891,7 @@ export default function RouteFinder() {
           {t('huntPlanner.priorityOrder')} <strong>{t('huntPlanner.priorityOrderDetails')}</strong>
         </p>
         <p>
-          {t('huntPlanner.currentInGameState')}: <strong>{inGameClock.day}</strong>, <strong>{inGameClock.period}</strong>, <strong>{inGameClock.season}</strong>.
+          {t('huntPlanner.currentInGameState')}: <strong>{t(`common.${inGameClock.day.toLowerCase()}`)}</strong>, <strong>{t(`common.${inGameClock.period.toLowerCase()}`)}</strong>, <strong>{t(`common.${inGameClock.season.toLowerCase()}`)}</strong>.
         </p>
       </section>
 

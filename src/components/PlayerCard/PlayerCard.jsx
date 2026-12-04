@@ -31,7 +31,7 @@ function PlayerCard({ player, data, rank, streamers, mobileInteractive = false, 
       style={getRoleStyle(role)}
       data-role={role?.name}
     >
-      {role?.banner && <div className={styles.roleBanner}>{t('common.hunterOfTheMonth')}</div>}
+      {role?.banner && <div className={styles.roleBanner}>{t('shinyShowcase.hunterOfTheMonth')}</div>}
       <div className={styles.nameContainer}>
         <Link
           to={`/player/${player}/`}

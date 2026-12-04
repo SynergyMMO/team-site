@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { useDatabase } from '../../hooks/useDatabase'
 import { useTierData } from '../../hooks/useTierData'
@@ -8,15 +9,15 @@ import { buildTeamRoster, buildWarResults } from './warResults'
 import OpeningCutscene from './OpeningCutscene'
 import styles from './SynergyShinyWar2026.module.css'
 
-function HitCard({ hit, teamName }) {
+function HitCard({ hit, teamName, t }) {
   return (
     <article className={styles.hit}>
       <img src={getLocalPokemonGif(hit.pokemon)} onError={onGifError(hit.pokemon)} alt="" width="64" height="64" loading="lazy" />
       <div>
         <strong>{hit.player}</strong> hit <strong>{hit.pokemon}</strong>
-        <span>{teamName}{hit.example && ' · Example hit'}</span>
+        <span>{teamName}{hit.example && ` · ${t('synergyShinyWar2026.exampleHit')}`}</span>
       </div>
-      <strong className={styles.hitPoints}>+{hit.points} pts</strong>
+      <strong className={styles.hitPoints}>+{hit.points} ${t('synergyShinyWar2026.pts')}</strong>
     </article>
   )
 }
@@ -40,24 +41,25 @@ function getCurrentBonusDay() {
   const latestTime = new Date(now.getTime() + (14 * 60 * 60 * 1000)) // UTC+14
   
   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-  const bonusDays = {
-    'Tuesday': 'Type Match Tuesdays',
-    'Friday': 'Fishing Friday',
-    'Saturday': 'Single Saturdays',
-    'Sunday': 'Safari Sunday'
+  const bonusDayMap = {
+    'Tuesday': 'typeMatchTuesdays',
+    'Friday': 'fishingFriday',
+    'Saturday': 'singleSaturdays',
+    'Sunday': 'safariSunday'
   }
   
   // Check if it's a bonus day in ANY timezone
   const earliestDay = days[earliestTime.getUTCDay()]
   const latestDay = days[latestTime.getUTCDay()]
   
-  if (bonusDays[earliestDay]) return { day: earliestDay, name: bonusDays[earliestDay] }
-  if (bonusDays[latestDay]) return { day: latestDay, name: bonusDays[latestDay] }
+  if (bonusDayMap[earliestDay]) return { day: earliestDay, key: bonusDayMap[earliestDay] }
+  if (bonusDayMap[latestDay]) return { day: latestDay, key: bonusDayMap[latestDay] }
   
   return null
 }
 
 export default function SynergyShinyWar2026() {
+  const { t } = useTranslation()
   const [showCutscene, setShowCutscene] = useState(() => {
     const hasSeenCutscene = localStorage.getItem('synergy-war-2026-cutscene-seen')
     return !hasSeenCutscene
@@ -122,7 +124,7 @@ export default function SynergyShinyWar2026() {
       {currentBonusDay && (
         <div className={styles.bonusBanner} role="alert">
           <span className={styles.bonusEmoji}>⭐</span>
-          <strong>It is currently {currentBonusDay.name}!</strong>
+          <strong>{t(`synergyShinyWar2026.currentBonus`)} {t(`synergyShinyWar2026.bonusDays.${currentBonusDay.key}`)}!</strong>
           <span className={styles.bonusEmoji}>⭐</span>
         </div>
       )}
@@ -137,17 +139,17 @@ export default function SynergyShinyWar2026() {
       </button>
       
       <header className={styles.hero}>
-        <h1 className={styles.title}>Synergy Shiny War <span>2026</span></h1>
+        <h1 className={styles.title}>{t('synergyShinyWar2026.title')}</h1>
         
-          <p>This page is WIP and may be changed before the event begins</p>
+          <p>{t('synergyShinyWar2026.wipWarning')}</p>
         <div className={styles.divider} aria-hidden="true"><span>✦</span></div>
       </header>
 
       <section className={styles.arena} aria-labelledby="bosses-heading">
         <div className={styles.sectionHeading}>
-          <p className={styles.kicker}>Enter the raid den with</p>
-          <h2 id="bosses-heading">The Swords of Justice</h2>
-          <p>Every shiny hit powers up its team. Bars show power relative to the leading team.</p>
+          <p className={styles.kicker}>{t('synergyShinyWar2026.enterTheRaidDen')}</p>
+          <h2 id="bosses-heading">{t('synergyShinyWar2026.swordsOfJustice')}</h2>
+          <p>{t('synergyShinyWar2026.bossPowerDescription')}</p>
         </div>
         <div className={styles.bossGrid}>
           {teams.map(team => {
@@ -155,7 +157,7 @@ export default function SynergyShinyWar2026() {
             return (
               <article key={team.id} className={`${styles.boss} ${styles[team.id]}`}>
                 <div className={styles.powerLabels}>
-                  <span>Boss power</span><strong>{results ? `${team.points.toLocaleString()} pts` : 'Unavailable'}</strong>
+                  <span>{t('synergyShinyWar2026.powerLabel')}</span><strong>{results ? `${team.points.toLocaleString()} ${t('synergyShinyWar2026.pts')}` : t('synergyShinyWar2026.unavailable')}</strong>
                 </div>
                 {results && <div
                   className={styles.powerTrack}
@@ -189,20 +191,20 @@ export default function SynergyShinyWar2026() {
                     />
                   </div>
                 </div>
-                <p className={styles.bossLabel}>Legendary boss</p>
+                <p className={styles.bossLabel}>{t('synergyShinyWar2026.bossLabel')}</p>
                 <h3>{team.name}</h3>
-                <p className={styles.captain}>Captain: {team.captain}</p>
+                <p className={styles.captain}>{t('synergyShinyWar2026.captain')}: {team.captain}</p>
                 <p className={styles.captainQuote}><q>{team.captainQuote}</q></p>
                 <details className={styles.roster}>
-                  <summary>Team roster <span>{team.roster.length} {team.roster.length === 1 ? 'player' : 'players'}</span></summary>
+                  <summary>{t('synergyShinyWar2026.teamRoster')} <span>{team.roster.length} {team.roster.length === 1 ? t('synergyShinyWar2026.player') : t('synergyShinyWar2026.players')}</span></summary>
                   {team.roster.length ? (
                     <ul>{team.roster.map(player => (
                       <li key={player.name.toLowerCase()}>
-                        <span>{player.name}{player.captain && <> <small>Captain</small></>}</span>
-                        <strong>{player.points == null ? 'Unavailable' : `${player.points.toLocaleString()} pts`}</strong>
+                        <span>{player.name}{player.captain && <> <small>{t('synergyShinyWar2026.captain')}</small></>}</span>
+                        <strong>{player.points == null ? t('synergyShinyWar2026.unavailable') : `${player.points.toLocaleString()} ${t('synergyShinyWar2026.pts')}`}</strong>
                       </li>
                     ))}</ul>
-                  ) : <p>No players announced yet.</p>}
+                  ) : <p>{t('synergyShinyWar2026.noPlayersAnnounced')}</p>}
                 </details>
               </article>
             )
@@ -213,65 +215,65 @@ export default function SynergyShinyWar2026() {
       <section className={styles.infoSection} aria-labelledby="scoring-heading">
         <details className={styles.scoringDetails}>
           <summary id="scoring-heading" className={styles.summaryHeading}>
-            <span>Scoring / Bonus Days</span>
+            <span>{t('synergyShinyWar2026.scoringBonusDays')}</span>
             <span className={styles.summaryChevron} aria-hidden="true">▼</span>
           </summary>
           <div className={styles.scoringContent}>
             <div className={styles.scoringCategory}>
-              <h3>Scoring</h3>
-              <p className={styles.scoringNote}>This is placeholder for now and may change before the final event, currently just uses SHOTM point system</p>
+              <h3>{t('synergyShinyWar2026.scoring')}</h3>
+              <p className={styles.scoringNote}>{t('synergyShinyWar2026.scoringNote')}</p>
               <div className={styles.scoringTable}>
                 <div className={styles.scoringSection}>
-                  <h4>Base Tier Points</h4>
+                  <h4>{t('synergyShinyWar2026.baseAnnounce')}</h4>
                   <ul className={styles.scoringList}>
-                    <li><span>Tier 0</span> <strong>50 points</strong></li>
-                    <li><span>Tier 1</span> <strong>45 points</strong></li>
-                    <li><span>Tier 2</span> <strong>40 points</strong></li>
-                    <li><span>Tier 3</span> <strong>30 points</strong></li>
-                    <li><span>Tier 4</span> <strong>15 points</strong></li>
-                    <li><span>Tier 5</span> <strong>10 points</strong></li>
-                    <li><span>Tier 6</span> <strong>5 points</strong></li>
-                    <li><span>Tier 7</span> <strong>3 points</strong></li>
+                    <li><span>{t('synergyShinyWar2026.tierPoints.tier0')}</span> <strong>{t('synergyShinyWar2026.tierPoints.50')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.tierPoints.tier1')}</span> <strong>{t('synergyShinyWar2026.tierPoints.45')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.tierPoints.tier2')}</span> <strong>{t('synergyShinyWar2026.tierPoints.40')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.tierPoints.tier3')}</span> <strong>{t('synergyShinyWar2026.tierPoints.30')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.tierPoints.tier4')}</span> <strong>{t('synergyShinyWar2026.tierPoints.15')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.tierPoints.tier5')}</span> <strong>{t('synergyShinyWar2026.tierPoints.10')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.tierPoints.tier6')}</span> <strong>{t('synergyShinyWar2026.tierPoints.5')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.tierPoints.tier7')}</span> <strong>{t('synergyShinyWar2026.tierPoints.3')}</strong></li>
                   </ul>
                 </div>
                 
                 <div className={styles.scoringSection}>
-                  <h4>Trait Bonuses</h4>
+                  <h4>{t('synergyShinyWar2026.traitBonuses')}</h4>
                   <ul className={styles.scoringList}>
-                    <li><span>Alpha</span> <strong>100 points</strong></li>
-                    <li><span>Costumed</span> <strong>40 points</strong> <span className={styles.note}>(or base tier if higher)</span></li>
-                    <li><span>Headbutt</span> <strong>+10 points</strong></li>
-                    <li><span>Secret Shiny</span> <strong>+10 points</strong></li>
-                    <li><span>Egg</span> <strong>+5 points</strong></li>
-                    <li><span>Safari</span> <strong>+5 points</strong></li>
-                    <li><span>Event</span> <strong>+5 points</strong></li>
-                    <li><span>Honey Tree</span> <strong>+5 points</strong></li>
-                    <li><span>Fossil</span> <strong>+5 points</strong></li>
-                    <li><span>Swarm</span> <strong>+5 points</strong></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.alpha')}</span> <strong>{t('synergyShinyWar2026.traitBonus.alphaPoints')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.costumed')}</span> <strong>{t('synergyShinyWar2026.traitBonus.costumPoints')}</strong> <span className={styles.note}>{t('synergyShinyWar2026.traitBonus.costumNote')}</span></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.headbutt')}</span> <strong>{t('synergyShinyWar2026.traitBonus.headbuttPoints')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.secretShiny')}</span> <strong>{t('synergyShinyWar2026.traitBonus.secretPoints')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.egg')}</span> <strong>{t('synergyShinyWar2026.traitBonus.eggPoints')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.safari')}</span> <strong>{t('synergyShinyWar2026.traitBonus.safariPoints')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.event')}</span> <strong>{t('synergyShinyWar2026.traitBonus.eventPoints')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.honeyTree')}</span> <strong>{t('synergyShinyWar2026.traitBonus.honeyPoints')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.fossil')}</span> <strong>{t('synergyShinyWar2026.traitBonus.fossilPoints')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.swarm')}</span> <strong>{t('synergyShinyWar2026.traitBonus.swarmPoints')}</strong></li>
                   </ul>
                 </div>
               </div>
             </div>
             
             <div className={styles.scoringCategory}>
-              <h3>Bonus Days</h3>
-              <p className={styles.bonusDescription}>Bonus days start when it becomes the bonus day in UTC-12 (earliest timezone) and end when it passes in UTC+14 (latest timezone), lasting approximately 36 hours total across all time zones.</p>
+              <h3>{t('synergyShinyWar2026.bonusDays')}</h3>
+              <p className={styles.bonusDescription}>{t('synergyShinyWar2026.bonusDaysDescription')}</p>
               <div className={styles.bonusDaysList}>
                 <BonusDay 
-                  name="Type Match Tuesdays"
-                  description="Types will be selected at random, every shiny matching these types are worth +1 Points"
+                  name={t('synergyShinyWar2026.bonusDays.typeMatchTuesdays')}
+                  description={t('synergyShinyWar2026.typeMatchDescription')}
                 />
                 <BonusDay 
-                  name="Fishing Friday"
-                  description="Bonus +3 Points to all Fished Shinies"
+                  name={t('synergyShinyWar2026.bonusDays.fishingFriday')}
+                  description={t('synergyShinyWar2026.fishingDescription')}
                 />
                 <BonusDay 
-                  name="Single Saturdays"
-                  description="Bonus +6 Points to all single caught Shinies"
+                  name={t('synergyShinyWar2026.bonusDays.singleSaturdays')}
+                  description={t('synergyShinyWar2026.singleDescription')}
                 />
                 <BonusDay 
-                  name="Safari Sunday"
-                  description="Bonus +10 Points to any wild caught Safari Shiny"
+                  name={t('synergyShinyWar2026.bonusDays.safariSunday')}
+                  description={t('synergyShinyWar2026.safariDescription')}
                 />
               </div>
             </div>
@@ -281,32 +283,32 @@ export default function SynergyShinyWar2026() {
 
       <section className={styles.hitSection} aria-labelledby="hits-heading">
         <div className={styles.sectionHeading}>
-          <p className={styles.kicker}>The battle log</p>
-          <h2 id="hits-heading">Hit List</h2>
+          <p className={styles.kicker}>{t('synergyShinyWar2026.battleLog')}</p>
+          <h2 id="hits-heading">{t('synergyShinyWar2026.hitList')}</h2>
         </div>
-        <div className={styles.viewToggle} role="group" aria-label="Hit list view">
+        <div className={styles.viewToggle} role="group" aria-label={t('synergyShinyWar2026.hitList')}>
           
-          <button type="button" aria-pressed={hitView === 'teams'} onClick={() => setHitView('teams')}>Team columns</button>
-          <button type="button" aria-pressed={hitView === 'all'} onClick={() => setHitView('all')}>All hits</button>
+          <button type="button" aria-pressed={hitView === 'teams'} onClick={() => setHitView('teams')}>{t('synergyShinyWar2026.teamColumns')}</button>
+          <button type="button" aria-pressed={hitView === 'all'} onClick={() => setHitView('all')}>{t('synergyShinyWar2026.allHits')}</button>
         </div>
         {isPending ? (
           <div className={styles.empty} role="status">
-            {fetchStatus === 'paused' ? 'Waiting to retry loading showcase results...' : 'Loading showcase results...'}
+            {fetchStatus === 'paused' ? t('synergyShinyWar2026.waitingToRetry') : t('synergyShinyWar2026.loadingResults')}
           </div>
         ) : error ? (
-          <div className={styles.empty} role="alert">Could not load showcase results. Please try again later.</div>
+          <div className={styles.empty} role="alert">{t('synergyShinyWar2026.errorLoading')}</div>
         ) : hitView === 'teams' && results ? (
           <div className={styles.hitColumns}>
             {teams.map(team => {
               const teamHits = results.hits.filter(hit => hit.team === team.id)
               return (
-                <section key={team.id} className={styles.hitColumn} aria-label={`${team.name} hits`}>
+                <section key={team.id} className={styles.hitColumn} aria-label={`${team.name} ${t('synergyShinyWar2026.hitList')}`}>
                   <h3>{team.name}</h3>
                   {teamHits.length ? (
                     <div className={styles.columnHits}>
-                      {teamHits.map(hit => <HitCard key={hit.id} hit={hit} teamName={team.name} />)}
+                      {teamHits.map(hit => <HitCard key={hit.id} hit={hit} teamName={team.name} t={t} />)}
                     </div>
-                  ) : <p className={styles.columnEmpty}>No shiny hits recorded yet.</p>}
+                  ) : <p className={styles.columnEmpty}>{t('synergyShinyWar2026.noHitsColumn')}</p>}
                 </section>
               )
             })}
@@ -315,14 +317,14 @@ export default function SynergyShinyWar2026() {
           <div className={styles.hitList}>
             {results.hits.map(hit => {
               const team = teams.find(entry => entry.id === hit.team)
-              return <HitCard key={hit.id} hit={hit} teamName={team?.name || hit.team} />
+              return <HitCard key={hit.id} hit={hit} teamName={team?.name || hit.team} t={t} />
             })}
           </div>
         ) : (
           <div className={styles.empty}>
             <span aria-hidden="true">✦</span>
-            <strong>The battle log awaits</strong>
-            <p>No shiny hits have been recorded yet.</p>
+            <strong>{t('synergyShinyWar2026.battleLogAwaits')}</strong>
+            <p>{t('synergyShinyWar2026.noShinyHits')}</p>
           </div>
         )}
       </section>

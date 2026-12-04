@@ -24,38 +24,38 @@ const DEFAULT_EXPORT_OPTIONS = {
   lowestEncounterShiny: true,
 }
 
-const EXPORT_FIELDS = [
-  { key: 'totalEncounters', label: 'Total Encounters' },
-  { key: 'totalShinies', label: 'Total Shinies' },
-  { key: 'averageEncounterPerShiny', label: 'Average Encounter Per Shiny' },
-  { key: 'totalEggEncounters', label: 'Egg Encounters' },
-  { key: 'totalAlphaEncounters', label: 'Alpha Encounters' },
-  { key: 'totalWildOtherEncounters', label: 'Wild Other Encounters *non horde*' },
-  { key: 'totalRareEncounters', label: 'Rare Encounters' },
-  { key: 'totalFossilEncounters', label: 'Fossil Encounters' },
-  { key: 'includeTimeBreakdown', label: 'Include Days/Weeks' },
-  { key: 'averageEncounterPerHour', label: 'Avg Encounter Per Hour' },
-  { key: 'topSeen', label: 'Top Seen Pokemon' },
-  { key: 'topRareSeen', label: 'Top Rare Seen Pokemon' },
-  { key: 'highestIvShiny', label: 'Highest IV Shiny' },
-  { key: 'lowestIvShiny', label: 'Lowest IV Shiny' },
-  { key: 'highestEncounterShiny', label: 'Highest Encounter Shiny' },
-  { key: 'lowestEncounterShiny', label: 'Lowest Encounter Shiny' },
+const EXPORT_FIELDS_KEYS = [
+  { exportKey: 'totalEncounters', translationKey: 'totalEncounters' },
+  { exportKey: 'totalShinies', translationKey: 'totalShinies' },
+  { exportKey: 'averageEncounterPerShiny', translationKey: 'averageEncounterPerShiny' },
+  { exportKey: 'totalEggEncounters', translationKey: 'totalEggEncounters' },
+  { exportKey: 'totalAlphaEncounters', translationKey: 'totalAlphaEncounters' },
+  { exportKey: 'totalWildOtherEncounters', translationKey: 'totalWildEncounters' },
+  { exportKey: 'totalRareEncounters', translationKey: 'totalRareEncounters' },
+  { exportKey: 'totalFossilEncounters', translationKey: 'totalFossilEncounters' },
+  { exportKey: 'includeTimeBreakdown', translationKey: 'includeDaysWeeks' },
+  { exportKey: 'averageEncounterPerHour', translationKey: 'averageEncounterPerHour' },
+  { exportKey: 'topSeen', translationKey: 'topSeenPokemon' },
+  { exportKey: 'topRareSeen', translationKey: 'topRareSeenPokemon' },
+  { exportKey: 'highestIvShiny', translationKey: 'highestIvShiny' },
+  { exportKey: 'lowestIvShiny', translationKey: 'lowestIvShiny' },
+  { exportKey: 'highestEncounterShiny', translationKey: 'highestEncounterShiny' },
+  { exportKey: 'lowestEncounterShiny', translationKey: 'lowestEncounterShiny' },
 ]
 
-const EDITABLE_FIELDS = [
-  { key: 'totalEncounters', label: 'Total Encounters', type: 'number' },
-  { key: 'totalShinies', label: 'Total Shinies', type: 'number' },
-  { key: 'averageEncounterPerShiny', label: 'Average Encounter Per Shiny', type: 'number' },
-  { key: 'totalEggEncounters', label: 'Egg Encounters', type: 'number' },
-  { key: 'totalAlphaEncounters', label: 'Alpha Encounters', type: 'number' },
-  { key: 'totalWildOtherEncounters', label: 'Wild Other Encounters', type: 'number' },
-  { key: 'totalRareEncounters', label: 'Rare Encounters', type: 'number' },
-  { key: 'totalFossilEncounters', label: 'Fossil Encounters', type: 'number' },
-  { key: 'highestIvShiny', label: 'Highest IV Shiny', type: 'text' },
-  { key: 'lowestIvShiny', label: 'Lowest IV Shiny', type: 'text' },
-  { key: 'highestEncounterShiny', label: 'Highest Encounter Shiny', type: 'text' },
-  { key: 'lowestEncounterShiny', label: 'Lowest Encounter Shiny', type: 'text' },
+const EDITABLE_FIELDS_KEYS = [
+  { key: 'totalEncounters', type: 'number', translationKey: 'totalEncounters' },
+  { key: 'totalShinies', type: 'number', translationKey: 'totalShinies' },
+  { key: 'averageEncounterPerShiny', type: 'number', translationKey: 'averageEncounterPerShiny' },
+  { key: 'totalEggEncounters', type: 'number', translationKey: 'totalEggEncounters' },
+  { key: 'totalAlphaEncounters', type: 'number', translationKey: 'totalAlphaEncounters' },
+  { key: 'totalWildOtherEncounters', type: 'number', translationKey: 'totalWildEncounters' },
+  { key: 'totalRareEncounters', type: 'number', translationKey: 'totalRareEncounters' },
+  { key: 'totalFossilEncounters', type: 'number', translationKey: 'totalFossilEncounters' },
+  { key: 'highestIvShiny', type: 'text', translationKey: 'highestIvShiny' },
+  { key: 'lowestIvShiny', type: 'text', translationKey: 'lowestIvShiny' },
+  { key: 'highestEncounterShiny', type: 'text', translationKey: 'highestEncounterShiny' },
+  { key: 'lowestEncounterShiny', type: 'text', translationKey: 'lowestEncounterShiny' },
 ]
 
 function normalizeName(name = '') {
@@ -623,6 +623,16 @@ export default function PlayerCardGenerator() {
   }, [manualValues, stats])
   const hasManualEdits = hasManualOverrides(manualValues)
 
+  const EXPORT_FIELDS = useMemo(() => 
+    EXPORT_FIELDS_KEYS.map(field => ({ key: field.exportKey, label: t(`playerCardGenerator.${field.translationKey}`) })),
+    [t]
+  )
+
+  const EDITABLE_FIELDS = useMemo(() => 
+    EDITABLE_FIELDS_KEYS.map(field => ({ ...field, label: t(`playerCardGenerator.${field.translationKey}`) })),
+    [t]
+  )
+
   async function handleJsonUpload(event) {
     const file = event.target.files?.[0]
     if (!file) return
@@ -679,36 +689,34 @@ export default function PlayerCardGenerator() {
     <div className={styles.page}>
       <header className={styles.header}>
         <h1>{t('playerCardGenerator.title')}</h1>
-        <p>Upload an encounter tracker JSON, add your PokeMMO name and trainer image, then export a clean player card.</p>
+        <p>{t('playerCardGenerator.headerDescription')}</p>
       </header>
 
       <details className={styles.helpPanel} open>
-        <summary>How to use this page</summary>
+        <summary>{t('playerCardGenerator.instructions')}</summary>
         <div className={styles.helpContent}>
           <article>
-            <h2>How to get encounter tracker data</h2>
+            <h2>{t('playerCardGenerator.trackerDataTitle')}</h2>
             <p>
-              Open the settings in game and navigate to Utilities, click Dump Moddable Resources, then check Encounter
-              Tracker. Open the PokeMMO folder, go to Dump &gt; Resources &gt; Dump.zip. Extract the
-              encounter_tracker.json from the Dump.zip, then upload it to Tracker JSON.
+              {t('playerCardGenerator.trackerDataDescription')}
             </p>
           </article>
 
           <article>
-            <h2>How to get my player image?</h2>
-            <p>You can screenshot your character from the Player Card in game, or upload any photo you want.</p>
+            <h2>{t('playerCardGenerator.playerImageTitle')}</h2>
+            <p>{t('playerCardGenerator.playerImageDescription')}</p>
           </article>
 
           <article>
-            <h2>How to download the card?</h2>
-            <p>Click the download button.</p>
+            <h2>{t('playerCardGenerator.downloadCardTitle')}</h2>
+            <p>{t('playerCardGenerator.downloadCardDescription')}</p>
           </article>
         </div>
       </details>
 
       <section className={styles.controls} aria-label="Player card inputs">
         <label className={styles.field}>
-          <span>Player Name</span>
+          <span>{t('playerCardGenerator.playerName')}</span>
           <input
             type="text"
             value={playerName}
@@ -718,7 +726,7 @@ export default function PlayerCardGenerator() {
         </label>
 
         <label className={styles.field}>
-          <span>Player Time</span>
+          <span>{t('playerCardGenerator.playerTime')}</span>
           <input
             type="text"
             value={playerTime}
@@ -728,7 +736,7 @@ export default function PlayerCardGenerator() {
         </label>
 
         <label className={styles.fileField}>
-          <span>Tracker JSON</span>
+          <span>{t('playerCardGenerator.trackerJson')}</span>
           <input type="file" accept="application/json,.json" onChange={handleJsonUpload} />
         </label>
 
@@ -739,7 +747,7 @@ export default function PlayerCardGenerator() {
       </section>
 
       {error && <div className={styles.error}>{error}</div>}
-      {fileName && !error && <div className={styles.fileStatus}>Loaded {fileName}</div>}
+      {fileName && !error && <div className={styles.fileStatus}>{t('playerCardGenerator.fileLoaded', { filename: fileName })}</div>}
 
       {stats && cardStats ? (
         <>
@@ -752,14 +760,14 @@ export default function PlayerCardGenerator() {
             <StatCard label={t('playerCardGenerator.totalWildEncounters')} value={cardStats.totalWildOtherEncounters} />
             <StatCard label={t('playerCardGenerator.totalRareEncounters')} value={cardStats.totalRareEncounters} />
             <StatCard label={t('playerCardGenerator.totalFossilEncounters')} value={cardStats.totalFossilEncounters} />
-            <StatCard label="Highest IV Shiny" value={cardStats.highestIvShiny} detail={cardStats.highestIvShinyIvs} textValue />
-            <StatCard label="Lowest IV Shiny" value={cardStats.lowestIvShiny} detail={cardStats.lowestIvShinyIvs} textValue />
-            <StatCard label="Highest Encounter Shiny" value={cardStats.highestEncounterShiny} textValue />
-            <StatCard label="Lowest Encounter Shiny" value={cardStats.lowestEncounterShiny} textValue />
+            <StatCard label={t('playerCardGenerator.highestIvShiny')} value={cardStats.highestIvShiny} detail={cardStats.highestIvShinyIvs} textValue />
+            <StatCard label={t('playerCardGenerator.lowestIvShiny')} value={cardStats.lowestIvShiny} detail={cardStats.lowestIvShinyIvs} textValue />
+            <StatCard label={t('playerCardGenerator.highestEncounterShiny')} value={cardStats.highestEncounterShiny} textValue />
+            <StatCard label={t('playerCardGenerator.lowestEncounterShiny')} value={cardStats.lowestEncounterShiny} textValue />
           </section>
 
           <section className={styles.checklist} aria-label="Player card PNG options">
-            <h2>PNG Checklist</h2>
+            <h2>{t('playerCardGenerator.pngChecklist')}</h2>
             <div className={styles.checklistGrid}>
               {EXPORT_FIELDS.map(field => (
                 <label key={field.key}>
@@ -775,8 +783,8 @@ export default function PlayerCardGenerator() {
           </section>
 
           <section className={styles.manualEditor} aria-label="Manual player card value edits">
-            <h2>Manual Edits</h2>
-            {hasManualEdits && <span className={styles.editedBadge}>Edited marker will appear on PNG</span>}
+            <h2>{t('playerCardGenerator.manualEdits')}</h2>
+            {hasManualEdits && <span className={styles.editedBadge}>{t('playerCardGenerator.editedMarker')}</span>}
             <div className={styles.manualGrid}>
               {EDITABLE_FIELDS.map(field => (
                 <label key={field.key} className={styles.field}>
@@ -801,7 +809,7 @@ export default function PlayerCardGenerator() {
                     {imagePreview ? (
                       <img src={imagePreview} alt="" />
                     ) : (
-                      <span>No image uploaded</span>
+                      <span>{t('playerCardGenerator.noImageUploaded')}</span>
                     )}
                   </div>
                   <div className={styles.playerTime}>
@@ -815,7 +823,7 @@ export default function PlayerCardGenerator() {
                 </div>
                 <div>
                   <h2>{playerName || 'PokeMMO Player'}</h2>
-                  <p>Encounter Tracker Card</p>
+                  <p>{t('playerCardGenerator.encounterTrackerCard')}</p>
                 </div>
               </div>
 
@@ -827,7 +835,7 @@ export default function PlayerCardGenerator() {
             </div>
 
             <button className={styles.downloadButton} onClick={handleDownload} disabled={isDownloading}>
-              {isDownloading ? 'Generating...' : 'Download Player Card PNG'}
+              {isDownloading ? t('playerCardGenerator.generating') : t('playerCardGenerator.downloadPlayerCard')}
             </button>
           </section>
 

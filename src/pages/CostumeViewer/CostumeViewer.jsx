@@ -171,13 +171,13 @@ export default function CostumeViewer() {
                 className={styles.navButton}
                 onClick={handlePrevious}
               >
-                ◀ Previous
+                ◀ {t('common.previous')}
               </button>
               <button 
                 className={styles.navButton}
                 onClick={handleNext}
               >
-                Next ▶
+                {t('common.next')} ▶
               </button>
             </div>
           </div>

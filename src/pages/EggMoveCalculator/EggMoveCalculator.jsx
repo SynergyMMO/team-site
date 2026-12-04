@@ -75,16 +75,6 @@ function getPokemonKey(pokemon, fallbackKey = null) {
   return namedKey
 }
 
-function formatEggGroup(group) {
-  const lower = String(group || '').toLowerCase()
-  if (lower === 'watera') return 'Water A'
-  if (lower === 'waterb') return 'Water B'
-  if (lower === 'waterc') return 'Water C'
-  if (lower === 'humanshape') return 'Human-Like'
-  if (lower === 'no-eggs') return 'Undiscovered'
-  return titleCase(lower)
-}
-
 function getMoveKey(move) {
   return normalize(move?.name)
 }
@@ -433,23 +423,37 @@ function findMoveChains(targetKey, moveName) {
   return { receiver, chains }
 }
 
-function describeStep(fromKey, edge, index, moveName) {
+function describeStep(fromKey, edge, index, moveName, t) {
   const fromName = titleCase(pokemonData[fromKey]?.name || fromKey)
   const toName = titleCase(pokemonData[edge.to]?.name || edge.to)
-  const groups = edge.sharedGroups.map(formatEggGroup).join(', ')
-  return `Breed ${fromName} with ${toName} through ${groups} to pass ${moveName}.`
+  const groups = edge.sharedGroups.map(group => {
+    const lower = String(group || '').toLowerCase()
+    return t(`eggGroups.${lower}`, titleCase(lower))
+  }).join(', ')
+  return t('eggMoveCalculator.breedInstruction', {
+    from: fromName,
+    to: toName,
+    groups: groups,
+    move: moveName
+  })
 }
 
 export default function EggMoveCalculator() {
   const { t } = useTranslation()
+  
+  const formatEggGroup = (group) => {
+    const lower = String(group || '').toLowerCase()
+    return t(`eggGroups.${lower}`, titleCase(lower))
+  }
+
   useDocumentHead({
-    title: 'PokeMMO Egg Move Calculator',
+    title: t('eggMoveCalculator.title'),
     description: 'Calculate PokeMMO egg move breeding chains from natural move learners through shared egg groups.',
     canonicalPath: '/egg-move-calculator/',
     breadcrumbs: [
-      { name: 'Home', url: '/' },
-      { name: 'Tools', url: '/tools' },
-      { name: 'Egg Move Calculator', url: '/egg-move-calculator' },
+      { name: t('navigation.home'), url: '/' },
+      { name: t('navigation.tools'), url: '/tools' },
+      { name: t('eggMoveCalculator.title'), url: '/egg-move-calculator' },
     ],
   })
 
@@ -485,7 +489,7 @@ export default function EggMoveCalculator() {
         <div>
           <h1>{t('eggMoveCalculator.title')}</h1>
           <p className={styles.lede}>
-            Pick a Pokemon and one of its egg moves to find the shortest breeding line, currently in BETA.
+            {t('eggMoveCalculator.lede')}
           </p>
         </div>
       </header>
@@ -529,14 +533,14 @@ export default function EggMoveCalculator() {
         </label>
 
         <label className={styles.field}>
-          <span>Egg Move</span>
+          <span>{t('eggMoveCalculator.eggMove')}</span>
           <select
             value={activeMove}
             onChange={(event) => setSelectedMove(event.target.value)}
             disabled={eggMoves.length === 0}
           >
             {eggMoves.length === 0 ? (
-              <option value="">No egg moves</option>
+              <option value="">{t('eggMoveCalculator.noEggMoves')}</option>
             ) : (
               eggMoves.map((move) => (
                 <option key={move} value={move}>
@@ -550,7 +554,7 @@ export default function EggMoveCalculator() {
 
       <section className={styles.targetPanel}>
         <div>
-          <span className={styles.summaryLabel}>Target</span>
+          <span className={styles.summaryLabel}>{t('eggMoveCalculator.target')}</span>
           <h2>{targetName}</h2>
           <div className={styles.chips}>
             {targetEggGroups.map((group) => (
@@ -562,20 +566,20 @@ export default function EggMoveCalculator() {
 
       <section className={styles.results} aria-label={t('eggMoveCalculator.breedingChains')}>
         <div className={styles.resultsHeader}>
-          <h2>{activeMove || 'Egg move'} lines</h2>
-          <span>{result.chains.length} result{result.chains.length === 1 ? '' : 's'}</span>
+          <h2>{activeMove || t('eggMoveCalculator.eggMove')} {t('eggMoveCalculator.lines')}</h2>
+          <span>{result.chains.length} {result.chains.length === 1 ? t('eggMoveCalculator.results') : t('eggMoveCalculator.resultsPlural')}</span>
         </div>
 
         {!activeMove && (
-          <p className={styles.empty}>This Pokemon has no egg moves in the current data.</p>
+          <p className={styles.empty}>{t('eggMoveCalculator.noEggMovesData')}</p>
         )}
 
         {activeMove && !result.receiver && (
-          <p className={styles.empty}>No breedable receiver was found for this move in the target family.</p>
+          <p className={styles.empty}>{t('eggMoveCalculator.noBreedableReceiver')}</p>
         )}
 
         {activeMove && result.receiver && result.chains.length === 0 && (
-          <p className={styles.empty}>No chain was found from a natural learner within {MAX_CHAIN_DEPTH} transfers.</p>
+          <p className={styles.empty}>{t('eggMoveCalculator.noChainFound', { maxDepth: MAX_CHAIN_DEPTH })}</p>
         )}
 
         <div className={styles.chainList}>
@@ -585,15 +589,15 @@ export default function EggMoveCalculator() {
               <section key={chain.nodes.join('>')} className={styles.chainCard}>
                 <div className={styles.chainTopline}>
                   <strong>{chain.nodes.map((node) => titleCase(pokemonData[node]?.name || node)).join(' -> ')}</strong>
-                  <span>{chain.steps.length} transfer{chain.steps.length === 1 ? '' : 's'}</span>
+                  <span>{chain.steps.length} {chain.steps.length === 1 ? t('eggMoveCalculator.transfer') : t('eggMoveCalculator.transfers')}</span>
                 </div>
                 <ol className={styles.steps}>
                   <li>
-                    Teach {activeMove} to <Link to={`/pokemon/${sourceKey}/`}>{titleCase(pokemonData[sourceKey]?.name || sourceKey)}</Link> by {chain.sourceMethod}.
+                    {t('common.teach')} {activeMove} {t('common.to')} <Link to={`/pokemon/${sourceKey}/`}>{titleCase(pokemonData[sourceKey]?.name || sourceKey)}</Link> {t('common.by')} {chain.sourceMethod}.
                   </li>
                   {chain.steps.map((step, index) => (
                     <li key={`${step.to}-${index}`}>
-                      {describeStep(chain.nodes[index], step, index, activeMove)}
+                      {describeStep(chain.nodes[index], step, index, activeMove, t)}
                     </li>
                   ))}
                 </ol>

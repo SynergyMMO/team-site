@@ -104,10 +104,6 @@ export default function SHOTM() {
   const { data, isLoading } = useDatabase()
   const { tierPoints, tierLookup } = useTierData()
   const selectedMonthKey = getMonthKey(currentMonth, currentYear)
-  const currentMonthDisplay = useMemo(
-    () => new Date(currentYear, getMonthIndex(currentMonth), 1).toLocaleString(undefined, { month: 'long' }),
-    [currentMonth, currentYear]
-  )
   const pausedMonthKeys = useMemo(
     () => new Set(shotmHistory.pausedMonths || []),
     []
@@ -243,12 +239,16 @@ export default function SHOTM() {
           if (showPoints) { setClosingPoints(true); setTimeout(() => { setShowPoints(false); setClosingPoints(false) }, 300) }
           else { setShowPoints(true) }
         }}>
-          How Points are Calculated {showPoints ? '\u25B2' : '\u25BC'}
+          {t('shotm.howPointsCalculated')} {showPoints ? '\u25B2' : '\u25BC'}
         </button>
         {(showPoints || closingPoints) && (
           <div className={`${styles.pointsContent} ${closingPoints ? styles.slideUp : ''}`}>
             {Object.entries(tierPoints).map(([tier, pts]) => <div key={tier}>{tier}: {pts}</div>)}
-            {Object.entries(TRAIT_POINTS).map(([trait, pts]) => <div key={trait}>{trait === 'Costumed' ? 'Costumed Mons' : trait}: {pts}</div>)}
+            {Object.entries(TRAIT_POINTS).map(([trait, pts]) => {
+              const traitKey = trait.replace(/\s+/g, '').replace(/[^a-zA-Z0-9]/g, '')
+              const translatedTrait = t(`shotm.${traitKey.charAt(0).toLowerCase() + traitKey.slice(1)}`, trait)
+              return <div key={trait}>{translatedTrait}: {pts}</div>
+            })}
           </div>
         )}
 
@@ -265,7 +265,7 @@ export default function SHOTM() {
               }
             }}
           >
-            ✨ Tier 3+ Shiny Highlights ✨ {showTiers ? '\u25B2' : '\u25BC'}
+            ✨ {t('shotm.tier3Highlights')} ✨ {showTiers ? '\u25B2' : '\u25BC'}
           </button>
 
 
@@ -305,10 +305,10 @@ export default function SHOTM() {
         <h1>{t('shotm.title')}</h1>
         <div className={styles.monthNav}>
           <h2 className={styles.monthTitle}>
-            {currentMonthDisplay} {currentYear}
+            {t(`shotm.${currentMonth}`)} {currentYear}
           </h2>
           <div className={styles.monthButtons}>
-            {hasPrevData && <button onClick={goPrev} className={styles.monthBtn}>&#9664; Previous</button>}
+            {hasPrevData && <button onClick={goPrev} className={styles.monthBtn}>&#9664; {t('common.previous')}</button>}
             {!selectedIsCurrent && <button onClick={goNext} className={styles.monthBtn}>{t('common.next')} &#9654;</button>}
           </div>
         </div>

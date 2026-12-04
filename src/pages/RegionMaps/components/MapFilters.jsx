@@ -12,6 +12,13 @@ export default function MapFilters({
   onChangeDebugMode,
 }) {
   const { t } = useTranslation()
+
+  const formatTypeName = (type) => {
+    if (!type) return ""
+    const lowerType = type.toLowerCase()
+    return t(`types.${lowerType}`, type.charAt(0).toUpperCase() + type.slice(1))
+  }
+
   return (
     <section className={styles.panelCard}>
       <h2 className={styles.panelTitle}>{t('regionMaps.filters')}</h2>
@@ -74,7 +81,7 @@ export default function MapFilters({
               className={`${styles.chip} ${filters.types.has(type) ? styles.chipActive : ''}`}
               onClick={() => onChangeFilters({ typeToggle: type })}
             >
-              {type}
+              {formatTypeName(type)}
             </button>
           ))}
         </div>

@@ -132,6 +132,14 @@ function formatEncounterSummary(spawn) {
 }
 
 function SpawnRow({ spawn }) {
+  const { t } = useTranslation()
+
+  const formatTypeName = (type) => {
+    if (!type) return ""
+    const lowerType = type.toLowerCase()
+    return t(`types.${lowerType}`, type.charAt(0).toUpperCase() + type.slice(1))
+  }
+
   const availabilityTags = getSpawnAvailabilityTags(spawn)
 
   return (
@@ -152,7 +160,7 @@ function SpawnRow({ spawn }) {
         ))}
       </span>
       <span className={styles.spawnMeta}>
-        {(spawn.types || []).join(' / ')} - {formatEncounterSummary(spawn)}
+        {(spawn.types || []).map(formatTypeName).join(' / ')} - {formatEncounterSummary(spawn)}
       </span>
     </li>
   )

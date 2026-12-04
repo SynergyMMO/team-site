@@ -1,15 +1,18 @@
 import { useState, useRef, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import styles from './CounterGenerator.module.css'
 
 export default function CounterGenerator() {
+  const { t } = useTranslation()
+  
   const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'Counter Generator', url: '/counter-generator' }
+    { name: t('navigation.home'), url: '/' },
+    { name: t('encounterGenerator.title'), url: '/counter-generator' }
   ];
 
   useDocumentHead({
-    title: 'Encounter Counter Generator',
+    title: t('encounterGenerator.title'),
     description: 'Create a custom PokeMMO encounter counter theme. Pick Pokemon, colours and layouts, then export a ready-to-use counter for your shiny hunts.',
     canonicalPath: '/counter-generator/',
     breadcrumbs
@@ -24,9 +27,9 @@ export default function CounterGenerator() {
     if (!file) return
 
     loadedFileRef.current = file
-    setStatus('File loaded. Press Generate to process.')
+    setStatus(t('encounterGenerator.fileLoadedMessage'))
     setGenerateEnabled(true)
-  }, []) 
+  }, [t])
  
   const resizeToBlob = useCallback((fileOrBlob, width, height) => {
     return new Promise((resolve, reject) => {
@@ -62,7 +65,7 @@ export default function CounterGenerator() {
   const handleGenerate = useCallback(async () => {
     const file = loadedFileRef.current
     if (!file) {
-      setStatus('Please upload a GIF or PNG first.')
+      setStatus(t('encounterGenerator.uploadFirstMessage'))
       return
     }
 
@@ -70,7 +73,7 @@ export default function CounterGenerator() {
     const h = Number(document.getElementById('gifHeight').value) || 250
     const userDuration = Number(document.getElementById('frameDuration').value) || 100
 
-    setStatus('Processing frames...')
+    setStatus(t('encounterGenerator.processingMessage'))
 
     try {
       const { parseGIF, decompressFrames } = await import('gifuct-js')
@@ -150,7 +153,7 @@ export default function CounterGenerator() {
         throw new Error('Unsupported file type. Please upload a GIF or PNG.')
       }
 
-      setStatus(`Extracted ${frames.length} frames. Loading XML templates...`)
+      setStatus(t('encounterGenerator.extractedFramesMessage', { count: frames.length }))
 
       const fetchXml = (path) => fetch(path).then(r => {
         if (!r.ok) throw new Error(`Failed to load ${path}: ${r.status}`)
@@ -222,22 +225,22 @@ export default function CounterGenerator() {
       a.download = outputZipName
       a.click()
 
-      setStatus('ZIP created successfully!')
+      setStatus(t('encounterGenerator.successMessage'))
     } catch (err) {
       console.error(err)
-      setStatus('Error processing file: ' + err.message)
+      setStatus(t('encounterGenerator.errorPrefix') + err.message)
     }
-  }, [resizeToBlob])
+  }, [resizeToBlob, t])
 
   return (
     <div className={styles.page}>
       <p className={styles.updateNotice}>
-        Currently working, The update limits counters to 13 frames total. This may or may not be a bug, and I hope existing themes from this website will auto-update/fix if they happen to fix this issue. If not, I will update this later and you will need to remake your theme once I do.
+        {t('encounterGenerator.updateNotice')}
       </p>
-      <h2>PokeMMO Encounter Counter Generator</h2>
+      <h2>{t('encounterGenerator.heading')}</h2>
 
       <div className={styles.formGroup}>
-        <label htmlFor="zipFileInput">Upload a gif or image</label>
+        <label htmlFor="zipFileInput">{t('encounterGenerator.uploadGif')}</label>
         <input
           id="zipFileInput"
           type="file"
@@ -247,45 +250,45 @@ export default function CounterGenerator() {
       </div>
 
       <div className={`${styles.formGroup} ${styles.sizeGroup}`}>
-        <label>Gif/Image Size</label>
+        <label>{t('encounterGenerator.gifImageSize')}</label>
         <div className={styles.sizeInputs}>
           <div>
-            <span>Width</span>
+            <span>{t('encounterGenerator.width')}</span>
             <input type="number" id="gifWidth" defaultValue={300} min={1} />
           </div>
           <div>
-            <span>Height</span>
+            <span>{t('encounterGenerator.height')}</span>
             <input type="number" id="gifHeight" defaultValue={250} min={1} />
           </div>
         </div>
       </div>
 
       <div className={styles.formGroup}>
-        <label htmlFor="zipName">Theme Name:</label>
+        <label htmlFor="zipName">{t('encounterGenerator.themeName')}</label>
         <input type="text" id="zipName" placeholder="Custom Theme.zip" defaultValue="Custom Theme" />
       </div>
 
       <div className={styles.formGroup}>
-        <label htmlFor="minimisedFile">Minimised Image (optional):</label>
+        <label htmlFor="minimisedFile">{t('encounterGenerator.minimisedImage')}</label>
         <input type="file" id="minimisedFile" accept="image/*" />
       </div>
 
       <div className={`${styles.formGroup} ${styles.sizeGroup}`}>
-        <label>Minimised Image Size</label>
+        <label>{t('encounterGenerator.minimisedImageSize')}</label>
         <div className={styles.sizeInputs}>
           <div>
-            <span>Width</span>
+            <span>{t('encounterGenerator.width')}</span>
             <input type="number" id="miniWidth" defaultValue={200} min={1} />
           </div>
           <div>
-            <span>Height</span>
+            <span>{t('encounterGenerator.height')}</span>
             <input type="number" id="miniHeight" defaultValue={50} min={1} />
           </div>
         </div>
       </div>
 
       <div className={styles.formGroup}>
-        <label htmlFor="frameDuration">Frame Duration (ms)</label>
+        <label htmlFor="frameDuration">{t('encounterGenerator.frameDuration')}</label>
         <input type="number" id="frameDuration" defaultValue={100} min={1} step={1} />
       </div>
 
@@ -296,7 +299,7 @@ export default function CounterGenerator() {
         disabled={!generateEnabled}
         onClick={handleGenerate}
       >
-        Generate XML & Zip
+        {t('encounterGenerator.generateBtn')}
       </button>
     </div>
   )

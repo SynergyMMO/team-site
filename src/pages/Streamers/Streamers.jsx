@@ -8,7 +8,7 @@ export default function Streamers() {
   const { t } = useTranslation()
   const breadcrumbs = [
     { name: 'Home', url: '/' },
-    { name: 'Streamers', url: '/streamers' }
+    { name: t('navigation.streamers'), url: '/streamers' }
   ];
 
   useDocumentHead({
@@ -23,7 +23,7 @@ export default function Streamers() {
     return (
       <div>
         <h1>
-          Team Synergy Streamers!
+          {t('streamers.heading')}
           <Link to="/admin" className="invisible-link">!</Link>
         </h1>
         <p style={{ textAlign: 'center', fontSize: '1.2rem', color: '#aaa' }}>{t('app.loading')}</p>
@@ -33,7 +33,7 @@ export default function Streamers() {
 
   if (error) {
   console.error("Error loading streamers:", error)
-  return <div className="message">Error loading streamers: {error.message}</div>
+  return <div className="message">{t('streamers.errorLoading', { error: error.message })}</div>
 }
 
 
@@ -42,13 +42,13 @@ export default function Streamers() {
   return (
     <div>
       <h1>
-        Team Synergy Streamers!
+        {t('streamers.heading')}
         <Link to="/admin" className="invisible-link">!</Link>
       </h1>
 
       {live.length > 0 && (
         <div className={styles.section}>
-          <h2 className={styles.sectionTitle}>Live Streamers</h2>
+          <h2 className={styles.sectionTitle}>{t('streamers.liveStreamers')}</h2>
           <div className={styles.wrapper}>
             {live.map(stream => (
               <a
@@ -60,7 +60,7 @@ export default function Streamers() {
               >
                 <div className={`${styles.card} ${styles.live}`}>
                   <img
-                    src={stream.profile_image_url} // use merged JSON profile_image_url
+                    src={stream.profile_image_url}
                     alt={`${stream.twitch_username} thumbnail`}
                     width="256"
                     height="144"
@@ -68,7 +68,7 @@ export default function Streamers() {
                   />
                   <p className={styles.playerName}>{stream.pokeName}</p>
                   <p className={styles.streamTitle}>{stream.last_stream_title}</p>
-                  <p className={styles.viewerCount}>{stream.last_viewer_count} viewers</p>
+                  <p className={styles.viewerCount}>{t('streamers.viewers', { count: stream.last_viewer_count })}</p>
                 </div>
               </a>
             ))}
@@ -77,7 +77,7 @@ export default function Streamers() {
       )}
 
       <div className={styles.section}>
-        <h2 className={styles.sectionTitle}>Offline Streamers</h2>
+        <h2 className={styles.sectionTitle}>{t('streamers.offlineStreamers')}</h2>
         <div className={styles.wrapper}>
           {offline.map(user => (
             <a

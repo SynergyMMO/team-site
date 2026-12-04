@@ -36,127 +36,127 @@ function formatPokemonName(name) {
 const PLAYER_LEADERBOARD_SECTIONS = [
   {
     key: 'luckiest',
-    title: 'Luckiest Players',
-    subtitle: 'Get a lottery ticket (don`t sell it!)',
+    titleKey: 'statistics.luckiest',
+    subtitleKey: 'statistics.luckiestSubtitle',
     value: (entry) => `${entry.averageEncounter.toFixed(0)} avg encounters`,
   },
   {
     key: 'unluckiest',
-    title: 'Unluckiest Players',
-    subtitle: 'Alright one of you is lying. (↓)',
+    titleKey: 'statistics.unluckiest',
+    subtitleKey: 'statistics.unlurkiestSubtitle',
     value: (entry) => `${entry.averageEncounter.toFixed(0)} avg encounters`,
   },
   {
     key: 'mostEncounters',
-    title: 'Most Encounters',
-    subtitle: 'Are you ok?',
+    titleKey: 'statistics.mostEncounters',
+    subtitleKey: 'statistics.mostEncountersSubtitle',
     value: (entry) => `${entry.totalEncounters.toLocaleString()} encounters`,
   },
   {
     key: 'highestDryStreak',
-    title: 'Highest Dry Streaks',
-    subtitle: 'The amount of hours wasted on this Pokemon...',
+    titleKey: 'statistics.highestDryStreak',
+    subtitleKey: 'statistics.highestDryStreakSubtitle',
     value: (entry) => `${entry.maxEncounter.toLocaleString()} encounters`,
     extra: (entry) => `Pokemon: ${formatPokemonName(entry.maxEncounterPokemon)}`,
   },
   {
     key: 'leastEncounter',
-    title: 'Lowest Encounter Shinies',
-    subtitle: 'Silver Spoon',
+    titleKey: 'statistics.lowestEncounter',
+    subtitleKey: 'statistics.lowestEncounterSubtitle',
     value: (entry) => `${entry.minEncounter.toLocaleString()} encounters`,
     extra: (entry) => `Pokemon: ${formatPokemonName(entry.minEncounterPokemon)}`,
   },
   {
     key: 'mostRares',
-    title: 'Most Rare Shinies',
-    subtitle: 'Most Tier 2/1/0 (and Alpha) shinies',
+    titleKey: 'statistics.mostRares',
+    subtitleKey: 'statistics.mostRaresSubtitle',
     value: (entry) => `${entry.rareCount} rare shinies`,
     extra: (entry) => entry.rarePokemons?.length ? `Pokemon: ${entry.rarePokemons.map(formatPokemonName).join(', ')}` : null,
   },
   {
     key: 'mostPhases',
-    title: 'Most Phases',
-    subtitle: 'You know you can leave, right?',
+    titleKey: 'statistics.mostPhases',
+    subtitleKey: 'statistics.mostPhasesSubtitle',
     value: (entry) => `${entry.phasesCount} shinies`,
     extra: (entry) => `${entry.topRoute || 'N/A'}`,
   },
   {
     key: 'mostInWeek',
-    title: 'Most Shinies in a Week',
-    subtitle: 'Mega Spooners',
+    titleKey: 'statistics.mostInWeek',
+    subtitleKey: 'statistics.mostInWeekSubtitle',
     value: (entry) => `${entry.mostInWeekCount} shinies`,
     extra: (entry) => entry.mostInWeekPokemons?.length ? `Pokemon: ${entry.mostInWeekPokemons.map(formatPokemonName).join(', ')}` : null,
   },
   {
     key: 'mostSingleEncounters',
-    title: 'Most Singled Encounters',
-    subtitle: 'Left, Right, Left, Right',
+    titleKey: 'statistics.mostSingleEncounters',
+    subtitleKey: 'statistics.mostSingleEncountersSubtitle',
     value: (entry) => `${entry.singleEncounterCount} singles`,
   },
   {
     key: 'most5xHordes',
-    title: 'Most 5x Hordes',
-    subtitle: 'Sweet Scent Salies',
+    titleKey: 'statistics.most5xHordes',
+    subtitleKey: 'statistics.most5xHordesSubtitle',
     value: (entry) => `${entry.horde5xCount} shinies`,
   },
   {
     key: 'mostFishingShinies',
-    title: 'Most Fishing Shinies',
-    subtitle: 'I`m Chumming!',
+    titleKey: 'statistics.mostFishing',
+    subtitleKey: 'statistics.mostFishingSubtitle',
     value: (entry) => `${entry.fishingCount} shinies`,
   },
   {
     key: 'mostFossilShinies',
-    title: 'Most Fossil Shinies',
-    subtitle: 'Certified museum supplier',
+    titleKey: 'statistics.mostFossil',
+    subtitleKey: 'statistics.mostFossilSubtitle',
     value: (entry) => `${entry.fossilCount} shinies`,
   },
   {
     key: 'mostSwarmShinies',
-    title: 'Most Swarm Shinies',
-    subtitle: 'Swarm enthusiasts',
+    titleKey: 'statistics.mostSwarm',
+    subtitleKey: 'statistics.mostSwarmSubtitle',
     value: (entry) => `${entry.swarmCount} shinies`,
   },
   {    
     key: 'mostHeadbuttShinies',
-    title: 'Most Headbutt Shinies',
-    subtitle: 'KaiDonos Category',
+    titleKey: 'statistics.mostHeadbutt',
+    subtitleKey: 'statistics.mostHeadbuttSubtitle',
     value: (entry) => `${entry.headbuttCount} shinies`,
   },
   {
     key: 'mostMysteriousBallShinies',
-    title: 'Most Mysterious Ball Shinies',
-    subtitle: 'Who even found those?',
+    titleKey: 'statistics.mostMysteriousBall',
+    subtitleKey: 'statistics.mostMysteriousBallSubtitle',
     value: (entry) => `${entry.mysteriousBallCount} shinies`,
   },
   {
     key: 'mostSafariCatches',
-    title: 'Most Safari Catches',
-    subtitle: 'It was meant to be!',
+    titleKey: 'statistics.mostSafariCatches',
+    subtitleKey: 'statistics.mostSafariCatchesSubtitle',
     value: (entry) => `${entry.safariCatchCount} catches`,
   },
   {
     key: 'mostSafariFlees',
-    title: 'Most Safari Flees',
-    subtitle: 'It wasnt meant to be...',
+    titleKey: 'statistics.mostSafariFlees',
+    subtitleKey: 'statistics.mostSafariFleesSubtitle',
     value: (entry) => `${entry.safariFleeCount} safari flees`,
   },
   {
     key: 'mostBountiesClaimed',
-    title: 'Most Bounties Claimed',
-    subtitle: 'Bring me my money!',
+    titleKey: 'statistics.mostBountiesClaimed',
+    subtitleKey: 'statistics.mostBountiesClaimedSubtitle',
     value: (entry) => `${entry.bountyClaimCount} claimed`,
   },
   {
     key: 'contributors',
-    title: 'Contributors',
-    subtitle: 'Most events + bounties hosted, does not include Flash events or events/bounties not listed on the website.',
+    titleKey: 'statistics.contributors',
+    subtitleKey: 'statistics.contributorsSubtitle',
     value: (entry) => `${entry.contributorCount} hosted`,
   },
   {
     key: 'mostTeamDexEntrys',
-    title: 'Most Team Dex Entrys',
-    subtitle: 'Most species-line entries only that player owns',
+    titleKey: 'statistics.mostTeamDex',
+    subtitleKey: 'statistics.mostTeamDexSubtitle',
     value: (entry) => `${entry.teamDexEntryCount} dex entries`,
     extra: (entry) => entry.teamDexPokemon?.length
       ? `Pokemon: ${entry.teamDexPokemon.map(formatPokemonName).join(', ')}`
@@ -164,8 +164,8 @@ const PLAYER_LEADERBOARD_SECTIONS = [
   },
   {
     key: 'newLivingDexEntry',
-    title: 'New Living Dex Entry',
-    subtitle: 'Most unique shiny species owned by only one player.',
+    titleKey: 'statistics.newLivingDex',
+    subtitleKey: 'statistics.newLivingDexSubtitle',
     value: (entry) => `${entry.newLivingDexEntryCount} entries`,
     extra: (entry) => entry.newLivingDexEntries?.length
       ? `Pokemon: ${entry.newLivingDexEntries.map(formatPokemonName).join(', ')}`
@@ -173,8 +173,8 @@ const PLAYER_LEADERBOARD_SECTIONS = [
   },
   {
     key: 'highestWildIvShiny',
-    title: 'Highest Wild IV Shiny',
-    subtitle: 'Highest total IV shiny from wild encounters (egg and gift methods excluded).',
+    titleKey: 'statistics.highestWildIV',
+    subtitleKey: 'statistics.highestWildIVSubtitle',
     value: (entry) => `IVs: ${entry.highestWildIvTotal}`,
     extra: (entry) => entry.highestWildIvPokemon
       ? `Pokemon: ${formatPokemonName(entry.highestWildIvPokemon)}${entry.highestWildIvSpread ? ` (${entry.highestWildIvSpread})` : ''}`
@@ -184,14 +184,14 @@ const PLAYER_LEADERBOARD_SECTIONS = [
 
 const ALL_TIME_TAB = {
   key: 'allTimePoints',
-  title: 'All-Time Point Leaderboards',
-  subtitle: 'All players ranked by total points',
+  titleKey: 'statistics.allTimePointLeaderboards',
+  subtitleKey: 'statistics.allPlayersRankedByTotalPoints',
 }
 
 const MOST_COMMON_POKEMON_TAB = {
   key: 'mostCommonPokemon',
-  title: 'Most Common Pokemon',
-  subtitle: 'Top 25 most commonly caught shiny Pokemon',
+  titleKey: 'statistics.mostCommonPokemon',
+  subtitleKey: 'statistics.topMostCommonCaughtShiny',
 }
 
 export default function TeamStatistics() {
@@ -335,8 +335,8 @@ export default function TeamStatistics() {
   }, [activeIndexEntries, data, searchQuery])
 
   const searchPlaceholder = activeCategory.key === MOST_COMMON_POKEMON_TAB.key
-    ? 'Search pokemon...'
-    : 'Search username...'
+    ? t('statistics.searchPokemon')
+    : t('statistics.searchUsername')
 
   if (isLoading) return <div className="message">{t('app.loading')}</div>
   if (error) return <div className="message">Error loading team statistics</div>
@@ -347,16 +347,19 @@ export default function TeamStatistics() {
       <img src={getAssetUrl('images/pagebreak.png')} alt="Page Break" className="pagebreak" />
 
       <section className={styles.section}>
-        <h2>Player Leaderboards (Top 3)</h2>
+        <h2>{t('statistics.playerLeaderboards')}</h2>
         <p className={styles.requirements}>
-          For tabs that require encounter data, It is only showing Players with at least {MINIMUM_STATS_REQUIREMENTS.totalEncounters.toLocaleString()} total encounters,
-          {' '}{MINIMUM_STATS_REQUIREMENTS.dataCompleteness}% data completeness, and {MINIMUM_STATS_REQUIREMENTS.shinyCount}+ shinies. if you meet these requirements and do not see yourself here, you will need to update your statistics on ShinyBoard.net. DM Hyper for more information
+          {t('statistics.minimumRequirements', {
+            count: MINIMUM_STATS_REQUIREMENTS.totalEncounters.toLocaleString(),
+            completeness: MINIMUM_STATS_REQUIREMENTS.dataCompleteness,
+            shiny: MINIMUM_STATS_REQUIREMENTS.shinyCount
+          })}
         </p>
         <div className={styles.grid}>
           {PLAYER_LEADERBOARD_SECTIONS.map((section) => (
             <article key={section.key} className={styles.card}>
-              <h3>{section.title}</h3>
-              <p className={styles.subtitle}>{section.subtitle}</p>
+              <h3>{t(section.titleKey)}</h3>
+              <p className={styles.subtitle}>{t(section.subtitleKey)}</p>
               <ol className={styles.list}>
                 {(playerLeaderboards?.[section.key] || []).map((entry, index) => {
                   const canonical = formatPlayerName(entry.name, data)
@@ -382,7 +385,7 @@ export default function TeamStatistics() {
       </section>
 
       <section className={styles.section}>
-        <h2>Statistics Index</h2>
+        <h2>{t('statistics.statisticsIndex')}</h2>
         <div className={styles.tabs} role="tablist" aria-label="All statistics index categories">
           {indexTabs.map((tab) => (
             <button
@@ -393,7 +396,7 @@ export default function TeamStatistics() {
               className={`${styles.tabButton} ${activeIndexTab === tab.key ? styles.tabButtonActive : ''}`}
               onClick={() => setActiveIndexTab(tab.key)}
             >
-              {tab.title}
+              {t(tab.titleKey)}
             </button>
           ))}
         </div>
@@ -408,8 +411,8 @@ export default function TeamStatistics() {
           />
         </div>
         <article key={activeCategory.key} className={styles.card}>
-          <h3>{activeCategory.title}</h3>
-          <p className={styles.subtitle}>{activeCategory.subtitle}</p>
+          <h3>{t(activeCategory.titleKey)}</h3>
+          <p className={styles.subtitle}>{t(activeCategory.subtitleKey)}</p>
           <ol key={`${activeCategory.key}-list`} className={styles.list}>
             {filteredIndexEntries.map((entry) => (
               <li key={`${activeCategory.key}-${entry.rank}-${entry.canonical}`}>
@@ -429,7 +432,7 @@ export default function TeamStatistics() {
             ))}
           </ol>
           {!filteredIndexEntries.length && (
-            <p className={styles.empty}>No entries match that search.</p>
+            <p className={styles.empty}>{t('statistics.noEntriesMatch')}</p>
           )}
         </article>
       </section>

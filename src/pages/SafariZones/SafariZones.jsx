@@ -395,7 +395,7 @@ function RegionContent({ region, initialArea }) {
             className={`${styles.areaPill} ${i === selectedArea ? styles.areaPillActive : ''}`}
             onClick={() => setSelectedArea(i)}
           >
-            {a.name}
+            {t(`safariZones.areaLocations.${a.name}`, a.name)}
           </button>
         ))}
       </div>
