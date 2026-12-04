@@ -1,4 +1,10 @@
 {
+  "languagePrompt": {
+    "title": "Would you like to switch to your browser's language?",
+    "switch": "Switch Language",
+    "remain": "Remain English",
+    "hint": "You can re-select your language on the Home page"
+  },
   "accessibility": {
     "hideHordes": "Hide {{pokemon}} hordes",
     "nextPokemon": "Next Pokémon",

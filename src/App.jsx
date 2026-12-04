@@ -4,6 +4,7 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Navbar from './components/Navbar/Navbar'
 import StarField from './components/StarField/StarField'
+import LanguagePrompt from './components/LanguagePrompt/LanguagePrompt'
 
 const Home = lazy(() => import('./pages/Home/Home'))
 const ShinyShowcase = lazy(() => import('./pages/ShinyShowcase/ShinyShowcase'))
@@ -103,6 +104,7 @@ export default function App() {
 
   return (
     <>
+      <LanguagePrompt />
       <Navbar />
       <section className="background" />
       <StarField />

@@ -1,4 +1,10 @@
 {
+  "languagePrompt": {
+    "title": "ブラウザの言語に切り替えますか？",
+    "switch": "言語を切り替える",
+    "remain": "英語のままにする",
+    "hint": "ホームページでいつでも言語を選び直せます"
+  },
   "accessibility": {
     "hideHordes": "{{pokemon}} の大群を隠す",
     "nextPokemon": "次のポケモン",

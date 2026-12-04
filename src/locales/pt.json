@@ -1,4 +1,10 @@
 {
+  "languagePrompt": {
+    "title": "Deseja mudar para o idioma do seu navegador?",
+    "switch": "Mudar idioma",
+    "remain": "Continuar em inglês",
+    "hint": "Você pode selecionar seu idioma novamente na página inicial"
+  },
   "accessibility": {
     "hideHordes": "Ocultar hordas de {{pokemon}}",
     "nextPokemon": "Próximo Pokémon",

@@ -1,4 +1,10 @@
 {
+  "languagePrompt": {
+    "title": "브라우저 언어로 변경하시겠습니까?",
+    "switch": "언어 변경",
+    "remain": "영어로 유지",
+    "hint": "홈 페이지에서 언어를 다시 선택할 수 있습니다"
+  },
   "accessibility": {
     "hideHordes": "{{pokemon}} 무리 숨기기",
     "nextPokemon": "다음 포켓몬",

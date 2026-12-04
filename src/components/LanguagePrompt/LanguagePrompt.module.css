@@ -1,0 +1,61 @@
+.dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 24px;
+  color: #eee;
+  background: #101018;
+  border: 1px solid rgba(74, 144, 226, 0.7);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.dialog h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+.dialog p {
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.actions button {
+  flex: 1 1 160px;
+  padding: 10px;
+  color: #fff;
+  background: rgba(74, 144, 226, 0.2);
+  border: 1px solid #6bb3ff;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.actions button:hover,
+.actions button:focus-visible {
+  background: rgba(74, 144, 226, 0.4);
+}
+
+.actions button span {
+  display: block;
+}
+
+.dialog .hint {
+  margin: 4px 0 0;
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+.dialog .translation {
+  color: #ccc;
+  font-size: 0.8rem;
+}

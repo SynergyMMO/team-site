@@ -1,4 +1,10 @@
 {
+  "languagePrompt": {
+    "title": "是否切换到浏览器的语言？",
+    "switch": "切换语言",
+    "remain": "继续使用英语",
+    "hint": "您可以在首页重新选择语言"
+  },
   "accessibility": {
     "hideHordes": "隐藏 {{pokemon}} 群",
     "nextPokemon": "下一个神奇宝贝",

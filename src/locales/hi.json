@@ -1,4 +1,10 @@
 {
+  "languagePrompt": {
+    "title": "क्या आप अपने ब्राउज़र की भाषा में बदलना चाहेंगे?",
+    "switch": "भाषा बदलें",
+    "remain": "अंग्रेज़ी में रहें",
+    "hint": "आप होम पेज पर अपनी भाषा फिर से चुन सकते हैं"
+  },
   "accessibility": {
     "hideHordes": "Hide {{pokemon}} hordes",
     "nextPokemon": "अगला पोकेमॉन",

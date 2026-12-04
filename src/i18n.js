@@ -33,9 +33,9 @@ i18n
     fallbackLng: 'en',
     supportedLngs: ['en', 'de', 'es', 'fr', 'ja', 'pt', 'zh-Hans', 'hi', 'it', 'ko', 'ar'],
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['localStorage'],
       lookupLocalStorage: 'team-site-language',
-      caches: ['localStorage'],
+      caches: [],
     },
     interpolation: {
       escapeValue: false,
@@ -44,6 +44,14 @@ i18n
       useSuspense: false,
     },
   })
+
+i18n.on('languageChanged', (language) => {
+  try {
+    window.localStorage.setItem('team-site-language', language)
+  } catch (error) {
+    console.warn('Failed to save language preference:', error)
+  }
+})
 
 if (typeof document !== 'undefined') {
   const updateDocumentLanguage = (language) => {
