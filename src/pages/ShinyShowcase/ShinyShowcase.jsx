@@ -9,6 +9,7 @@ import { getAssetUrl } from '../../utils/assets'
 import { getPlayerRole } from '../../config/playerRoles'
 import { API } from '../../api/endpoints'
 import styles from './ShinyShowcase.module.css'
+import { useTranslation } from 'react-i18next'
 
 const INITIAL_COUNT = 5
 const BATCH_SIZE = 5
@@ -42,6 +43,7 @@ function hasReaction(shiny) {
 }
 
 export default function ShinyShowcase() {
+  const { t } = useTranslation()
   useDocumentHead({
     title: 'Shiny Showcase - Team Synergy PokeMMO Community',
     description: 'Browse Team Synergy\'s 140+ member shiny collections. Track completion with our Pokédex, watch live Twitch streamers, and join competitions.',
@@ -167,8 +169,8 @@ export default function ShinyShowcase() {
     return () => observer.disconnect()
   }, [loadMore])
 
-  if (isLoading) return <div className="message">Loading...</div>
-  if (error) return <div className="message">Error loading data</div>
+  if (isLoading) return <div className="message">{t('shinyShowcase.loading')}</div>
+  if (error) return <div className="message">{t('common.noData')}</div>
 
   const playersToShow = playersWithFilteredShinies.slice(0, visibleCount)
   const hasMore = visibleCount < playersWithFilteredShinies.length
@@ -176,7 +178,7 @@ export default function ShinyShowcase() {
   return (
     <div>
       <h1 className="seo-optimized">
-        Shiny Showcase - Team Synergy PokeMMO Collections
+        {t('shinyShowcase.title')} - Team Synergy PokeMMO Collections
       </h1>
       <p className="seo-intro">
         Browse {playersWithFilteredShinies.length} Team Synergy member shiny collections. Track completion with our Pokédex, explore shiny hunting locations, and discover our community's best shinies.
@@ -187,13 +189,13 @@ export default function ShinyShowcase() {
       <div className={styles.videoContainer}>
         <h2>
           <a href="https://www.youtube.com/watch?v=G5zh-xZs-eg" target="_blank" rel="noopener noreferrer">
-            Watch our Shiny Showcase Video!
+            {t('shinyShowcase.title')}
           </a>
         </h2>
         <a href="https://www.youtube.com/watch?v=G5zh-xZs-eg" target="_blank" rel="noopener noreferrer">
           <img
             src={getAssetUrl('images/shinyshowcase.png')}
-            alt="Shiny Showcase Video"
+            alt={t('shinyShowcase.title')}
             className={styles.showcaseVideo}
             width="300"
             height="169"
@@ -214,7 +216,13 @@ export default function ShinyShowcase() {
               onClick={() => toggleShinyFilter(filter.key)}
               className={`${styles.filterChip} ${isActive ? styles.filterChipActive : ''}`}
             >
-              {filter.label}
+              {filter.key === 'Pkid' ? filter.label : t(`shinyShowcase.${({
+                Egg: 'eggs', Alpha: 'alphas', Safari: 'safari', Fossil: 'fossils',
+                Swarm: 'swarm', Fishing: 'fishing', Headbutt: 'headbutt',
+                'Altering Cave': 'alteringCave', Reaction: 'reaction',
+                MysteriousBall: 'mysteriousBall', 'Honey Tree': 'honeyTree',
+                'Secret Shiny': 'secretShiny', Event: 'event', Costumed: 'costumedPokemon',
+              })[filter.key]}`)}
             </button>
           )
         })}

@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { API } from '../../api/endpoints';
 import { usePokemonSprites } from '../../hooks/usePokemonSprites';
 import { useDocumentHead } from '../../hooks/useDocumentHead';
@@ -151,6 +152,7 @@ function PokemonSprite({ name }) {
 }
 
 export default function BountiesPage() {
+  const { t, i18n } = useTranslation()
   const [selectedMonth, setSelectedMonth] = useState(new Date().toLocaleString('default', { month: 'long' }));
   // Show popup only on Mondays (real life)
   const isMonday = new Date().getDay() === 1;
@@ -170,7 +172,7 @@ export default function BountiesPage() {
         setLoading(false);
       })
       .catch(() => {
-        setError('Failed to load bounties');
+        setError('errors.failedToLoadBounties');
         setLoading(false);
       });
   }, []);
@@ -189,6 +191,11 @@ export default function BountiesPage() {
   }, [monthCategories, selectedMonth]);
 
   const selectedMonthIndex = monthCategories.indexOf(selectedMonth);
+  const monthNumber = MONTH_NAMES.indexOf(selectedMonth);
+  const displayMonth = monthNumber === -1
+    ? selectedMonth
+    : new Intl.DateTimeFormat(i18n.resolvedLanguage || 'en', { month: 'long' })
+      .format(new Date(2000, monthNumber, 1));
   const prevMonth = selectedMonthIndex > 0 ? monthCategories[selectedMonthIndex - 1] : null;
   const nextMonth = selectedMonthIndex >= 0 && selectedMonthIndex < monthCategories.length - 1
     ? monthCategories[selectedMonthIndex + 1]
@@ -234,7 +241,7 @@ export default function BountiesPage() {
 
   return (
     <div className={styles['bounties-page']}>
-      <h1>Bounties</h1>
+      <h1>{t('bounties.title')}</h1>
 
       {/* Toggle Switch */}
       <div className={styles['bounties-switch']}>
@@ -242,13 +249,13 @@ export default function BountiesPage() {
           className={view === 'monthly' ? styles.active : ''}
           onClick={() => setView('monthly')}
         >
-          Monthly
+          {t('bounties.monthly')}
         </button>
         <button
           className={view === 'permanent' ? styles.active : ''}
           onClick={() => setView('permanent')}
         >
-          Permanent
+          {t('bounties.permanent')}
         </button>
       </div>
 
@@ -259,35 +266,35 @@ export default function BountiesPage() {
       {view === 'monthly' && monthCategories.length > 0 && (
         <div className={styles['bounties-header-controls']}>
           {prevMonth ? (
-            <button onClick={() => setSelectedMonth(prevMonth)}>&lt; Prev</button>
+            <button onClick={() => setSelectedMonth(prevMonth)}>&lt; {t('bounties.previousMonth')}</button>
           ) : (
             <span />
           )}
-          <h2>{selectedMonth}</h2>
+          <h2>{displayMonth}</h2>
           {nextMonth ? (
-            <button onClick={() => setSelectedMonth(nextMonth)}>Next &gt;</button>
+            <button onClick={() => setSelectedMonth(nextMonth)}>{t('bounties.nextMonth')} &gt;</button>
           ) : (
             <span />
           )}
         </div>
       )}
 
-      {loading && <p>Loading...</p>}
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {loading && <p>{t('common.loading')}</p>}
+      {error && <p style={{ color: 'red' }}>{t(error)}</p>}
 
       {/* Monthly Bounties */}
         {view === 'monthly' && (
         <section className={styles['bounties-section']}>
             <h3>
               {selectedMonth === new Date().toLocaleString('default', { month: 'long' })
-                ? "Current Month's Bounties"
-                : `${selectedMonth} Bounties, These are not claimable anymore`}
+                ? t('bounties.currentMonthBounties')
+                : t('bounties.pastMonthBounties', { month: displayMonth })}
             </h3>
-            {currentMonthBounties.length === 0 ? <p>No bounties for this month.</p> : (
+            {currentMonthBounties.length === 0 ? <p>{t('bounties.noBountiesThisMonth')}</p> : (
               <>
                 {activeMonthlyBounties.length > 0 ? (
                   <>
-                    <h4>Active</h4>
+                    <h4>{t('bounties.active')}</h4>
                     <ul className={styles['bounty-list']}>
                       {activeMonthlyBounties.map((b, i) => {
                         const primaryPokemon = Array.isArray(b.pokemon) ? b.pokemon[0] : b.pokemon;
@@ -299,8 +306,8 @@ export default function BountiesPage() {
                             <Link to={`/pokemon/${primaryPokemon || ''}/`} className={styles['bounty-card-inner']}>
                               <PokemonSprite name={b.pokemon} />
                               <div className={styles['bounty-title']}>{Array.isArray(b.pokemon) && b.pokemon.length > 1 ? b.title : formatPokemonName(b.pokemon)}</div>
-                              <div className={styles['bounty-host']}>Host: {b.host}</div>
-                              <div className={styles['bounty-reward']}>Reward: {b.reward}</div>
+                              <div className={styles['bounty-host']}>{t('bounties.host')} {b.host}</div>
+                              <div className={styles['bounty-reward']}>{t('bounties.reward')} {b.reward}</div>
                               <div className={styles['bounty-description']} dangerouslySetInnerHTML={{ __html: b.description ? b.description.replace(/\n/g, '<br>') : '' }} />
                             </Link>
                           </li>
@@ -308,11 +315,11 @@ export default function BountiesPage() {
                       })}
                     </ul>
                   </>
-                ) : <p>No active bounties.</p>}
+                ) : <p>{t('bounties.noActiveBounties')}</p>}
 
                 {claimedMonthlyBounties.length > 0 && (
                   <>
-                    <h4>Claimed</h4>
+                    <h4>{t('bounties.claimed')}</h4>
                     <ul className={styles['bounty-list']}>
                       {claimedMonthlyBounties.map((b, i) => {
                         const primaryPokemon = Array.isArray(b.pokemon) ? b.pokemon[0] : b.pokemon;
@@ -324,13 +331,13 @@ export default function BountiesPage() {
                             <Link to={`/pokemon/${primaryPokemon || ''}/`} className={styles['bounty-card-inner']}>
                               <PokemonSprite name={b.pokemon} />
                               <div className={styles['bounty-title']}>{Array.isArray(b.pokemon) && b.pokemon.length > 1 ? b.title : formatPokemonName(b.pokemon)}</div>
-                              <div className={styles['bounty-host']}>Host: {b.host}</div>
-                              <div className={styles['bounty-reward']}>Reward: {b.reward}</div>
+                              <div className={styles['bounty-host']}>{t('bounties.host')} {b.host}</div>
+                              <div className={styles['bounty-reward']}>{t('bounties.reward')} {b.reward}</div>
                               <div className={styles['bounty-description']} dangerouslySetInnerHTML={{ __html: b.description ? b.description.replace(/\n/g, '<br>') : '' }} />
                             </Link>
 
-                            <div className={styles['bounty-claimed']}><em>Claimed by: {b.claimed}</em></div>
-                            <div className={styles['bounty-overlay']}>CLAIMED</div>
+                            <div className={styles['bounty-claimed']}><em>{t('bounties.claimedBy')} {b.claimed}</em></div>
+                            <div className={styles['bounty-overlay']}>{t('bounties.claimedBadge')}</div>
                           </li>
                         );
                       })}
@@ -345,14 +352,14 @@ export default function BountiesPage() {
       {/* Permanent Bounties */}
       {view === 'permanent' && (
         <section className={styles['bounties-section']}>
-          <h3>Permanent Bounties</h3>
+          <h3>{t('bounties.permanentBounties')}</h3>
           {permBounties.length === 0 ? (
-            <p>No permanent bounties.</p>
+            <p>{t('bounties.noPermanentBounties')}</p>
           ) : (
             <>
               {activePermBounties.length > 0 ? (
                 <>
-                  <h4>Active</h4>
+                  <h4>{t('bounties.active')}</h4>
                   <ul className={styles['bounty-list']}>
                     {activePermBounties.map((b, i) => {
                       const primaryPokemon = Array.isArray(b.pokemon) ? b.pokemon[0] : b.pokemon;
@@ -364,8 +371,8 @@ export default function BountiesPage() {
                           <Link to={`/pokemon/${primaryPokemon || ''}/`} className={styles['bounty-card-inner']}>
                             <PokemonSprite name={b.pokemon} />
                             <div className={styles['bounty-title']}>{Array.isArray(b.pokemon) && b.pokemon.length > 1 ? b.title : formatPokemonName(b.pokemon)}</div>
-                            <div className={styles['bounty-host']}>Host: {b.host}</div>
-                            <div className={styles['bounty-reward']}>Reward: {b.reward}</div>
+                            <div className={styles['bounty-host']}>{t('bounties.host')} {b.host}</div>
+                            <div className={styles['bounty-reward']}>{t('bounties.reward')} {b.reward}</div>
                             <div className={styles['bounty-description']} dangerouslySetInnerHTML={{ __html: b.description ? b.description.replace(/\n/g, '<br>') : '' }} />
                           </Link>
                         </li>
@@ -374,12 +381,12 @@ export default function BountiesPage() {
                   </ul>
                 </>
               ) : (
-                <p>No active permanent bounties.</p>
+                <p>{t('bounties.noActivePermanentBounties')}</p>
               )}
 
               {claimedPermBounties.length > 0 && (
                 <>
-                  <h4>Claimed</h4>
+                  <h4>{t('bounties.claimed')}</h4>
                   <ul className={styles['bounty-list']}>
                     {claimedPermBounties.map((b, i) => {
                       const primaryPokemon = Array.isArray(b.pokemon) ? b.pokemon[0] : b.pokemon;
@@ -391,12 +398,12 @@ export default function BountiesPage() {
                           <Link to={`/pokemon/${primaryPokemon || ''}/`} className={styles['bounty-card-inner']}>
                             <PokemonSprite name={b.pokemon} />
                             <div className={styles['bounty-title']}>{Array.isArray(b.pokemon) && b.pokemon.length > 1 ? b.title : formatPokemonName(b.pokemon)}</div>
-                            <div className={styles['bounty-host']}>Host: {b.host}</div>
-                            <div className={styles['bounty-reward']}>Reward: {b.reward}</div>
+                            <div className={styles['bounty-host']}>{t('bounties.host')} {b.host}</div>
+                            <div className={styles['bounty-reward']}>{t('bounties.reward')} {b.reward}</div>
                             <div className={styles['bounty-description']} dangerouslySetInnerHTML={{ __html: b.description ? b.description.replace(/\n/g, '<br>') : '' }} />
                           </Link>
 
-                          <div className={styles['bounty-claimed']}><em>Claimed by: {b.claimed}</em></div>
+                          <div className={styles['bounty-claimed']}><em>{t('bounties.claimedBy')} {b.claimed}</em></div>
                         </li>
                       );
                     })}

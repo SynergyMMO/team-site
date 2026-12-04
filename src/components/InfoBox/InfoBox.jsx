@@ -1,35 +1,36 @@
 import { useRef, useEffect, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './InfoBox.module.css'
 
 const TRAIT_CHECKS = [
-  { key: 'Secret Shiny', label: 'Secret', cls: 'tagSecret' },
-  { key: 'Alpha', label: 'Alpha', cls: 'tagAlpha' },
-  { key: 'Egg', label: 'Egg', cls: 'tagEgg' },
-  { key: 'Safari', label: 'Safari', cls: 'tagSafari' },
-  { key: 'Honey Tree', label: 'Honey', cls: 'tagHoney' },
-  { key: 'Fossil', label: 'Fossil', cls: 'tagFossil' },
-  { key: 'Fishing', label: 'Fishing', cls: 'tagFishing' },
-  { key: 'Swarm', label: 'Swarm', cls: 'tagSwarm' },
-  { key: 'Headbutt', label: 'Headbutt', cls: 'tagHeadbutt' },
-  { key: 'Altering Cave', label: 'Altering Cave', cls: 'tagAlteringCave' },
-  { key: 'Pkid', label: 'Particle: PKid', cls: 'tagEvent' },
-  { key: 'Event', label: 'Event', cls: 'tagEvent' },
-  { key: 'Costumed', label: 'Costumed Mons', cls: 'tagEvent' },
-  { key: 'Favourite', label: 'Favourite', cls: 'tagFav' },
-  { key: 'Legendary', label: 'Legend', cls: 'tagLegend' },
-  { key: 'MysteriousBall', label: 'Mystery', cls: 'tagMystery' },
-  { key: 'Reaction', label: 'Reaction', cls: 'tagReaction' },
+  { key: 'Secret Shiny', labelKey: 'shinyShowcase.secretLabel', cls: 'tagSecret' },
+  { key: 'Alpha', labelKey: 'shinyShowcase.alphaLabel', cls: 'tagAlpha' },
+  { key: 'Egg', labelKey: 'shinyShowcase.eggLabel', cls: 'tagEgg' },
+  { key: 'Safari', labelKey: 'shinyShowcase.safariLabel', cls: 'tagSafari' },
+  { key: 'Honey Tree', labelKey: 'shinyShowcase.honeyLabel', cls: 'tagHoney' },
+  { key: 'Fossil', labelKey: 'shinyShowcase.fossilLabel', cls: 'tagFossil' },
+  { key: 'Fishing', labelKey: 'shinyShowcase.fishingLabel', cls: 'tagFishing' },
+  { key: 'Swarm', labelKey: 'shinyShowcase.swarmLabel', cls: 'tagSwarm' },
+  { key: 'Headbutt', labelKey: 'shinyShowcase.headbuttLabel', cls: 'tagHeadbutt' },
+  { key: 'Altering Cave', labelKey: 'shinyShowcase.alteringCaveLabel', cls: 'tagAlteringCave' },
+  { key: 'Pkid', labelKey: 'shinyShowcase.pkidLabel', cls: 'tagEvent' },
+  { key: 'Event', labelKey: 'shinyShowcase.eventLabel', cls: 'tagEvent' },
+  { key: 'Costumed', labelKey: 'shinyShowcase.costumedLabel', cls: 'tagEvent' },
+  { key: 'Favourite', labelKey: 'shinyShowcase.favouriteLabel', cls: 'tagFav' },
+  { key: 'Legendary', labelKey: 'shinyShowcase.legendaryLabel', cls: 'tagLegend' },
+  { key: 'MysteriousBall', labelKey: 'shinyShowcase.mysteryLabel', cls: 'tagMystery' },
+  { key: 'Reaction', labelKey: 'shinyShowcase.reactionLabel', cls: 'tagReaction' },
 ] 
 
 const API_FIELDS = [
-  { key: 'ivs', label: 'IVs' },
-  { key: 'nature', label: 'Nature' },
-  { key: 'location', label: 'Location', fallback: 'Location' },
-  { key: 'encounter_method', label: 'Method', fallback: 'Encounter Type' },
-  { key: 'date_caught', label: 'Caught' },
-  { key: 'encounter_count', label: 'Encounters', fallback: 'Encounter Count' },
-  { key: 'nickname', label: 'Nickname' },
-  { key: 'variant', label: 'Variant' },
+  { key: 'ivs', labelKey: 'shinyShowcase.ivsLabel' },
+  { key: 'nature', labelKey: 'shinyShowcase.natureLabel' },
+  { key: 'location', labelKey: 'shinyShowcase.locationLabel', fallback: 'Location' },
+  { key: 'encounter_method', labelKey: 'shinyShowcase.methodLabel', fallback: 'Encounter Type' },
+  { key: 'date_caught', labelKey: 'shinyShowcase.caughtLabel' },
+  { key: 'encounter_count', labelKey: 'shinyShowcase.encountersLabel', fallback: 'Encounter Count' },
+  { key: 'nickname', labelKey: 'shinyShowcase.nicknameLabel' },
+  { key: 'variant', labelKey: 'shinyShowcase.variantLabel' },
 ]
 
 function getShinyWarsInfo(shiny) {
@@ -57,13 +58,13 @@ function getShinyWarsInfo(shiny) {
       const sw2024End   = Date.UTC(2024, 8, 22)  // Sep 22, 2024
 
       if (caughtDate >= sw2026Start && caughtDate <= sw2026End) {
-        return { label: 'Shiny Wars 2026', cls: 'tagShinyWars2026' }
+        return { labelKey: 'shinyShowcase.shinyWars2026', cls: 'tagShinyWars2026' }
       }
       if (caughtDate >= sw2025Start && caughtDate <= sw2025End) {
-        return { label: 'Shiny Wars 2025', cls: 'tagShinyWars2025' }
+        return { labelKey: 'shinyShowcase.shinyWars2025', cls: 'tagShinyWars2025' }
       }
       if (caughtDate >= sw2024Start && caughtDate <= sw2024End) {
-        return { label: 'Shiny Wars 2024', cls: 'tagShinyWars2024' }
+        return { labelKey: 'shinyShowcase.shinyWars2024', cls: 'tagShinyWars2024' }
       }
 
       // Exit early if date string existed but was out of event bounds
@@ -76,13 +77,13 @@ function getShinyWarsInfo(shiny) {
   const year = String(shiny.Year || '').trim()
 
   if (year === '2026' && month === 'August') {
-    return { label: 'Shiny Wars 2026', cls: 'tagShinyWars2026' }
+    return { labelKey: 'shinyShowcase.shinyWars2026', cls: 'tagShinyWars2026' }
   }
   if (year === '2025' && (month === 'July' || month === 'August')) {
-    return { label: 'Shiny Wars 2025', cls: 'tagShinyWars2025' }
+    return { labelKey: 'shinyShowcase.shinyWars2025', cls: 'tagShinyWars2025' }
   }
   if (year === '2024' && (month === 'July' || month === 'August' || month === 'September')) {
-    return { label: 'Shiny Wars 2024', cls: 'tagShinyWars2024' }
+    return { labelKey: 'shinyShowcase.shinyWars2024', cls: 'tagShinyWars2024' }
   }
 
   return null
@@ -136,6 +137,7 @@ export default function InfoBox({
   showOnMobile = false,
   hunterOfTheMonthContribution = false,
 }) {
+  const { t } = useTranslation()
   const boxRef = useRef(null)
 
   useEffect(() => {
@@ -249,7 +251,7 @@ export default function InfoBox({
       <strong>{customText || shiny.Pokemon}</strong>
       {hunterOfTheMonthContribution && (
         <div className={styles.hunterOfTheMonthContribution}>
-          Contributed to Shiny Hunter of the Month
+          {t('shinyShowcase.contributedToHunterOfTheMonth')}
         </div>
       )}
       {points !== undefined && (
@@ -257,23 +259,24 @@ export default function InfoBox({
       )}
       {activeTraits.length > 0 && (
         <div className={styles.tags}>
-          {activeTraits.map(t => {
-            if (t.key === 'Reaction' && reactionUrl) {
+          {activeTraits.map(trait => {
+            const label = trait.labelKey ? t(trait.labelKey) : trait.label
+            if (trait.key === 'Reaction' && reactionUrl) {
               return (
                 <a
-                  key={t.label}
+                  key={trait.key}
                   href={reactionUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${styles.tag} ${styles[t.cls]}`}
+                  className={`${styles.tag} ${styles[trait.cls]}`}
                 >
-                  {t.label}
+                  {label}
                 </a>
               )
             }
             return (
-              <span key={t.label} className={`${styles.tag} ${styles[t.cls]}`}>
-                {t.label}
+              <span key={trait.key} className={`${styles.tag} ${styles[trait.cls]}`}>
+                {label}
               </span>
             )
           })}
@@ -283,7 +286,7 @@ export default function InfoBox({
         <div className={styles.apiDetails}>
           {activeApiFields.map(field => (
             <div key={field.key} className={styles.detailRow}>
-              <span className={styles.label}>{field.label}:</span>
+              <span className={styles.label}>{t(field.labelKey)}:</span>
               <span className={styles.value}>{field.value}</span>
             </div>
           ))}

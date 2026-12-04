@@ -3,15 +3,17 @@ import { useNavigate } from 'react-router-dom'
 import styles from './EventsPage.module.css'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { slugify } from '../../utils/slugify';
+import { useTranslation } from 'react-i18next'
 
 export default function EventsPage() {
+  const { t } = useTranslation()
   const [events, setEvents] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const navigate = useNavigate()
 
   const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'Events', url: '/events' }
+    { name: t('navigation.home'), url: '/' },
+    { name: t('navigation.events'), url: '/events' }
   ];
 
     useDocumentHead({
@@ -39,8 +41,8 @@ export default function EventsPage() {
     fetchEvents()
   }, [])
 
-  if (isLoading) return <div className="message">Loading events...</div>
-  if (!events.length) return <div className="message">No events found.</div>
+  if (isLoading) return <div className="message">{t('events.loading')}</div>
+  if (!events.length) return <div className="message">{t('events.noneFound')}</div>
 
   const now = new Date()
 
@@ -79,25 +81,25 @@ export default function EventsPage() {
 
   return (
     <div>
-      <h1 className={styles.eventTitle}>Team Synergy Events!</h1>
+      <h1 className={styles.eventTitle}>{t('events.title')}</h1>
 
       {ongoingEvents.length > 0 && (
         <>
-          <h2 className={styles.eventStatus}>ONGOING</h2>
+          <h2 className={styles.eventStatus}>{t('events.ongoing')}</h2>
           {renderEventGrid(ongoingEvents)}
         </>
       )}
 
       {upcomingEvents.length > 0 && (
         <>
-          <h2 className={styles.eventStatus}>UPCOMING</h2>
+          <h2 className={styles.eventStatus}>{t('events.upcoming')}</h2>
           {renderEventGrid(upcomingEvents)}
         </>
       )}
 
       {pastEvents.length > 0 && (
         <>
-          <h2 className={styles.eventStatus}>PAST</h2>
+          <h2 className={styles.eventStatus}>{t('events.past')}</h2>
           {renderEventGrid(pastEvents)}
         </>
       )}

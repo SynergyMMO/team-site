@@ -1,10 +1,12 @@
 import { useState, useCallback, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { getAssetUrl } from '../../utils/assets'
 import costumesData from '../../data/costumes.json'
 import styles from './CostumeViewer.module.css'
 
 export default function CostumeViewer() {
+  const { t } = useTranslation()
   useDocumentHead({
     title: 'Costume Viewer - Team Synergy',
     description: 'View all available PokeMMO costumes. Browse through different Pokemon costumes with front and back sprites, and toggle shiny variants.',
@@ -95,7 +97,7 @@ export default function CostumeViewer() {
 
   return (
     <div className={styles.container}>
-      <h1>Costume Viewer</h1>
+      <h1>{t('costumeViewer.title')}</h1>
 
       {/* Costumes List - Grid only */}
       <div className={styles.costumesList}>

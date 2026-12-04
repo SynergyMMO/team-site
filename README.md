@@ -1,5 +1,9 @@
 Team Synergy Shiny Hunting Website + More!
 
+## Localization
+
+Translation resources live in `src/locales/` and use the same nested keys for every language. Add new language resources and register them in `src/i18n.js`; use `useTranslation()` and `t('section.key')` for UI text. The language selector remembers the user's choice in local storage, with English as the fallback.
+
 ## Local editors
 
 Run `npm run resourceeditor` or `npm run mapeditor` to open the corresponding editor. Both listen only on `127.0.0.1`; use the URL printed by the server rather than a `localhost` or network address. Write requests require a same-origin session token. These protections do not isolate the editors from other programs running as the same user.

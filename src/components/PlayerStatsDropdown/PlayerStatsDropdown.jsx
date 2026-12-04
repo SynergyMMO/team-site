@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './PlayerStatsDropdown.module.css'
 
 export default function PlayerStatsDropdown({ winners, data }) {
+  const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
   const containerRef = useRef(null)
 
@@ -97,7 +99,7 @@ export default function PlayerStatsDropdown({ winners, data }) {
                 )}
                 {stat.pokemons && stat.pokemons.length > 0 && (
                   <div className={styles.pokemons}>
-                    Pokémon: <strong>{stat.pokemons.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(', ')}</strong>
+                    {t('common.pokemon')}: <strong>{stat.pokemons.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(', ')}</strong>
                   </div>
                 )}
                 {stat.route && (

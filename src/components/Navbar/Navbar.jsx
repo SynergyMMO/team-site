@@ -1,54 +1,56 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { getAssetUrl } from '../../utils/assets'
+import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher'
 import styles from './Navbar.module.css'
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Home' },
+  { to: '/', labelKey: 'navigation.home' },
     {
-    label: 'Team Synergy',
+    labelKey: 'navigation.teamSynergy',
     submenu: [
-      { to: '/shiny-showcase/', label: 'Shiny Showcase' },
-      { to: '/shotm/', label: 'SHOTM' },
-      { to: '/team-statistics/', label: 'Team Statistics' },
-      { to: '/streamers/', label: 'Streamers' },
-      { to: '/trophy-board/', label: 'Trophy Board' },
-      { to: '/bounties/', label: 'Bounties' },
-      { to: '/events/', label: 'Events' },
-      { to: '/dex-helper/', label: 'Dex Helper' },
+      { to: '/shiny-showcase/', labelKey: 'navigation.shinyShowcase' },
+      { to: '/shotm/', labelKey: 'navigation.shotm' },
+      { to: '/team-statistics/', labelKey: 'navigation.teamStatistics' },
+      { to: '/streamers/', labelKey: 'navigation.streamers' },
+      { to: '/trophy-board/', labelKey: 'navigation.trophyBoard' },
+      { to: '/bounties/', labelKey: 'navigation.bounties' },
+      { to: '/events/', labelKey: 'navigation.events' },
+      { to: '/dex-helper/', labelKey: 'navigation.dexHelper' },
       //{ to: '/official-shiny-wars-planner/', label: 'Official Shiny Wars Planner' },
-      { to: '/shiny-war-2025/', label: 'Official Shiny Wars 2025' },
-      { to: '/synergy-2026-shiny-wars/', label: 'Official Shiny Wars 2026' },
-      { to: '/synergy-shiny-war-2026/', label: 'Team Shiny War 2026' },
+      { to: '/shiny-war-2025/', labelKey: 'navigation.officialShinyWars2025' },
+      { to: '/synergy-2026-shiny-wars/', labelKey: 'navigation.officialShinyWars2026' },
+      { to: '/synergy-shiny-war-2026/', labelKey: 'navigation.teamShinyWar2026' },
     ]
   },
-  { to: '/pokedex/', label: 'PokeDex' },
-  { to: '/safari-zones/', label: 'Safari Zones' },
+  { to: '/pokedex/', labelKey: 'navigation.pokedex' },
+  { to: '/safari-zones/', labelKey: 'navigation.safariZones' },
   //{ to: '/altering-cave-rotations/', label: 'Altering Cave' },
-  { to: '/region-maps/', label: 'Region Maps' },
-  { to: '/official-event-calendar/', label: 'Official Event Calendar' },
-  { to: '/catching-calculator/', label: 'Catching Calculator' },
-  { to: '/hunt-planner/', label: 'Hunt Planner' },
+  { to: '/region-maps/', labelKey: 'navigation.regionMaps' },
+  { to: '/official-event-calendar/', labelKey: 'navigation.officialEventCalendar' },
+  { to: '/catching-calculator/', labelKey: 'navigation.catchingCalculator' },
+  { to: '/hunt-planner/', labelKey: 'navigation.huntPlanner' },
   {
-    label: 'Tools',
+    labelKey: 'navigation.tools',
     submenu: [
-      { to: '/counter-generator/', label: 'Encounter Counter Generator' },
-      { to: '/egg-move-calculator/', label: 'Egg Move Calculator' },
-      { to: '/player-card-generator/', label: 'Player Card Generator' },
-      { to: '/random-pokemon-generator/', label: 'Random Pokemon Generator' },
-      { to: '/roaming-legend-routes/', label: 'Roaming Legend Routes' },
-      { to: '/shiny-odds/', label: 'Shiny Odds' },
-      { to: '/sprite-recolour/', label: 'Sprite Recolour' },
-      { to: '/particle-viewer/', label: 'Particle Viewer' },
-      { to: '/costume-viewer/', label: 'Costume Viewer' },
+      { to: '/counter-generator/', labelKey: 'navigation.encounterCounterGenerator' },
+      { to: '/egg-move-calculator/', labelKey: 'navigation.eggMoveCalculator' },
+      { to: '/player-card-generator/', labelKey: 'navigation.playerCardGenerator' },
+      { to: '/random-pokemon-generator/', labelKey: 'navigation.randomPokemonGenerator' },
+      { to: '/roaming-legend-routes/', labelKey: 'navigation.roamingLegendRoutes' },
+      { to: '/shiny-odds/', labelKey: 'navigation.shinyOdds' },
+      { to: '/sprite-recolour/', labelKey: 'navigation.spriteRecolour' },
+      { to: '/particle-viewer/', labelKey: 'navigation.particleViewer' },
+      { to: '/costume-viewer/', labelKey: 'navigation.costumeViewer' },
     ]
   },
-  { to: '/themes/', label: 'Themes' },
-  { to: '/resources/', label: 'Resources' },
+  { to: '/themes/', labelKey: 'navigation.themes' },
+  { to: '/resources/', labelKey: 'navigation.resources' },
 ]
 
-
 export default function Navbar() {
+  const { t } = useTranslation()
   const [menuOpen, setMenuOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState(null)
 
@@ -62,7 +64,7 @@ export default function Navbar() {
       <button
         className={styles.hamburger}
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle menu"
+        aria-label={t('accessibility.toggleMenu')}
       >
         <span></span>
         <span></span>
@@ -73,27 +75,27 @@ export default function Navbar() {
       <ul className={styles.list}>
         {NAV_ITEMS.map(item => (
           <li 
-            key={item.label}
+            key={item.labelKey}
             className={item.submenu ? styles.dropdownContainer : ''}
-            onMouseEnter={() => item.submenu && setOpenDropdown(item.label)}
+            onMouseEnter={() => item.submenu && setOpenDropdown(item.labelKey)}
             onMouseLeave={() => setOpenDropdown(null)}
           >
             {item.submenu ? (
               <>
                 <button className={`${styles.link} ${styles.dropdownToggle}`}>
-                  {item.label}
+                  {t(item.labelKey)}
                   <span className={styles.dropdownArrow}>▼</span>
                 </button>
-                <ul className={`${styles.dropdown} ${openDropdown === item.label ? styles.dropdownOpen : ''}`}>
+                <ul className={`${styles.dropdown} ${openDropdown === item.labelKey ? styles.dropdownOpen : ''}`}>
                   {item.submenu.map(subitem => (
-                    <li key={subitem.to}>
+                    <li key={subitem.labelKey}>
                       <NavLink
                         to={subitem.to}
                         className={({ isActive }) =>
                           `${styles.dropdownLink} ${isActive ? styles.dropdownActive : ''}`
                         }
                       >
-                        {subitem.label}
+                        {t(subitem.labelKey)}
                       </NavLink>
                     </li>
                   ))}
@@ -107,7 +109,7 @@ export default function Navbar() {
                   `${styles.link} ${isActive ? styles.active : ''}`
                 }
               >
-                {item.label}
+                {t(item.labelKey)}
               </NavLink>
             )}
           </li>
@@ -117,8 +119,8 @@ export default function Navbar() {
       <NavLink
         to="/credits/"
         className={({ isActive }) => `${styles.infoLink} ${isActive ? styles.infoActive : ''}`}
-        aria-label="Credits"
-        title="Credits"
+        aria-label={t('navigation.credits')}
+        title={t('navigation.credits')}
       >
         i
       </NavLink>
@@ -140,27 +142,27 @@ export default function Navbar() {
       />
       <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
         {NAV_ITEMS.map(item => (
-          <div key={item.label}>
+          <div key={item.labelKey}>
             {item.submenu ? (
               <>
                 <button
-                  className={`${styles.mobileDropdownToggle} ${openDropdown === item.label ? styles.mobileDropdownOpen : ''}`}
-                  onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
+                  className={`${styles.mobileDropdownToggle} ${openDropdown === item.labelKey ? styles.mobileDropdownOpen : ''}`}
+                  onClick={() => setOpenDropdown(openDropdown === item.labelKey ? null : item.labelKey)}
                 >
-                  {item.label}
+                  {t(item.labelKey)}
                   <span className={styles.mobileDropdownArrow}>▼</span>
                 </button>
-                <div className={`${styles.mobileDropdown} ${openDropdown === item.label ? styles.mobileDropdownVisible : ''}`}>
+                <div className={`${styles.mobileDropdown} ${openDropdown === item.labelKey ? styles.mobileDropdownVisible : ''}`}>
                   {item.submenu.map(subitem => (
                     <NavLink
-                      key={subitem.to}
+                      key={subitem.labelKey}
                       to={subitem.to}
                       className={({ isActive }) =>
                         `${styles.mobileDropdownLink} ${isActive ? styles.mobileActive : ''}`
                       }
                       onClick={handleLinkClick}
                     >
-                      {subitem.label}
+                      {t(subitem.labelKey)}
                     </NavLink>
                   ))}
                 </div>
@@ -174,11 +176,12 @@ export default function Navbar() {
                 }
                 onClick={handleLinkClick}
               >
-                {item.label}
+                {t(item.labelKey)}
               </NavLink>
             )}
           </div>
         ))}
+        <LanguageSwitcher mobile />
         <a
           href="https://discord.gg/2BEUq6fWAj"
           target="_blank"
@@ -187,14 +190,14 @@ export default function Navbar() {
           onClick={handleLinkClick}
         >
           <img src={getAssetUrl('images/discord.png')} alt="Discord" width="32" height="32" />
-          Join Discord
+          {t('navigation.joinDiscord')}
         </a>
         <NavLink
           to="/credits/"
           className={({ isActive }) => `${styles.mobileInfoLink} ${isActive ? styles.mobileActive : ''}`}
           onClick={handleLinkClick}
-          aria-label="Credits"
-          title="Credits"
+          aria-label={t('navigation.credits')}
+          title={t('navigation.credits')}
         >
           i
         </NavLink>

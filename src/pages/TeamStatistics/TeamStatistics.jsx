@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { API } from '../../api/endpoints'
@@ -194,6 +195,7 @@ const MOST_COMMON_POKEMON_TAB = {
 }
 
 export default function TeamStatistics() {
+  const { t } = useTranslation()
   const [activeIndexTab, setActiveIndexTab] = useState(ALL_TIME_TAB.key)
   const [searchQuery, setSearchQuery] = useState('')
 
@@ -336,12 +338,12 @@ export default function TeamStatistics() {
     ? 'Search pokemon...'
     : 'Search username...'
 
-  if (isLoading) return <div className="message">Loading...</div>
+  if (isLoading) return <div className="message">{t('app.loading')}</div>
   if (error) return <div className="message">Error loading team statistics</div>
 
   return (
     <div className={styles.page}>
-      <h1>Team Statistics</h1>
+      <h1>{t('navigation.teamStatistics')}</h1>
       <img src={getAssetUrl('images/pagebreak.png')} alt="Page Break" className="pagebreak" />
 
       <section className={styles.section}>

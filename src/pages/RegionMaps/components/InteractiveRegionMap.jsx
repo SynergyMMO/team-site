@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { getAssetUrl } from '../../../utils/assets'
 import { getLocalPokemonGif, onGifError } from '../../../utils/pokemon'
 import styles from '../RegionMaps.module.css'
@@ -291,6 +292,7 @@ export default function InteractiveRegionMap({
   isFullscreen,
   onToggleFullscreen,
 }) {
+  const { t } = useTranslation()
   const containerRef = useRef(null)
   const debugTextRef = useRef(null)
   const [transform, setTransform] = useState(null)
@@ -637,7 +639,7 @@ export default function InteractiveRegionMap({
     <section className={`${styles.mapShell} ${isFullscreen ? styles.mapShellFullscreen : ''}`}>
       <header className={styles.mapTopBar}>
         <div>
-          <h2 className={styles.mapTitle}>{region.name} Region Map</h2>
+          <h2 className={styles.mapTitle}>{t('regionMaps.regionMapTitle', { region: region.name })}</h2>
           <p className={styles.mapMeta}>{region.game}</p>
         </div>
         <div className={styles.mapActionGroup}>
@@ -656,10 +658,10 @@ export default function InteractiveRegionMap({
             </div>
           )}
           <button className={styles.resetButton} type="button" onClick={handleResetView}>
-            Reset View
+            {t('regionMaps.resetView')}
           </button>
           <button className={styles.resetButton} type="button" onClick={onToggleFullscreen}>
-            {isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+            {isFullscreen ? t('regionMaps.exitFullscreen') : t('regionMaps.fullscreen')}
           </button>
         </div>
       </header>
@@ -686,7 +688,7 @@ export default function InteractiveRegionMap({
           {imageFailed ? (
             <div className={styles.mapImagePlaceholder}>
               <strong>{mapConfig.name}</strong>
-              <span>Map image not found</span>
+              <span>{t('regionMaps.mapImageNotFound')}</span>
               <small>{mapConfig.map.image}</small>
             </div>
           ) : (
@@ -888,13 +890,13 @@ export default function InteractiveRegionMap({
             </svg>
           </div>
         ) : (
-          <div className={styles.mapLoading}>Loading map...</div>
+          <div className={styles.mapLoading}>{t('regionMaps.loadingMap')}</div>
         )}
 
         {hoveredArea && !debugMode && (
           <div className={styles.mapTooltip} style={{ left: hoverPosition.x + 12, top: hoverPosition.y + 12 }}>
             <strong>{hoveredArea.name}</strong>
-            <span>{(hoveredArea.spawns || []).length} configured spawns</span>
+            <span>{t('regionMaps.configuredSpawns', { count: (hoveredArea.spawns || []).length })}</span>
           </div>
         )}
 
@@ -906,24 +908,24 @@ export default function InteractiveRegionMap({
             onPointerUp={containMapEvent}
             onClick={containMapEvent}
           >
-            <strong>Debug Coordinates</strong>
-            <span>Click for point capture, drag for area box capture.</span>
+            <strong>{t('regionMaps.debugCoordinates')}</strong>
+            <span>{t('regionMaps.coordinateCaptureHint')}</span>
 
-            {debugPoint && <span>Point: [{debugPoint.x}, {debugPoint.y}]</span>}
+            {debugPoint && <span>{t('regionMaps.debugPoint')} [{debugPoint.x}, {debugPoint.y}]</span>}
             {currentDebugBox && (
               <>
-                <span>Top-Left: [{currentDebugBox.topLeft.x}, {currentDebugBox.topLeft.y}]</span>
-                <span>Bottom-Right: [{currentDebugBox.bottomRight.x}, {currentDebugBox.bottomRight.y}]</span>
-                <span>Size: {currentDebugBox.width} x {currentDebugBox.height}</span>
+                <span>{t('regionMaps.debugTopLeft')} [{currentDebugBox.topLeft.x}, {currentDebugBox.topLeft.y}]</span>
+                <span>{t('regionMaps.debugBottomRight')} [{currentDebugBox.bottomRight.x}, {currentDebugBox.bottomRight.y}]</span>
+                <span>{t('regionMaps.debugSize')} {currentDebugBox.width} x {currentDebugBox.height}</span>
               </>
             )}
 
             <div className={styles.debugButtonRow}>
               <button type="button" className={styles.resetButton} onClick={copyPointCoordinates} disabled={!debugPoint}>
-                Copy Point JSON
+                {t('regionMaps.copyPointJson')}
               </button>
               <button type="button" className={styles.resetButton} onClick={copyBoxCoordinates} disabled={!debugBox}>
-                Copy Box JSON
+                {t('regionMaps.copyBoxJson')}
               </button>
             </div>
 
@@ -932,7 +934,7 @@ export default function InteractiveRegionMap({
               className={styles.debugOutput}
               value={debugOutput}
               readOnly
-              placeholder="Captured JSON will appear here."
+              placeholder={t('regionMaps.capturedJsonPlaceholder')}
             />
 
             {copyStatus && <span className={styles.debugStatus}>{copyStatus}</span>}

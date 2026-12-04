@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDatabase } from '../../hooks/useDatabase'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { getPokemonImageUrl, formatPokemonName, onGifError } from '../../utils/pokemon'
@@ -30,6 +31,7 @@ const normalizedTiers = {
 }
 
 export default function RandomPokemon() {
+  const { t } = useTranslation()
   const breadcrumbs = [
     { name: 'Home', url: '/' },
     { name: 'Random Pokémon Generator', url: '/random-pokemon-generator' }
@@ -446,12 +448,12 @@ export default function RandomPokemon() {
 
   return (
     <div className={styles.page}>
-      <h1>{currentTab === 'bingo' ? 'Random Bingo Card Generator' : 'Random Pokemon Generator'}</h1>
+      <h1>{currentTab === 'bingo' ? t('randomPokemon.bingoTitle') : t('randomPokemon.generatorTitle')}</h1>
 
       <div className={styles.usernameContainer}>
-        <div>(This uses either the Synergy Database or Shinyboard.net)</div>
+        <div>{t('randomPokemon.dataSourceNote')}</div>
         <label>
-          Filter your shinies{' '}
+          {t('randomPokemon.filterShinies')}{' '}
           <input
             type="text"
             value={username}
@@ -460,7 +462,7 @@ export default function RandomPokemon() {
             placeholder=""
           />
         </label>
-        <button className={styles.loadBtn} onClick={handleLoadShinies}>Pre-load Shinies</button>
+        <button className={styles.loadBtn} onClick={handleLoadShinies}>{t('randomPokemon.preloadShinies')}</button>
         {loadResult && <div className={styles.result}>{loadResult}</div>}
       </div>
 
@@ -469,34 +471,34 @@ export default function RandomPokemon() {
           className={`${styles.tabBtn} ${currentTab === 'single' ? styles.tabActive : ''}`}
           onClick={() => setCurrentTab('single')}
         >
-          Random Pokemon
+          {t('randomPokemon.randomPokemon')}
         </button>
         <button
           className={`${styles.tabBtn} ${currentTab === 'bingo' ? styles.tabActive : ''}`}
           onClick={() => setCurrentTab('bingo')}
         >
-          Bingo Card
+          {t('randomPokemon.bingoCard')}
         </button>
 
         <button
           className={`${styles.tabBtn} ${currentTab === 'custom' ? styles.tabActive : ''}`}
           onClick={() => setCurrentTab('custom')}
         >
-          Custom Card
+          {t('randomPokemon.customCard')}
         </button>
       </div>
 
       {currentTab === 'bingo' && (
         <div className={styles.checkBoxes}>
-          <label><input type="checkbox" checked={enableShiny} onChange={e => setEnableShiny(e.target.checked)} /> Enable Shiny Pokemon</label><br />
-          <label><input type="checkbox" checked={allowNormal} onChange={e => setAllowNormal(e.target.checked)} /> Allow Non-Shiny Pokemon</label><br />
-          <label><input type="checkbox" checked={allowNature} onChange={e => setAllowNature(e.target.checked)} /> Allow Random Nature Tasks</label><br />
-          <label><input type="checkbox" checked={allowIV} onChange={e => setAllowIV(e.target.checked)} /> Allow Random IV Tasks</label>
+          <label><input type="checkbox" checked={enableShiny} onChange={e => setEnableShiny(e.target.checked)} /> {t('randomPokemon.enableShinyPokemon')}</label><br />
+          <label><input type="checkbox" checked={allowNormal} onChange={e => setAllowNormal(e.target.checked)} /> {t('randomPokemon.allowNonShinyPokemon')}</label><br />
+          <label><input type="checkbox" checked={allowNature} onChange={e => setAllowNature(e.target.checked)} /> {t('randomPokemon.allowRandomNatureTasks')}</label><br />
+          <label><input type="checkbox" checked={allowIV} onChange={e => setAllowIV(e.target.checked)} /> {t('randomPokemon.allowRandomIvTasks')}</label>
         </div>
       )}
       {currentTab != 'custom' && (
       <div className={styles.tierFilters}>
-        <h3>Shiny Tier Filter</h3>
+        <h3>{t('randomPokemon.shinyTierFilter')}</h3>
         <div className={styles.tierCheckboxes}>
           {Object.keys(normalizedTiers).map(tier => (
             <div key={tier} className={styles.tierRow}>
@@ -521,7 +523,7 @@ export default function RandomPokemon() {
       </div>
       )}
       {currentTab === 'single' && (
-        <button className={styles.generateBtn} onClick={handleGenerate}>Generate</button>
+        <button className={styles.generateBtn} onClick={handleGenerate}>{t('randomPokemon.generate')}</button>
       )}
 
 
@@ -529,26 +531,26 @@ export default function RandomPokemon() {
         <>
           {checkedCount >= 2 && (
             <div className={styles.modeSettings}>
-              <h4>Mode Weights</h4>
-              <p>Low number = low chance, high number = high chance</p>
+              <h4>{t('randomPokemon.modeWeights')}</h4>
+              <p>{t('randomPokemon.weightHelp')}</p>
               {enableShiny && (
-                <label>Shiny: <input type="number" min={1} max={100} value={pctShiny} onChange={e => setPctShiny(parseInt(e.target.value) || 0)} className={styles.weightInput} /></label>
+                <label>{t('randomPokemon.shiny')} <input type="number" min={1} max={100} value={pctShiny} onChange={e => setPctShiny(parseInt(e.target.value) || 0)} className={styles.weightInput} /></label>
               )}
               {allowNormal && (
-                <label>Non-Shiny: <input type="number" min={1} max={100} value={pctNormal} onChange={e => setPctNormal(parseInt(e.target.value) || 0)} className={styles.weightInput} /></label>
+                <label>{t('randomPokemon.nonShiny')} <input type="number" min={1} max={100} value={pctNormal} onChange={e => setPctNormal(parseInt(e.target.value) || 0)} className={styles.weightInput} /></label>
               )}
               {allowNature && (
-                <label>Nature: <input type="number" min={1} max={100} value={pctNature} onChange={e => setPctNature(parseInt(e.target.value) || 0)} className={styles.weightInput} /></label>
+                <label>{t('randomPokemon.nature')} <input type="number" min={1} max={100} value={pctNature} onChange={e => setPctNature(parseInt(e.target.value) || 0)} className={styles.weightInput} /></label>
               )}
               {allowIV && (
-                <label>Random IV: <input type="number" min={1} max={100} value={pctIV} onChange={e => setPctIV(parseInt(e.target.value) || 0)} className={styles.weightInput} /></label>
+                <label>{t('randomPokemon.randomIv')} <input type="number" min={1} max={100} value={pctIV} onChange={e => setPctIV(parseInt(e.target.value) || 0)} className={styles.weightInput} /></label>
               )}
             </div>
           )}
 
           <div className={styles.bingoSettings}>
             <label>
-              Bingo Size:{' '}
+              {t('randomPokemon.bingoSize')}{' '}
               <select value={bingoSize} onChange={e => setBingoSize(parseInt(e.target.value))} className={styles.bingoSelect}>
                 <option value={3}>3x3</option>
                 <option value={4}>4x4</option>
@@ -559,7 +561,7 @@ export default function RandomPokemon() {
             </label>
           </div>
 
-          <button className={styles.generateBtn} onClick={handleGenerate}>Generate</button>
+          <button className={styles.generateBtn} onClick={handleGenerate}>{t('randomPokemon.generate')}</button>
         </>
       )}
 
@@ -567,8 +569,8 @@ export default function RandomPokemon() {
       {currentTab === 'single' && (
         <>
           <div className={styles.randomResult}>
-            <p>Tier: <span>{singleTier}</span></p>
-            <p>Pokemon: {singlePokemon ? (
+            <p>{t('common.tier')}: <span>{singleTier}</span></p>
+            <p>{t('common.pokemon')}: {singlePokemon ? (
               <>
                 <strong>{formatPokemonName(singlePokemon.name)}</strong>
                 <br />
@@ -584,7 +586,7 @@ export default function RandomPokemon() {
             ) : '---'}</p>
           </div>
           <div className={styles.previousLog}>
-            <h3>Previously Selected Pokemon:</h3>
+            <h3>{t('randomPokemon.previouslySelectedPokemon')}</h3>
             <ul className={styles.previousList}>
               {history.map((entry, i) => <li key={i}>{entry}</li>)}
             </ul>
@@ -645,10 +647,10 @@ export default function RandomPokemon() {
                 onError={onGifError(entry.name, entry.type === 'shiny')}
               />
 
-              {entry.type === 'nature' && <div className={styles.bingoText}>Nature: {entry.nature}</div>}
-              {entry.type === 'shiny' && <div className={styles.bingoText}>Shiny</div>}
+              {entry.type === 'nature' && <div className={styles.bingoText}>{t('randomPokemon.nature')} {entry.nature}</div>}
+              {entry.type === 'shiny' && <div className={styles.bingoText}>{t('randomPokemon.shiny').replace(/:$/, '')}</div>}
               {entry.type === 'iv' && <div className={styles.bingoText}>IV {entry.iv.target} than {entry.iv.roll}</div>}
-              {entry.type === 'normal' && <div className={styles.bingoText}>Non-Shiny</div>}
+              {entry.type === 'normal' && <div className={styles.bingoText}>{t('randomPokemon.nonShiny').replace(/:$/, '')}</div>}
             </div>
 
           ))}
@@ -661,7 +663,7 @@ export default function RandomPokemon() {
     {/* Card Size Selector */}
     <div className={styles.bingoSettings}>
       <label>
-        Card Size:{' '}
+        {t('randomPokemon.cardSize')}{' '}
         <select
           value={bingoSize}
           onChange={e => setBingoSize(parseInt(e.target.value))}
@@ -726,7 +728,7 @@ export default function RandomPokemon() {
                       textAlign: 'center',
                     }}
                   >
-                    Shiny
+                    {t('randomPokemon.shiny').replace(/:$/, '')}
                   </div>
                 )}
                 {committed.type === 'normal' && (
@@ -739,7 +741,7 @@ export default function RandomPokemon() {
                       textAlign: 'center',
                     }}
                   >
-                    Non-Shiny
+                    {t('randomPokemon.nonShiny').replace(/:$/, '')}
                   </div>
                 )}
                 {committed.type === 'nature' && (
@@ -752,7 +754,7 @@ export default function RandomPokemon() {
                       textAlign: 'center',
                     }}
                   >
-                    Nature: {committed.nature}
+                    {t('randomPokemon.nature')} {committed.nature}
                   </div>
                 )}
                 {committed.type === 'iv' && (
@@ -774,7 +776,7 @@ export default function RandomPokemon() {
             {/* Input Field */}
             <input
               className={styles.customBingoInput}
-              placeholder="Pokemon name (-nature/-iv/-nonshiny)"
+              placeholder={t('randomPokemon.pokemonNameFormat')}
               value={entry.name}
               onChange={e => {
                 const val = e.target.value;
@@ -844,7 +846,7 @@ export default function RandomPokemon() {
         setCurrentTab('bingo');
       }}
     >
-      Start Custom Card
+      {t('randomPokemon.startCustomCard')}
     </button>
   </>
 )}

@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useStreamers } from '../../hooks/useStreamers'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import styles from './Streamers.module.css'
 
 export default function Streamers() {
+  const { t } = useTranslation()
   const breadcrumbs = [
     { name: 'Home', url: '/' },
     { name: 'Streamers', url: '/streamers' }
@@ -24,7 +26,7 @@ export default function Streamers() {
           Team Synergy Streamers!
           <Link to="/admin" className="invisible-link">!</Link>
         </h1>
-        <p style={{ textAlign: 'center', fontSize: '1.2rem', color: '#aaa' }}>Loading...</p>
+        <p style={{ textAlign: 'center', fontSize: '1.2rem', color: '#aaa' }}>{t('app.loading')}</p>
       </div>
     )
   }

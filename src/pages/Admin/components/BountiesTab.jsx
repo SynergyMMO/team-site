@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import styles from "../Admin.module.css";
 
 const MONTH_NAMES = [
@@ -60,6 +61,7 @@ function formatPokemonList(value) {
 }
 
 export default function BountiesTab({ bounties, onAdd, onEdit, onDelete, isMutating }) {
+  const { t } = useTranslation()
   const currentMonth = new Date().toLocaleString("default", { month: "long" });
   const [editingBounty, setEditingBounty] = useState(null);
   const [form, setForm] = useState({
@@ -298,7 +300,7 @@ export default function BountiesTab({ bounties, onAdd, onEdit, onDelete, isMutat
             {isMutating ? "Saving..." : editingBounty ? "Save Changes" : "Add Bounty"}
           </button>
           {editingBounty && (
-            <button className={styles.deleteBtn} type="button" onClick={handleCancel}>Cancel</button>
+            <button className={styles.deleteBtn} type="button" onClick={handleCancel}>{t('admin.cancel')}</button>
           )}
         </div>
       </form>

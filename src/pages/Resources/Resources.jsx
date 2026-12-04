@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
+import { useTranslation } from 'react-i18next'
 import resourcesData from '../../data/resources.json'
 import styles from './Resources.module.css'
 
@@ -65,6 +66,7 @@ const calculateLeaderboard = (data) => {
 }
 
 export default function Resources() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const { category: urlCategory, subcategory: urlSubcategory, nested: urlNested } = useParams()
   
@@ -317,12 +319,12 @@ export default function Resources() {
 
   return (
     <div className={styles.container}>
-      <h1>Team Synergy Resources</h1>
+      <h1>{t('resources.title')}</h1>
       <p className={styles.intro}>
-        Discover guides, tools, and community links to enhance your PokeMMO experience.
+        {t('resources.description')}
       </p>
 
-        <h4 className={styles.intro}>If you are creddited in this and would like for your guide to be removed or you have a useful guide or tool that you would like to be added please contact ohypers on discord</h4>
+        <h4 className={styles.intro}>{t('resources.creditNotice')}</h4>
 
       {/* Index/Table of Contents */}
       <div className={styles.indexContainer}>
@@ -331,7 +333,7 @@ export default function Resources() {
           onClick={() => setShowIndex(!showIndex)}
         >
           <span className={styles.indexToggleIcon}>{showIndex ? '▼' : '▶'}</span>
-          📑 Index
+          📑 {t('resources.index')}
         </button>
         
         {showIndex && (
@@ -474,7 +476,7 @@ export default function Resources() {
             {subcategoryContent._meta.description}
             {' '}
             {(() => {
-              return <Link to="/streamers/">Streamers page</Link>;
+              return <Link to="/streamers/">{t('resources.streamersPage')}</Link>;
             })()}
           </p>
         </div>
@@ -484,14 +486,14 @@ export default function Resources() {
       {activeCategory === 'Content Creators' &&
         (activeSubcategory === 'Twitch Streamers' || activeSubcategory === 'YouTubers') && (
         <div className={styles.contentCreatoradd}>
-          <p>Wish to be added? DM ohypers on discord</p>
+          <p>{t('resources.wishToBeAdded')}</p>
         </div>
       )}
 
       {/* Tag Filter UI for Content Creators */}
       {activeCategory === 'Content Creators' && allContentCreatorTags.length > 0 && (
         <div className={styles.tagFilterContainer}>
-          <span className={styles.tagFilterLabel}>Filter by tag:</span>
+          <span className={styles.tagFilterLabel}>{t('resources.filterByTag')}</span>
           {allContentCreatorTags.map(tag => (
             <button
               key={tag}
@@ -507,7 +509,7 @@ export default function Resources() {
           ))}
           {selectedTags.length > 0 && (
             <button className={styles.tagFilterClearButton} onClick={() => setSelectedTags([])}>
-              Clear
+              {t('common.clear')}
             </button>
           )}
         </div>
@@ -532,7 +534,7 @@ export default function Resources() {
                   </div>
                 )}
                 <div className={styles.cardContent}>
-                  <h3 className={styles.itemName}>{item.name || 'Unnamed Item'}</h3>
+                  <h3 className={styles.itemName}>{item.name || t('resources.unnamedItem')}</h3>
                   {renderItemFields(item)}
                 </div>
                 {(item.link || item.url) && (
@@ -542,7 +544,7 @@ export default function Resources() {
                     rel={(item.link || item.url).startsWith('http') ? 'noopener noreferrer' : ''}
                     className={styles.itemLink}
                   >
-                    Visit {item.name || 'Resource'}
+                    {t('resources.visit')} {item.name || t('resources.resource')}
                     {(item.link || item.url).startsWith('http') && (
                       <span className={styles.externalIcon}>↗</span>
                     )}
@@ -556,7 +558,7 @@ export default function Resources() {
 
       {filterItemsByTags(items).length === 0 && (
         <div className={styles.emptyState}>
-          <p>No resources available in this section yet.</p>
+          <p>{t('resources.noResources')}</p>
         </div>
       )}
 

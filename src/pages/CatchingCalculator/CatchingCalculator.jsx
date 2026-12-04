@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { useInGameClock } from '../../hooks/useInGameClock'
 import { useOfficialEvents } from '../../hooks/useOfficialEvents'
@@ -1630,6 +1631,7 @@ function buildComparisonRows(result, priority) {
 }
 
 export default function CatchingCalculator() {
+  const { t } = useTranslation()
   const { period } = useInGameClock()
   const { data: officialEventsData, isLoading: isOfficialEventsLoading } = useOfficialEvents()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -2033,63 +2035,63 @@ export default function CatchingCalculator() {
 
   return (
     <div className={styles.page}>
-      <h1 className="page-title">Catching Calculator</h1>
+      <h1 className="page-title">{t('catchingCalculator.title')}</h1>
 
       {mode !== MODE_EVENT_SWARMS && (
         <details className={styles.infoDropdown} open={isInfoDropdownOpen} onToggle={handleInfoDropdownToggle}>
-          <summary>Work In Progress</summary>
+          <summary>{t('catchingCalculator.workInProgress')}</summary>
           <p>
-              This is currently work in progress, it uses the Catch %, Ball cost, and Turn Time to calculate the best ball, I have tested a few routes and pokemon and think its good enough to be released, although I am sure there may be some mistakes lurking, if you find any catch %s that are just wrong, please contact oHypers on discord.
+              {t('catchingCalculator.workInProgressNotice')}
           </p>
           <p>
-              Until I am confident with the calculations, take this page with a grain of salt. Regardless, I am sure this page can still be useful!
+              {t('catchingCalculator.useWithCaution')}
           </p>
         </details>
       )}
 
       <section className={styles.controlsCard}>
-        <div className={styles.modeTabs} role="tablist" aria-label="Search mode">
+        <div className={styles.modeTabs} role="tablist" aria-label={t('common.search')}>
           <button
             type="button"
             className={`${styles.modeTab} ${mode === MODE_ROUTE ? styles.modeTabActive : ''}`}
             onClick={() => selectMode(MODE_ROUTE)}
           >
-            Route Search
+            {t('catchingCalculator.routeSearch')}
           </button>
           <button
             type="button"
             className={`${styles.modeTab} ${mode === MODE_POKEMON ? styles.modeTabActive : ''}`}
             onClick={() => selectMode(MODE_POKEMON)}
           >
-            Pokemon Search
+            {t('catchingCalculator.pokemonSearch')}
           </button>
           <button
             type="button"
             className={`${styles.modeTab} ${mode === MODE_EGG ? styles.modeTabActive : ''}`}
             onClick={() => selectMode(MODE_EGG)}
           >
-            Egg Group Search
+            {t('catchingCalculator.eggGroupSearch')}
           </button>
           <button
             type="button"
             className={`${styles.modeTab} ${mode === MODE_SPECIFIC ? styles.modeTabActive : ''}`}
             onClick={() => selectMode(MODE_SPECIFIC)}
           >
-            Specific Mon Search
+            {t('catchingCalculator.specificPokemonSearch')}
           </button>
           <button
             type="button"
             className={`${styles.modeTab} ${mode === MODE_CATCH_EVENTS ? styles.modeTabActive : ''}`}
             onClick={() => selectMode(MODE_CATCH_EVENTS)}
           >
-            Catch Events
+            {t('catchingCalculator.catchEvents')}
           </button>
           <button
             type="button"
             className={`${styles.modeTab} ${mode === MODE_EVENT_SWARMS ? styles.modeTabActive : ''}`}
             onClick={() => selectMode(MODE_EVENT_SWARMS)}
           >
-            Event Swarms
+            {t('catchingCalculator.eventSwarms')}
           </button>
         </div>
 
@@ -2098,14 +2100,14 @@ export default function CatchingCalculator() {
         <div className={styles.controlGrid}>
           {mode === MODE_ROUTE && (
             <label className={styles.controlField}>
-              <span>Route</span>
+              <span>{t('catchingCalculator.route')}</span>
               <input
                 type="text"
                 autoComplete="off"
                 spellCheck={false}
                 value={routeSearch}
                 onChange={(event) => handleRoutePick(event.target.value)}
-                placeholder="Search route (e.g. Route 24, Viridian Forest)"
+                placeholder={t('catchingCalculator.searchRoute')}
               />
               {routeSearch.trim() && filteredRouteOptions.length > 0 && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 6, maxHeight: 180, overflowY: 'auto', border: '1px solid #4a5568', borderRadius: 8, background: '#111827', padding: 4 }}>
@@ -2138,18 +2140,18 @@ export default function CatchingCalculator() {
 
           {mode === MODE_ROUTE && (
             <label className={styles.controlField}>
-              <span>Encounter Method</span>
+              <span>{t('catchingCalculator.encounterMethod')}</span>
               <select value={routeEncounterMethod} onChange={(event) => setRouteEncounterMethod(event.target.value)}>
-                <option value={METHOD_NORMAL}>Normal Encounters</option>
-                <option value={METHOD_FISHING}>Fishing</option>
-                <option value={METHOD_SURFING}>Surfing</option>
+                <option value={METHOD_NORMAL}>{t('catchingCalculator.normalEncounters')}</option>
+                <option value={METHOD_FISHING}>{t('catchingCalculator.fishing')}</option>
+                <option value={METHOD_SURFING}>{t('catchingCalculator.surfing')}</option>
               </select>
             </label>
           )}
 
           {mode === MODE_POKEMON && (
             <label className={styles.controlField}>
-              <span>Pokemon</span>
+              <span>{t('common.pokemon')}</span>
               <input
                 type="text"
                 list="catch-calc-pokemon-list-main"
@@ -2158,7 +2160,7 @@ export default function CatchingCalculator() {
                   setPokemonSearch(event.target.value)
                   setShowMoreCount(1)
                 }}
-                placeholder="Search a Pokemon"
+                placeholder={t('catchingCalculator.searchPokemon')}
               />
               <datalist id="catch-calc-pokemon-list-main">
                 {filteredPokemonOptions.map((name) => (
@@ -2170,7 +2172,7 @@ export default function CatchingCalculator() {
 
           {mode === MODE_EGG && (
             <label className={styles.controlField}>
-              <span>Egg Group</span>
+              <span>{t('pokedex.eggGroups')}</span>
               <select
                 value={eggGroupSearch}
                 onChange={(event) => {
@@ -2178,7 +2180,7 @@ export default function CatchingCalculator() {
                   setShowMoreCount(1)
                 }}
               >
-                <option value="">Select egg group</option>
+                <option value="">{t('catchingCalculator.selectEggGroup')}</option>
                 {eggGroups.map((group) => (
                   <option key={group} value={group}>{group}</option>
                 ))}
@@ -2189,13 +2191,13 @@ export default function CatchingCalculator() {
           {mode === MODE_SPECIFIC && (
             <>
               <label className={styles.controlField}>
-                <span>Pokemon</span>
+                <span>{t('common.pokemon')}</span>
                 <input
                   type="text"
                   list="catch-calc-pokemon-list-specific"
                   value={specificPokemonSearch}
                   onChange={(event) => setSpecificPokemonSearch(event.target.value)}
-                  placeholder="Type exact Pokemon name"
+                  placeholder={t('catchingCalculator.typeExactPokemonName')}
                 />
                 <datalist id="catch-calc-pokemon-list-specific">
                   {filteredSpecificPokemonOptions.map((name) => (
@@ -2205,14 +2207,14 @@ export default function CatchingCalculator() {
               </label>
 
               <label className={styles.controlField}>
-                <span>Route Location</span>
+                <span>{t('catchingCalculator.routeLocation')}</span>
                 <input
                   type="text"
                   autoComplete="off"
                   spellCheck={false}
                   value={specificRouteSearch}
                   onChange={(event) => handleSpecificRoutePick(event.target.value)}
-                  placeholder="Optional: type and select route"
+                  placeholder={t('catchingCalculator.optionalRoute')}
                 />
                 {specificRouteSearch.trim() && filteredSpecificRouteOptions.length > 0 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 6, maxHeight: 180, overflowY: 'auto', border: '1px solid #4a5568', borderRadius: 8, background: '#111827', padding: 4 }}>
@@ -2243,7 +2245,7 @@ export default function CatchingCalculator() {
               </label>
 
               <label className={styles.controlField}>
-                <span>Pokemon Level</span>
+                <span>{t('catchingCalculator.pokemonLevel')}</span>
                 <input
                   type="number"
                   min="1"
@@ -2254,10 +2256,10 @@ export default function CatchingCalculator() {
               </label>
 
               <label className={styles.controlField}>
-                <span>Variant</span>
+                <span>{t('catchingCalculator.variant')}</span>
                 <select value={specificAlpha ? 'alpha' : 'normal'} onChange={(event) => setSpecificAlpha(event.target.value === 'alpha')}>
-                  <option value="normal">Normal</option>
-                  <option value="alpha">Alpha (catch rate 10)</option>
+                  <option value="normal">{t('catchingCalculator.normal')}</option>
+                  <option value="alpha">{t('catchingCalculator.alpha')}</option>
                 </select>
               </label>
             </>
@@ -2265,7 +2267,7 @@ export default function CatchingCalculator() {
 
           {mode === MODE_EGG && (
             <label className={styles.controlField}>
-              <span>Gender Priority</span>
+              <span>{t('catchingCalculator.genderPriority')}</span>
               <select
                 value={genderPriority}
                 onChange={(event) => {
@@ -2273,27 +2275,27 @@ export default function CatchingCalculator() {
                   setShowMoreCount(1)
                 }}
               >
-                <option value={GENDER_MALE}>Male Priority</option>
-                <option value={GENDER_FEMALE}>Female Priority</option>
-                <option value={GENDER_IGNORE}>Ignore Gender</option>
+                <option value={GENDER_MALE}>{t('catchingCalculator.malePriority')}</option>
+                <option value={GENDER_FEMALE}>{t('catchingCalculator.femalePriority')}</option>
+                <option value={GENDER_IGNORE}>{t('catchingCalculator.ignoreGender')}</option>
               </select>
             </label>
           )}
 
           <label className={styles.controlField}>
-            <span>Recommendation Priority</span>
+            <span>{t('catchingCalculator.recommendationPriority')}</span>
             <select value={priority} onChange={(event) => setPriority(event.target.value)}>
-              <option value={PRIORITY_OVERALL}>Best Overall</option>
-              <option value={PRIORITY_CHEAPEST}>Cheapest</option>
-              <option value={PRIORITY_FASTEST}>Fastest</option>
-              <option value={PRIORITY_HIGHEST}>Highest Catch Chance</option>
+              <option value={PRIORITY_OVERALL}>{t('catchingCalculator.bestOverall')}</option>
+              <option value={PRIORITY_CHEAPEST}>{t('catchingCalculator.cheapest')}</option>
+              <option value={PRIORITY_FASTEST}>{t('catchingCalculator.fastest')}</option>
+              <option value={PRIORITY_HIGHEST}>{t('catchingCalculator.highestCatchChance')}</option>
             </select>
           </label>
         </div>
 
         {mode === MODE_SPECIFIC && (
           <p className={styles.controlGridNote}>
-            Leave Route Location blank to auto-pick the best route for this Pokemon.
+            Leave Route Location blank to auto-pick the best route for this Pokémon.
           </p>
         )}
 
@@ -2304,13 +2306,13 @@ export default function CatchingCalculator() {
         )}
 
         <div className={styles.toggleGrid}>
-          <label><input type="checkbox" checked={ironmanMode} onChange={(e) => setIronmanMode(e.target.checked)} /> Ironman Mode (cost-first, apricorn disabled)</label>
-          <label><input type="checkbox" checked={effectiveForceNight} onChange={(e) => handleForceDuskToggle(e.target.checked)} /> Force Dusk Ball</label>
+          <label><input type="checkbox" checked={ironmanMode} onChange={(e) => setIronmanMode(e.target.checked)} /> {t('catchingCalculator.ironmanMode')}</label>
+          <label><input type="checkbox" checked={effectiveForceNight} onChange={(e) => handleForceDuskToggle(e.target.checked)} /> {t('catchingCalculator.forceDuskBall')}</label>
           <details className={styles.apricornDropdown}>
             <summary className={styles.apricornDropdownSummary}>
-              Apricorn Balls
+              {t('catchingCalculator.apricornBalls')}
               <span className={styles.apricornDropdownCount}>
-                {apricornEnabled.size}/{APRICORN_BALL_IDS.length} enabled
+                {apricornEnabled.size}/{APRICORN_BALL_IDS.length} {t('common.enabled')}
               </span>
             </summary>
             <div className={styles.apricornDropdownPanel}>
@@ -2320,10 +2322,10 @@ export default function CatchingCalculator() {
                 </p>
                 <div className={styles.apricornButtonRow}>
                   <button type="button" onClick={enableAllApricornBalls} disabled={ironmanMode} className={styles.apricornActionButton}>
-                    Enable All
+                    {t('catchingCalculator.enableAll')}
                   </button>
                   <button type="button" onClick={disableAllApricornBalls} disabled={ironmanMode} className={styles.apricornActionButton}>
-                    Disable All
+                    {t('catchingCalculator.disableAll')}
                   </button>
                 </div>
               </div>
@@ -2354,7 +2356,7 @@ export default function CatchingCalculator() {
         </div>
 
         <p className={styles.helperText}>
-          Current in-game period: <strong>{period}</strong>. Quick Ball is only considered at 90%+ turn-1 chance, Timer Balls are the last resort. At night, Force Dusk Ball auto-enables; unchecking it treats the calculator as daytime.
+          {t('catchingCalculator.currentInGamePeriod')} <strong>{period}</strong>. Quick Ball is only considered at 90%+ turn-1 chance, Timer Balls are the last resort. At night, Force Dusk Ball auto-enables; unchecking it treats the calculator as daytime.
         </p>
           </>
         )}

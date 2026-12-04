@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useAdmin } from '../../context/AdminContext'
 import { API } from '../../api/endpoints'
 import styles from './Admin.module.css'
 
 export default function AdminLogin() {
+  const { t } = useTranslation()
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
@@ -45,23 +47,23 @@ export default function AdminLogin() {
 
   return (
     <div className={styles.loginContainer}>
-      <h2 className={styles.adminText}>Admin Login</h2>
+      <h2 className={styles.adminText}>{t('admin.login')}</h2>
       <form onSubmit={handleLogin}>
         <input
           type="text"
           className={styles.adminInput}
-          placeholder="Username"
+          placeholder={t('admin.username')}
           value={name}
           onChange={e => setName(e.target.value)}
         />
         <input
           type="password"
           className={styles.adminInput}
-          placeholder="Password"
+          placeholder={t('admin.password')}
           value={password}
           onChange={e => setPassword(e.target.value)}
         />
-        <button type="submit" className={styles.loginBtn}>Login</button>
+        <button type="submit" className={styles.loginBtn}>{t('admin.login')}</button>
       </form>
       {message && <div className={styles.adminMessage}>{message}</div>}
     </div>

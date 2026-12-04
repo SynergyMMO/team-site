@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import BulkAddReview from './BulkAddReview'
 import useEnterToSubmit from './useEnterToSubmit'
 import styles from '../Admin.module.css'
@@ -125,6 +126,7 @@ export function parseBulkAddText(text, pokemonNames = []) {
 }
 
 export default function BulkAddDialog({ open, onClose, onBulkAdd, playerNames = [], allPokemonNames = [], db }) {
+  const { t } = useTranslation()
   const [text, setText] = useState('')
   const [error, setError] = useState('')
   const [reviewEntries, setReviewEntries] = useState(null)
@@ -187,7 +189,7 @@ export default function BulkAddDialog({ open, onClose, onBulkAdd, playerNames = 
           {error && <div className={styles.errorNotice}>{error}</div>}
           <div style={{ marginTop: 8, display: 'flex', gap: 8 }}>
             <button onClick={handleBulkAdd}>Next: Review</button>
-            <button onClick={onClose}>Cancel</button>
+            <button onClick={onClose}>{t('admin.cancel')}</button>
           </div>
         </div>
       )}

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import pokemonData from '../../data/pokemmo_data/pokemon-data.json'
 import styles from './EggMoveCalculator.module.css'
@@ -440,6 +441,7 @@ function describeStep(fromKey, edge, index, moveName) {
 }
 
 export default function EggMoveCalculator() {
+  const { t } = useTranslation()
   useDocumentHead({
     title: 'PokeMMO Egg Move Calculator',
     description: 'Calculate PokeMMO egg move breeding chains from natural move learners through shared egg groups.',
@@ -481,19 +483,19 @@ export default function EggMoveCalculator() {
     <article className={styles.page}>
       <header className={styles.header}>
         <div>
-          <h1>Egg Move Calculator</h1>
+          <h1>{t('eggMoveCalculator.title')}</h1>
           <p className={styles.lede}>
             Pick a Pokemon and one of its egg moves to find the shortest breeding line, currently in BETA.
           </p>
         </div>
       </header>
 
-      <section className={styles.controls} aria-label="Egg move search controls">
+      <section className={styles.controls} aria-label={t('eggMoveCalculator.searchControls')}>
         <label className={styles.field}>
-          <span>Pokemon</span>
+          <span>{t('common.pokemon')}</span>
             <input
               type="text"
-              placeholder="Search Pokemon..."
+              placeholder={t('eggMoveCalculator.searchPokemon')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -558,7 +560,7 @@ export default function EggMoveCalculator() {
         </div>
       </section>
 
-      <section className={styles.results} aria-label="Egg move breeding chains">
+      <section className={styles.results} aria-label={t('eggMoveCalculator.breedingChains')}>
         <div className={styles.resultsHeader}>
           <h2>{activeMove || 'Egg move'} lines</h2>
           <span>{result.chains.length} result{result.chains.length === 1 ? '' : 's'}</span>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { useInGameClock } from '../../hooks/useInGameClock'
 import { getAssetUrl } from '../../utils/assets'
@@ -792,6 +793,7 @@ function formatMethodLabel(method) {
 }
 
 export default function RouteFinder() {
+  const { t } = useTranslation()
   const [pokemonSearch, setPokemonSearch] = useState('')
   const [seasonFilter, setSeasonFilter] = useState('All')
   const [timeFilter, setTimeFilter] = useState('All')
@@ -862,7 +864,7 @@ export default function RouteFinder() {
             <div className={styles.memoryIcon}>?</div>
 
             <div className={styles.memoryPopup}>
-                <h3>Thanks to the Route Finder Soldiers!</h3>
+                <h3>{t('huntPlanner.thanksToContributors')}</h3>
 
                 <p>
                 Thanks to everyone who helped with the previous Route Finder project. Helping when they were needed most
@@ -878,30 +880,30 @@ export default function RouteFinder() {
                 </ul>
             </div>
             </div>
-      <h1 className="page-title">Hunt Planner</h1>
+      <h1 className="page-title">{t('huntPlanner.title')}</h1>
       <img src={getAssetUrl('images/pagebreak.png')} alt="" className="pagebreak" />
 
       <section className={styles.introCard}>
         <p>
-          Search a Pokemon to rank the best hunting spots using the newest PokeDex encounter data. Rankings include that Pokemon and all of its evolutions.
+          {t('huntPlanner.searchDescription')}
         </p>
         <p>
-          Priority order is always <strong>5x Horde &gt; 3x Horde &gt; Non-horde</strong>, then weighted by spawn chance and time availability.
+          {t('huntPlanner.priorityOrder')} <strong>{t('huntPlanner.priorityOrderDetails')}</strong>
         </p>
         <p>
-          Current in-game state: <strong>{inGameClock.day}</strong>, <strong>{inGameClock.period}</strong>, <strong>{inGameClock.season}</strong>.
+          {t('huntPlanner.currentInGameState')}: <strong>{inGameClock.day}</strong>, <strong>{inGameClock.period}</strong>, <strong>{inGameClock.season}</strong>.
         </p>
       </section>
 
       <details className={styles.seasonalExclusives}>
         <summary className={styles.seasonalExclusivesSummary}>
-          <span>Seasonal Exclusives</span>
+          <span>{t('huntPlanner.seasonalExclusives')}</span>
           <span>
-            {Object.values(seasonalExclusives).reduce((total, pokemon) => total + pokemon.length, 0)} Pokemon
+            {Object.values(seasonalExclusives).reduce((total, pokemon) => total + pokemon.length, 0)} {t('common.pokemon')}
           </span>
         </summary>
         <div className={styles.seasonalExclusivesContent}>
-          <p>Pokemon whose horde encounters are available in only one season. Click gif to show where</p>
+          <p>{t('huntPlanner.seasonalExclusiveDescription')}</p>
           <div className={styles.seasonalExclusivesGrid}>
             {SEASONS.map(season => (
               <section
@@ -929,7 +931,7 @@ export default function RouteFinder() {
                     />
                   </>
                 ) : (
-                  <p className={styles.seasonalExclusivesEmpty}>No seasonal exclusives found.</p>
+                  <p className={styles.seasonalExclusivesEmpty}>{t('huntPlanner.noSeasonalExclusives')}</p>
                 )}
               </section>
             ))}
@@ -937,27 +939,27 @@ export default function RouteFinder() {
         </div>
       </details>
 
-      <section className={styles.filters} aria-label="Hunt Planner filters">
+      <section className={styles.filters} aria-label={t('huntPlanner.title')}>
         <label>
-          <span>Pokemon</span>
+          <span>{t('huntPlanner.pokemon')}</span>
           <input
             type="search"
             value={pokemonSearch}
             onChange={(event) => setPokemonSearch(event.target.value)}
-            placeholder="Search Pokemon..."
+            placeholder={t('common.searchPokemon')}
             list="hunt-planner-pokemon"
           />
         </label>
 
         <label>
-          <span>Season</span>
+          <span>{t('huntPlanner.season')}</span>
           <select value={seasonFilter} onChange={(event) => setSeasonFilter(event.target.value)}>
             {SEASON_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
           </select>
         </label>
 
         <label>
-          <span>Time of day</span>
+          <span>{t('huntPlanner.timeOfDay')}</span>
           <select value={timeFilter} onChange={(event) => setTimeFilter(event.target.value)}>
             {TIME_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
           </select>
@@ -969,30 +971,30 @@ export default function RouteFinder() {
       </section>
 
       {!pokemonSearch.trim() && (
-        <p className={styles.emptyState}>Start by searching a Pokemon to generate ranked hunt locations.</p>
+        <p className={styles.emptyState}>{t('huntPlanner.startBySearching')}</p>
       )}
 
       {pokemonSearch.trim() && !selectedPokemon && (
-        <p className={styles.emptyState}>No Pokemon matched that search.</p>
+        <p className={styles.emptyState}>{t('huntPlanner.noPokemonMatched')}</p>
       )}
 
       {selectedPokemon && (
         <>
           <section className={styles.selectionSummary}>
             <p>
-              Target: <strong>{selectedPokemon.displayName}</strong>
+              {t('huntPlanner.target')}: <strong>{selectedPokemon.displayName}</strong>
             </p>
             <p>
-              Included evolutions: <strong>{evolutionNames.join(', ')}</strong>
+              {t('huntPlanner.includedEvolutions')}: <strong>{evolutionNames.join(', ')}</strong>
             </p>
           </section>
 
           <p className={styles.resultCount}>
-            {huntResults.length.toLocaleString()} ranked hunt {huntResults.length === 1 ? 'spot' : 'spots'}
+            {huntResults.length.toLocaleString()} {t('huntPlanner.rankedHuntSpot')}
           </p>
 
           {huntResults.length === 0 ? (
-            <p className={styles.emptyState}>No encounters found for the selected filters.</p>
+            <p className={styles.emptyState}>{t('huntPlanner.noEncounters')}</p>
           ) : (
             <div className={styles.resultsGrid}>
               {huntResults.slice(0, 60).map((result, index) => (
@@ -1009,15 +1011,15 @@ export default function RouteFinder() {
                     <span className={styles.badge}>{formatMethodLabel(result.method)}</span>
                     <span className={styles.badge}>{result.season}</span>
                     <span className={`${styles.badge} ${styles.hordeBadge}`}>
-                      {result.hordeType === 'none' ? 'No Horde' : `${result.hordeType} Horde`}
+                      {result.hordeType === 'none' ? t('huntPlanner.noHorde') : `${result.hordeType} Horde`}
                     </span>
                     <span className={styles.badge}>{result.periodLabel}</span>
                     <span className={styles.badge}>{result.levelText}</span>
                   </div>
 
                   <div className={styles.statLine}>
-                    <span>Spawn chance: <strong>{formatPercentValue(result.baseChance)}</strong></span>
-                    <span>Weighted score: <strong>{formatPercentValue(result.weightedChance)}</strong></span>
+                    <span>{t('huntPlanner.spawnChance')}: <strong>{formatPercentValue(result.baseChance)}</strong></span>
+                    <span>{t('huntPlanner.weightedScore')}: <strong>{formatPercentValue(result.weightedChance)}</strong></span>
                   </div>
 
                   <div className={styles.speciesList}>
@@ -1029,16 +1031,16 @@ export default function RouteFinder() {
                     className={styles.detailsButton}
                     onClick={() => setOpenResultId(current => current === result.id ? '' : result.id)}
                   >
-                    {openResultId === result.id ? 'Hide other Pokemon on this route' : 'Show other Pokemon on this route'}
+                    {openResultId === result.id ? t('huntPlanner.hideOtherPokemon') : t('huntPlanner.showOtherPokemon')}
                   </button>
 
                   {openResultId === result.id && (
                     <div className={styles.routeDetails}>
                       {selectedResultDetails.length === 0 ? (
-                        <p className={styles.routeDetailsEmpty}>No additional Pokemon were found for this exact route window.</p>
+                        <p className={styles.routeDetailsEmpty}>{t('huntPlanner.noAdditionalPokemon')}</p>
                       ) : (
                         <>
-                          <p className={styles.routeDetailsTitle}>Other Pokemon for this route / season / time:</p>
+                          <p className={styles.routeDetailsTitle}>{t('huntPlanner.otherPokemonForRoute')}:</p>
                           <div className={styles.routeDetailsList}>
                             {selectedResultDetails.map((pokemon) => (
                               <Link

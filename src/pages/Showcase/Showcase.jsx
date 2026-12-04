@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useDatabase } from '../../hooks/useDatabase'
@@ -18,6 +19,7 @@ const BATCH_SIZE = 5
 
 
 export default function Showcase() {
+  const { t } = useTranslation()
   useDocumentHead({
     title: 'Team Synergy - PokeMMO Shiny Hunting Team & Community',
     description: 'Team Synergy is the ultimate PokeMMO shiny hunting community. Browse 140+ player shiny collections, track completion with our Pokédex, watch live Twitch streamers, and join competitions.',
@@ -100,7 +102,7 @@ export default function Showcase() {
     return () => observer.disconnect()
   }, [loadMore])
 
-  if (isLoading) return <div className="message">Loading...</div>
+  if (isLoading) return <div className="message">{t('shinyShowcase.loading')}</div>
   if (error) return <div className="message">Error loading data</div>
 
   const playersToShow = filteredPlayers.slice(0, visibleCount)

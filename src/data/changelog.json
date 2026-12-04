@@ -1,0 +1,390 @@
+{
+  "entries": [
+    {
+      "dateKey": "changelog.date.dec4_2026",
+      "dateDisplay": "December 4, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.dec4_2026.translationbackend",
+          "descriptionKey": "changelog.dec4_2026.translationbackend_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.july29_2026",
+      "dateDisplay": "July 29, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.july29_2026.shinywars",
+          "descriptionKey": "changelog.july29_2026.shinywars_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.april20_2026",
+      "dateDisplay": "April 20, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.april20_2026.routefinder",
+          "descriptionKey": "changelog.april20_2026.routefinder_desc"
+        },
+        {
+          "titleKey": "changelog.april20_2026.regionmaps",
+          "descriptionKey": "changelog.april20_2026.regionmaps_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.feb23_2026",
+      "dateDisplay": "February 23, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.feb23_2026.shinyodds",
+          "descriptionKey": "changelog.feb23_2026.shinyodds_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.feb17_2026",
+      "dateDisplay": "February 17, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.feb17_2026.safarizone",
+          "descriptionKey": "changelog.feb17_2026.safarizone_desc"
+        },
+        {
+          "titleKey": "changelog.feb17_2026.aboutpage",
+          "descriptionKey": "changelog.feb17_2026.aboutpage_desc"
+        },
+        {
+          "titleKey": "changelog.feb17_2026.mergedtabs",
+          "descriptionKey": "changelog.feb17_2026.mergedtabs_desc"
+        },
+        {
+          "titleKey": "changelog.feb17_2026.resourcepage",
+          "descriptionKey": "changelog.feb17_2026.resourcepage_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.feb14_2026",
+      "dateDisplay": "February 14, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.feb14_2026.statisticspage",
+          "descriptionKey": "changelog.feb14_2026.statisticspage_desc"
+        },
+        {
+          "titleKey": "changelog.feb14_2026.partialdata1",
+          "descriptionKey": "changelog.feb14_2026.partialdata1_desc"
+        },
+        {
+          "titleKey": "changelog.feb14_2026.partialdata2",
+          "descriptionKey": "changelog.feb14_2026.partialdata2_desc"
+        },
+        {
+          "titleKey": "changelog.feb14_2026.partialdata3",
+          "descriptionKey": "changelog.feb14_2026.partialdata3_desc"
+        },
+        {
+          "titleKey": "changelog.feb14_2026.shinywarslinks",
+          "descriptionKey": "changelog.feb14_2026.shinywarslinks_desc"
+        },
+        {
+          "titleKey": "changelog.feb14_2026.aboutstyling",
+          "descriptionKey": "changelog.feb14_2026.aboutstyling_desc"
+        },
+        {
+          "titleKey": "changelog.feb14_2026.pokedexfilter",
+          "descriptionKey": "changelog.feb14_2026.pokedexfilter_desc"
+        },
+        {
+          "titleKey": "changelog.feb14_2026.alphafilter",
+          "descriptionKey": "changelog.feb14_2026.alphafilter_desc"
+        },
+        {
+          "titleKey": "changelog.feb14_2026.egggroups",
+          "descriptionKey": "changelog.feb14_2026.egggroups_desc"
+        },
+        {
+          "titleKey": "changelog.feb14_2026.alphavariants",
+          "descriptionKey": "changelog.feb14_2026.alphavariants_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.feb13_2026",
+      "dateDisplay": "February 13, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.feb13_2026.shinydatamerge",
+          "descriptionKey": "changelog.feb13_2026.shinydatamerge_desc"
+        },
+        {
+          "titleKey": "changelog.feb13_2026.fieldmerging",
+          "descriptionKey": "changelog.feb13_2026.fieldmerging_desc"
+        },
+        {
+          "titleKey": "changelog.feb13_2026.apidata",
+          "descriptionKey": "changelog.feb13_2026.apidata_desc"
+        },
+        {
+          "titleKey": "changelog.feb13_2026.infobox",
+          "descriptionKey": "changelog.feb13_2026.infobox_desc"
+        },
+        {
+          "titleKey": "changelog.feb13_2026.variants",
+          "descriptionKey": "changelog.feb13_2026.variants_desc"
+        },
+        {
+          "titleKey": "changelog.feb13_2026.leaderboards",
+          "descriptionKey": "changelog.feb13_2026.leaderboards_desc"
+        },
+        {
+          "titleKey": "changelog.feb13_2026.clickaway",
+          "descriptionKey": "changelog.feb13_2026.clickaway_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.feb12_2026",
+      "dateDisplay": "February 12, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.feb12_2026.rarepokemon",
+          "descriptionKey": "changelog.feb12_2026.rarepokemon_desc"
+        },
+        {
+          "titleKey": "changelog.feb12_2026.spriterendering",
+          "descriptionKey": "changelog.feb12_2026.spriterendering_desc"
+        },
+        {
+          "titleKey": "changelog.feb12_2026.mobilelayouts",
+          "descriptionKey": "changelog.feb12_2026.mobilelayouts_desc"
+        },
+        {
+          "titleKey": "changelog.feb12_2026.specialforms",
+          "descriptionKey": "changelog.feb12_2026.specialforms_desc"
+        },
+        {
+          "titleKey": "changelog.feb12_2026.meloetta",
+          "descriptionKey": "changelog.feb12_2026.meloetta_desc"
+        },
+        {
+          "titleKey": "changelog.feb12_2026.wormadam",
+          "descriptionKey": "changelog.feb12_2026.wormadam_desc"
+        },
+        {
+          "titleKey": "changelog.feb12_2026.mobile_responsive",
+          "descriptionKey": "changelog.feb12_2026.mobile_responsive_desc"
+        },
+        {
+          "titleKey": "changelog.feb12_2026.aboutpage",
+          "descriptionKey": "changelog.feb12_2026.aboutpage_desc"
+        },
+        {
+          "titleKey": "changelog.feb12_2026.evyields",
+          "descriptionKey": "changelog.feb12_2026.evyields_desc"
+        },
+        {
+          "titleKey": "changelog.feb12_2026.pokemonmobile",
+          "descriptionKey": "changelog.feb12_2026.pokemonmobile_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.feb11_2026",
+      "dateDisplay": "February 11, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.feb11_2026.spriterewrites",
+          "descriptionKey": "changelog.feb11_2026.spriterewrites_desc"
+        },
+        {
+          "titleKey": "changelog.feb11_2026.formselector",
+          "descriptionKey": "changelog.feb11_2026.formselector_desc"
+        },
+        {
+          "titleKey": "changelog.feb11_2026.pokedexshotm",
+          "descriptionKey": "changelog.feb11_2026.pokedexshotm_desc"
+        },
+        {
+          "titleKey": "changelog.feb11_2026.gifscaling",
+          "descriptionKey": "changelog.feb11_2026.gifscaling_desc"
+        },
+        {
+          "titleKey": "changelog.feb11_2026.quickball",
+          "descriptionKey": "changelog.feb11_2026.quickball_desc"
+        },
+        {
+          "titleKey": "changelog.feb11_2026.filtermenu",
+          "descriptionKey": "changelog.feb11_2026.filtermenu_desc"
+        },
+        {
+          "titleKey": "changelog.feb11_2026.statbars",
+          "descriptionKey": "changelog.feb11_2026.statbars_desc"
+        },
+        {
+          "titleKey": "changelog.feb11_2026.timedisplay",
+          "descriptionKey": "changelog.feb11_2026.timedisplay_desc"
+        },
+        {
+          "titleKey": "changelog.feb11_2026.evolutions",
+          "descriptionKey": "changelog.feb11_2026.evolutions_desc"
+        },
+        {
+          "titleKey": "changelog.feb11_2026.branchevolutions",
+          "descriptionKey": "changelog.feb11_2026.branchevolutions_desc"
+        },
+        {
+          "titleKey": "changelog.feb11_2026.locationcards",
+          "descriptionKey": "changelog.feb11_2026.locationcards_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.feb10_2026",
+      "dateDisplay": "February 10, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.feb10_2026.detailpages",
+          "descriptionKey": "changelog.feb10_2026.detailpages_desc"
+        },
+        {
+          "titleKey": "changelog.feb10_2026.searchlocation",
+          "descriptionKey": "changelog.feb10_2026.searchlocation_desc"
+        },
+        {
+          "titleKey": "changelog.feb10_2026.typeeffectiveness",
+          "descriptionKey": "changelog.feb10_2026.typeeffectiveness_desc"
+        },
+        {
+          "titleKey": "changelog.feb10_2026.pokedexredesign",
+          "descriptionKey": "changelog.feb10_2026.pokedexredesign_desc"
+        },
+        {
+          "titleKey": "changelog.feb10_2026.legendaries",
+          "descriptionKey": "changelog.feb10_2026.legendaries_desc"
+        },
+        {
+          "titleKey": "changelog.feb10_2026.genderless",
+          "descriptionKey": "changelog.feb10_2026.genderless_desc"
+        },
+        {
+          "titleKey": "changelog.feb10_2026.femaleonly",
+          "descriptionKey": "changelog.feb10_2026.femaleonly_desc"
+        },
+        {
+          "titleKey": "changelog.feb10_2026.genderratios",
+          "descriptionKey": "changelog.feb10_2026.genderratios_desc"
+        },
+        {
+          "titleKey": "changelog.feb10_2026.fossil",
+          "descriptionKey": "changelog.feb10_2026.fossil_desc"
+        },
+        {
+          "titleKey": "changelog.feb10_2026.sitemap",
+          "descriptionKey": "changelog.feb10_2026.sitemap_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.feb9_2026",
+      "dateDisplay": "February 9, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.feb9_2026.trophypages",
+          "descriptionKey": "changelog.feb9_2026.trophypages_desc"
+        },
+        {
+          "titleKey": "changelog.feb9_2026.shinywars2025",
+          "descriptionKey": "changelog.feb9_2026.shinywars2025_desc"
+        },
+        {
+          "titleKey": "changelog.feb9_2026.shinyglow",
+          "descriptionKey": "changelog.feb9_2026.shinyglow_desc"
+        },
+        {
+          "titleKey": "changelog.feb9_2026.streamerspage",
+          "descriptionKey": "changelog.feb9_2026.streamerspage_desc"
+        },
+        {
+          "titleKey": "changelog.feb9_2026.embeddedlinks",
+          "descriptionKey": "changelog.feb9_2026.embeddedlinks_desc"
+        },
+        {
+          "titleKey": "changelog.feb9_2026.infoboxes",
+          "descriptionKey": "changelog.feb9_2026.infoboxes_desc"
+        },
+        {
+          "titleKey": "changelog.feb9_2026.deploymentcrashes",
+          "descriptionKey": "changelog.feb9_2026.deploymentcrashes_desc"
+        },
+        {
+          "titleKey": "changelog.feb9_2026.soldfled",
+          "descriptionKey": "changelog.feb9_2026.soldfled_desc"
+        },
+        {
+          "titleKey": "changelog.feb9_2026.mobilepreview",
+          "descriptionKey": "changelog.feb9_2026.mobilepreview_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.feb8_2026",
+      "dateDisplay": "February 8, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.feb8_2026.eventssystem",
+          "descriptionKey": "changelog.feb8_2026.eventssystem_desc"
+        },
+        {
+          "titleKey": "changelog.feb8_2026.puppeteer",
+          "descriptionKey": "changelog.feb8_2026.puppeteer_desc"
+        },
+        {
+          "titleKey": "changelog.feb8_2026.prerendering",
+          "descriptionKey": "changelog.feb8_2026.prerendering_desc"
+        },
+        {
+          "titleKey": "changelog.feb8_2026.eventsettings",
+          "descriptionKey": "changelog.feb8_2026.eventsettings_desc"
+        }
+      ]
+    },
+    {
+      "dateKey": "changelog.date.feb6_7_2026",
+      "dateDisplay": "February 6-7, 2026",
+      "items": [
+        {
+          "titleKey": "changelog.feb6_7_2026.streamerstwitch",
+          "descriptionKey": "changelog.feb6_7_2026.streamerstwitch_desc"
+        },
+        {
+          "titleKey": "changelog.feb6_7_2026.admintabs",
+          "descriptionKey": "changelog.feb6_7_2026.admintabs_desc"
+        },
+        {
+          "titleKey": "changelog.feb6_7_2026.counterstyling",
+          "descriptionKey": "changelog.feb6_7_2026.counterstyling_desc"
+        },
+        {
+          "titleKey": "changelog.feb6_7_2026.tabswrap",
+          "descriptionKey": "changelog.feb6_7_2026.tabswrap_desc"
+        },
+        {
+          "titleKey": "changelog.feb6_7_2026.hoverscales",
+          "descriptionKey": "changelog.feb6_7_2026.hoverscales_desc"
+        },
+        {
+          "titleKey": "changelog.feb6_7_2026.touchinteractions",
+          "descriptionKey": "changelog.feb6_7_2026.touchinteractions_desc"
+        },
+        {
+          "titleKey": "changelog.feb6_7_2026.infoboxmobile",
+          "descriptionKey": "changelog.feb6_7_2026.infoboxmobile_desc"
+        }
+      ]
+    }
+  ]
+}

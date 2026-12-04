@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import tierPokemon from '../../data/tier_pokemon.json'
 import styles from './PlayerCardGenerator.module.css'
@@ -577,6 +578,7 @@ async function downloadPlayerCard({ playerName, playerTime, imagePreview, stats,
 }
 
 export default function PlayerCardGenerator() {
+  const { t } = useTranslation()
   const [playerName, setPlayerName] = useState('')
   const [playerTime, setPlayerTime] = useState('')
   const [imagePreview, setImagePreview] = useState('')
@@ -676,7 +678,7 @@ export default function PlayerCardGenerator() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1>Player Card Generator</h1>
+        <h1>{t('playerCardGenerator.title')}</h1>
         <p>Upload an encounter tracker JSON, add your PokeMMO name and trainer image, then export a clean player card.</p>
       </header>
 
@@ -742,14 +744,14 @@ export default function PlayerCardGenerator() {
       {stats && cardStats ? (
         <>
           <section className={styles.summaryGrid} aria-label="Player tracker summary">
-            <StatCard label="Total Encounters" value={cardStats.totalEncounters} />
-            <StatCard label="Total Shinies on Counter" value={cardStats.totalShinies} />
-            <StatCard label="Average Encounter Per Shiny" value={cardStats.averageEncounterPerShiny} />
-            <StatCard label="Egg Encounters" value={cardStats.totalEggEncounters} />
-            <StatCard label="Alpha Encounters" value={cardStats.totalAlphaEncounters} />
-            <StatCard label="Wild Other Encounters (non horde)" value={cardStats.totalWildOtherEncounters} />
-            <StatCard label="Rare Encounters" value={cardStats.totalRareEncounters} />
-            <StatCard label="Fossil Encounters" value={cardStats.totalFossilEncounters} />
+            <StatCard label={t('playerCardGenerator.totalEncounters')} value={cardStats.totalEncounters} />
+            <StatCard label={t('playerCardGenerator.totalShinies')} value={cardStats.totalShinies} />
+            <StatCard label={t('playerCardGenerator.averageEncounterPerShiny')} value={cardStats.averageEncounterPerShiny} />
+            <StatCard label={t('playerCardGenerator.totalEggEncounters')} value={cardStats.totalEggEncounters} />
+            <StatCard label={t('playerCardGenerator.totalAlphaEncounters')} value={cardStats.totalAlphaEncounters} />
+            <StatCard label={t('playerCardGenerator.totalWildEncounters')} value={cardStats.totalWildOtherEncounters} />
+            <StatCard label={t('playerCardGenerator.totalRareEncounters')} value={cardStats.totalRareEncounters} />
+            <StatCard label={t('playerCardGenerator.totalFossilEncounters')} value={cardStats.totalFossilEncounters} />
             <StatCard label="Highest IV Shiny" value={cardStats.highestIvShiny} detail={cardStats.highestIvShinyIvs} textValue />
             <StatCard label="Lowest IV Shiny" value={cardStats.lowestIvShiny} detail={cardStats.lowestIvShinyIvs} textValue />
             <StatCard label="Highest Encounter Shiny" value={cardStats.highestEncounterShiny} textValue />
@@ -818,9 +820,9 @@ export default function PlayerCardGenerator() {
               </div>
 
               <div className={styles.previewStats}>
-                <StatCard label="Encounters" value={cardStats.totalEncounters} compact />
-                <StatCard label="Shinies" value={cardStats.totalShinies} compact />
-                <StatCard label="Rare Encounters" value={cardStats.totalRareEncounters} compact />
+                <StatCard label={t('common.encounters')} value={cardStats.totalEncounters} compact />
+                <StatCard label={t('playerCardGenerator.totalShinies')} value={cardStats.totalShinies} compact />
+                <StatCard label={t('playerCardGenerator.totalRareEncounters')} value={cardStats.totalRareEncounters} compact />
               </div>
             </div>
 
@@ -831,7 +833,7 @@ export default function PlayerCardGenerator() {
 
           <section className={styles.tables}>
             <div className={styles.tablePanel}>
-              <h2>Most Seen Pokemon</h2>
+              <h2>{t('playerCardGenerator.topSeenPokemon')}</h2>
               <div className={styles.tableWrap}>
                 <table>
                   <thead>
@@ -855,7 +857,7 @@ export default function PlayerCardGenerator() {
             </div>
 
             <div className={styles.tablePanel}>
-              <h2>Rare Pokemon Seen</h2>
+              <h2>{t('playerCardGenerator.topRareSeenPokemon')}</h2>
               <div className={styles.tableWrap}>
                 <table>
                   <thead>
@@ -886,8 +888,8 @@ export default function PlayerCardGenerator() {
         </>
       ) : (
         <section className={styles.emptyState}>
-          <h2>Upload a tracker JSON to begin</h2>
-          <p>The page reads the file in your browser and uses the tracker sections to calculate player totals.</p>
+          <h2>{t('playerCardGenerator.uploadTracker')}</h2>
+          <p>{t('playerCardGenerator.trackerPrivacy')}</p>
         </section>
       )}
     </div>

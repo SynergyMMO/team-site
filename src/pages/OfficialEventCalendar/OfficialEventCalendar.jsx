@@ -1,4 +1,5 @@
 import { useMemo, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './OfficialEventCalendar.module.css'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { useOfficialEvents } from '../../hooks/useOfficialEvents'
@@ -78,7 +79,7 @@ function isEventPast(event, nowMs) {
   return elapsedMs >= 60 * 60 * 1000; // 1 hour
 }
 
-function getCountdownLabel(eventDate, utcTime) {
+function getCountdownLabel(eventDate, utcTime, t) {
   if (!utcTime) return null;
 
   const eventDateTime = new Date(Date.UTC(
@@ -97,7 +98,7 @@ function getCountdownLabel(eventDate, utcTime) {
     const elapsedMs = now - eventDateTime;
 
     if (elapsedMs < 60 * 60 * 1000) {
-      return "Ongoing";
+      return t('events.ongoing');
     } else {
       return "Ended";
     }
@@ -324,10 +325,10 @@ function buildRows(events) {
   }))
 }
 
-function EventCell({ event, now }) {
+function EventCell({ event, now, t }) {
   if (!event) return <td className={styles.emptyCell}></td>;
   const countdown = (event?.tag === 'Today' || event?.tag === 'Tomorrow')
-  ? getCountdownLabel(event.eventDate, event.utcTime)
+  ? getCountdownLabel(event.eventDate, event.utcTime, t)
   : null;
 
   return (
@@ -347,7 +348,7 @@ function EventCell({ event, now }) {
       <div className={styles.timeLabel}>{event.localStartLabel}</div>
       {countdown && (
         <div className={styles.countdown}>
-          {countdown === "Ongoing" || countdown === "Ended"
+          {countdown === t('events.ongoing') || countdown === "Ended"
             ? countdown
             : `Starts in: ${countdown}`}
         </div>
@@ -410,7 +411,7 @@ function EventCell({ event, now }) {
 
 
 
-function EventTable({ rows, now }) {
+function EventTable({ rows, now, t }) {
   return (
     <table className={styles.table}>
       <thead>
@@ -422,8 +423,8 @@ function EventTable({ rows, now }) {
       <tbody>
         {rows.length ? rows.map((row, idx) => (
           <tr key={`${row.pvp?.link || 'pvp-empty'}-${row.catch?.link || 'catch-empty'}-${idx}`}>
-            <EventCell event={row.pvp} now={now}/>
-            <EventCell event={row.catch} now={now} />
+            <EventCell event={row.pvp} now={now} t={t}/>
+            <EventCell event={row.catch} now={now} t={t} />
           </tr>
         )) : (
           <tr>
@@ -436,6 +437,7 @@ function EventTable({ rows, now }) {
   )
 }
 export default function OfficialEventCalendar() {
+  const { t } = useTranslation()
   const { data: fetchedEvents, isLoading, error } = useOfficialEvents()
   const todayStart = new Date(); todayStart.setHours(0,0,0,0)
   const tomorrowStart = new Date(todayStart); tomorrowStart.setDate(todayStart.getDate()+1)
@@ -512,12 +514,12 @@ export default function OfficialEventCalendar() {
     ],
   })
 
-  if (isLoading) return <div className="message">Loading official event calendar...</div>
+  if (isLoading) return <div className="message">{t('events.loading')}</div>
   if (error) return <div className="message">{error.message}</div>
 
   return (
     <section className={styles.page}>
-      <h1 className={styles.title}>Official Event Calendar</h1>
+      <h1 className={styles.title}>{t('navigation.officialEventCalendar')}</h1>
       <p className={styles.subtitle}>Source: official PokeMMO Forums | Inspired by PokeMMOHelp</p>
       <p className={styles.subtitle}>All events converted into your timezone</p>
 
@@ -536,11 +538,11 @@ export default function OfficialEventCalendar() {
     </div>
 
 
-      <EventTable rows={upcomingRows} />
+      <EventTable rows={upcomingRows} now={now} t={t} />
 
       <details className={styles.pastEvents}>
         <summary>Past Events</summary>
-        <EventTable rows={pastRows} />
+        <EventTable rows={pastRows} now={now} t={t} />
       </details>
     </section>
   )

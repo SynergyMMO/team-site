@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './ZoomableChart.module.css'
 
 export default function ZoomableChart({ children }) {
+  const { t } = useTranslation()
   const containerRef = useRef(null)
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ x: 0, y: 0 })
@@ -175,7 +177,7 @@ export default function ZoomableChart({ children }) {
             setZoom(1)
             setPan({ x: 0, y: 0 })
           }}
-          title="Reset"
+          title={t('common.reset')}
         >
           ↺
         </button>

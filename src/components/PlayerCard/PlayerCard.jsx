@@ -1,11 +1,13 @@
 import { memo } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import ShinyItem from '../ShinyItem/ShinyItem'
 import { getAssetUrl } from '../../utils/assets'
 import { getPlayerRole, getRoleStyle } from '../../config/playerRoles'
 import styles from './PlayerCard.module.css'
 
 function PlayerCard({ player, data, rank, streamers, mobileInteractive = false, linkState, showPoints = false, isInactivePlayer = false }) {
+  const { t } = useTranslation()
   const playerClass =
     rank < 5
       ? styles.topPlayer
@@ -29,7 +31,7 @@ function PlayerCard({ player, data, rank, streamers, mobileInteractive = false, 
       style={getRoleStyle(role)}
       data-role={role?.name}
     >
-      {role?.banner && <div className={styles.roleBanner}>{role.banner}</div>}
+      {role?.banner && <div className={styles.roleBanner}>{t('common.hunterOfTheMonth')}</div>}
       <div className={styles.nameContainer}>
         <Link
           to={`/player/${player}/`}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import Autocomplete from './Autocomplete'
 import useEnterToSubmit from './useEnterToSubmit'
 import styles from '../Admin.module.css'
@@ -25,6 +26,7 @@ const FLAG_FIELDS = [
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December']
 
 export default function BulkAddReview({ entries, playerNames, allPokemonNames, onChange, onConfirm, onCancel, db }) {
+  const { t } = useTranslation()
     // Helper to check if a shiny already exists for this player and Pokémon
     function isDuplicate(entry) {
       if (!db || !entry.player || !entry.Pokemon) return false;
@@ -210,7 +212,7 @@ export default function BulkAddReview({ entries, playerNames, allPokemonNames, o
         </div>
         <div className={styles.bulkReviewActions}>
           <button onClick={handleConfirm}>Confirm & Add</button>
-          <button onClick={onCancel}>Cancel</button>
+          <button onClick={onCancel}>{t('admin.cancel')}</button>
         </div>
       </div>
     </div>

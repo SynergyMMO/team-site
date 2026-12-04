@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useDocumentHead } from '../../hooks/useDocumentHead';
+import { useTranslation } from 'react-i18next';
 import { useParams, Link } from 'react-router-dom';
 import styles from './ThemeDetail.module.css';
 import BackButton from '../../components/BackButton/BackButton';
@@ -17,6 +18,7 @@ export default ThemeDetail;
 
 
 function ThemeDetail() {
+  const { t } = useTranslation()
   const { slug } = useParams();
   const [themeData, setThemeData] = useState({});
   const [theme, setTheme] = useState(null);
@@ -67,13 +69,13 @@ function ThemeDetail() {
     fetchThemeData();
   }, [slug]);
 
-  if (loading) return <div className={styles.detailPage}>Loading theme...</div>;
-  if (error || !theme) return <div className={styles.notFound}>Theme not found.</div>;
+  if (loading) return <div className={styles.detailPage}>{t('themes.loading')}</div>;
+  if (error || !theme) return <div className={styles.notFound}>{t('themes.notFound')}</div>;
 
   return (
     <div className={styles.detailPage}>
       <Link to="/themes/" className={styles.backButtonWrapper}>
-        &larr; Back to Themes
+        {t('themes.backToThemes')}
       </Link>
       <h1>{theme.name}</h1>
       <div className={styles.previewRow}>
@@ -83,21 +85,21 @@ function ThemeDetail() {
           className={styles.previewImg}
         />
         <div className={styles.infoBox}>
-          <div><strong>Category:</strong> {theme.category}</div>
-          <div><strong>Author:</strong> {theme.author}</div>
+          <div><strong>{t('themes.category')}</strong> {theme.category}</div>
+          <div><strong>{t('themes.author')}</strong> {theme.author}</div>
         </div>
       </div>
       <p className={styles.desc}>{theme.description}</p>
       {/* Detailed Images Section */}
       {Array.isArray(theme.detailedImages) && theme.detailedImages.length > 0 && (
         <div className={styles.detailedImagesSection} style={{ margin: '2rem 0' }}>
-          <h2 style={{ marginBottom: '1rem' }}>Detailed Images</h2>
+          <h2 style={{ marginBottom: '1rem' }}>{t('themes.detailedImages')}</h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', justifyContent: 'center' }}>
             {theme.detailedImages.map((img, idx) => (
               <div key={idx} className={styles.detailedImageCard} style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.10)', borderRadius: 8, padding: 16, maxWidth: 340, minWidth: 220, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <img
                   src={img}
-                  alt={`Detailed view ${idx + 1}`}
+                  alt={t('themes.detailedView', { number: idx + 1 })}
                   className={styles.detailedImageZoom}
                   style={{ width: '100%', maxWidth: 600, maxHeight: 600, objectFit: 'contain', borderRadius: 6, marginBottom: 12 }}
                 />

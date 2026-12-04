@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './GraphZoomModal.module.css'
 
 export default function GraphZoomModal({ isOpen, onClose, children, title }) {
+  const { t } = useTranslation()
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden'
@@ -20,7 +22,7 @@ export default function GraphZoomModal({ isOpen, onClose, children, title }) {
       <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
         <div className={styles.modalHeader}>
           <h2>{title}</h2>
-          <button className={styles.closeButton} onClick={onClose} aria-label="Close">
+          <button className={styles.closeButton} onClick={onClose} aria-label={t('common.close')}>
             ✕
           </button>
         </div>

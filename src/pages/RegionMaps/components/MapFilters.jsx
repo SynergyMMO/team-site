@@ -1,4 +1,5 @@
 import styles from '../RegionMaps.module.css'
+import { useTranslation } from 'react-i18next'
 
 export default function MapFilters({
   filters,
@@ -10,10 +11,11 @@ export default function MapFilters({
   debugMode,
   onChangeDebugMode,
 }) {
+  const { t } = useTranslation()
   return (
     <section className={styles.panelCard}>
-      <h2 className={styles.panelTitle}>Filters</h2>
-      <p className={styles.panelSubtle}>Showing data for {regionName}</p>
+      <h2 className={styles.panelTitle}>{t('regionMaps.filters')}</h2>
+      <p className={styles.panelSubtle}>{t('regionMaps.showingDataFor')} {regionName}</p>
 
       <label className={styles.toggleRow}>
         <input
@@ -21,7 +23,7 @@ export default function MapFilters({
           checked={filters.showSpawns}
           onChange={(event) => onChangeFilters({ showSpawns: event.target.checked })}
         />
-        Show Pokemon Spawn Filtering
+        {t('regionMaps.showPokemonSpawnFiltering')}
       </label>
 
       <label className={styles.toggleRow}>
@@ -30,7 +32,7 @@ export default function MapFilters({
           checked={filters.showMarkers}
           onChange={(event) => onChangeFilters({ showMarkers: event.target.checked })}
         />
-        Show City / POI Markers
+        {t('regionMaps.showCityMarkers')}
       </label>
 
       <label className={styles.toggleRow}>
@@ -39,7 +41,7 @@ export default function MapFilters({
           checked={filters.showPaths}
           onChange={(event) => onChangeFilters({ showPaths: event.target.checked })}
         />
-        Show Suggested Paths
+        {t('regionMaps.showSuggestedPaths')}
       </label>
 
       <label className={styles.toggleRow}>
@@ -48,22 +50,22 @@ export default function MapFilters({
           checked={debugMode}
           onChange={(event) => onChangeDebugMode(event.target.checked)}
         />
-        Debug Mode (Coordinate Selection)
+        {t('regionMaps.debugMode')}
       </label>
 
       <div className={styles.controlBlock}>
-        <label className={styles.controlLabel} htmlFor="pokemon-name-filter">Pokemon Name</label>
+        <label className={styles.controlLabel} htmlFor="pokemon-name-filter">{t('regionMaps.pokemonName')}</label>
         <input
           id="pokemon-name-filter"
           className={styles.textInput}
-          placeholder="e.g. Pikachu"
+          placeholder={t('common.searchPokemonShort')}
           value={filters.pokemonSearch}
           onChange={(event) => onChangeFilters({ pokemonSearch: event.target.value })}
         />
       </div>
 
       <div className={styles.controlBlock}>
-        <p className={styles.controlLabel}>Types</p>
+        <p className={styles.controlLabel}>{t('regionMaps.types')}</p>
         <div className={styles.chipGrid}>
           {availableTypes.map((type) => (
             <button
@@ -79,7 +81,7 @@ export default function MapFilters({
       </div>
 
       <div className={styles.controlBlock}>
-        <p className={styles.controlLabel}>Rarity</p>
+        <p className={styles.controlLabel}>{t('regionMaps.rarity')}</p>
         <div className={styles.chipGrid}>
           {availableRarities.map((rarity) => (
             <button
@@ -95,7 +97,7 @@ export default function MapFilters({
       </div>
 
       <div className={styles.controlBlock}>
-        <p className={styles.controlLabel}>Shiny Tier</p>
+        <p className={styles.controlLabel}>{t('regionMaps.shinyTier')}</p>
         <div className={styles.chipGrid}>
           {shinyTierOptions.map((tier) => (
             <button
@@ -104,7 +106,7 @@ export default function MapFilters({
               className={`${styles.chip} ${filters.shinyTiers.has(tier) ? styles.chipActive : ''}`}
               onClick={() => onChangeFilters({ shinyTierToggle: tier })}
             >
-              Tier {tier}
+              {t('regionMaps.tier', { tier })}
             </button>
           ))}
         </div>

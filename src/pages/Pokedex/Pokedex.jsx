@@ -23,6 +23,7 @@ import alteringCaveData from '../../data/altering_cave_rotations.json'
 import generationData from '../../data/generation.json'
 import pokemonData from '../../data/pokemmo_data/pokemon-data.json'
 import styles from './Pokedex.module.css'
+import { useTranslation } from 'react-i18next'
 
 function parseLocationSearch(value) {
   const text = String(value || '')
@@ -56,12 +57,13 @@ function normalizePokemonType(value) {
 }
 
 function PokemonIndex() {
+  const { t } = useTranslation()
   const pokemon = Object.entries(pokemonData)
 
   return (
     <details className={styles.pokemonIndex}>
       <summary>Browse all {pokemon.length} Pokémon</summary>
-      <p>Explore the PokeMMO Pokédex by Pokémon name, with direct links to each Pokémon's guide.</p>
+      <p>{t('pokedex.description')}</p>
       <ul>
         {pokemon.map(([key, details]) => {
           const slug = key.toLowerCase().replace(/\s/g, '-')
@@ -78,6 +80,7 @@ function PokemonIndex() {
 }
 
 export default function Pokedex() {
+  const { t } = useTranslation()
   const [renderClientPokemonIndex] = useState(() =>
     typeof document === 'undefined' || !document.querySelector('[data-prerender-pokemon-index]')
   )
@@ -94,8 +97,8 @@ export default function Pokedex() {
   }, [])
 
   const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'PokeMMO Pokédex', url: '/pokedex' }
+    { name: t('navigation.home'), url: '/' },
+    { name: t('app.pokedexLink'), url: '/pokedex' }
   ];
 
   useDocumentHead({
@@ -1021,7 +1024,7 @@ const rarityOptions = useMemo(() => {
   if (isLoading) {
     return (
       <>
-        <div className="message">Loading...</div>
+        <div className="message">{t('common.loading')}</div>
         {renderClientPokemonIndex && <PokemonIndex />}
       </>
     )
@@ -1030,24 +1033,24 @@ const rarityOptions = useMemo(() => {
   return (
     <div>
       <h1>
-        Team Synergy PokeDex
+        {t('pokedex.title')}
         <Link to="/admin" className="invisible-link">!</Link>
       </h1>
 
-      <h5 className={styles.instructionText}>Click on the Pokemon for more details!</h5>
-      <img src={getAssetUrl('images/pagebreak.png')} alt="Page Break" className="pagebreak" />
+      <h5 className={styles.instructionText}>{t('pokedex.detailsInstruction')}</h5>
+      <img src={getAssetUrl('images/pagebreak.png')} alt="" className="pagebreak" />
 
       <button
         className={`${styles.filterToggleButton} ${isFilterPanelOpen ? styles.active : ''}`}
         onClick={() => setIsFilterPanelOpen(!isFilterPanelOpen)}
-        aria-label="Toggle filters"
+        aria-label={t('accessibility.toggleFilters')}
         aria-expanded={isFilterPanelOpen}
         data-filter-button
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
         </svg>
-        <span>Filters</span>
+        <span>{t('pokedex.filters')}</span>
         {activeFilterCount > 0 && (
           <span className={styles.filterBadge}>{activeFilterCount}</span>
         )}
@@ -1059,10 +1062,10 @@ const rarityOptions = useMemo(() => {
 
             {/* Header */}
             <div className={styles.filterPanelHeader}>
-              <h2 className={styles.filterPanelTitle}>Filters</h2>
+              <h2 className={styles.filterPanelTitle}>{t('pokedex.filters')}</h2>
               {activeFilterCount > 0 && (
                 <button className={styles.filterResetBtn} onClick={clearAllFilters}>
-                  Reset all ({activeFilterCount})
+                  {t('common.resetAll')} ({activeFilterCount})
                 </button>
               )}
             </div>
@@ -1071,7 +1074,7 @@ const rarityOptions = useMemo(() => {
             <div className={styles.filterTopRow}>
               {/* Location */}
               <div className={`${styles.filterSection} ${styles.filterLocationSection}`}>
-                <h4 className={styles.filterSectionTitle}>Location</h4>
+                <h4 className={styles.filterSectionTitle}>{t('pokedex.location')}</h4>
                 <div className={styles.filterInputGroup}>
                   <input
                     type="text"
@@ -1118,7 +1121,7 @@ const rarityOptions = useMemo(() => {
                       }}
                       className={styles.filterClearBtn}
                     >
-                      Clear
+                      {t('common.clear')}
                     </button>
                   )}
                 </div>
@@ -1126,13 +1129,13 @@ const rarityOptions = useMemo(() => {
 
               {/* Encounter Types */}
               <div className={styles.filterSection}>
-                <h4 className={styles.filterSectionTitle}>Encounter Types</h4>
+                <h4 className={styles.filterSectionTitle}>{t('pokedex.encounterTypes')}</h4>
                 <div className={styles.filterTagsRow}>
                   <button
                     onClick={() => setSelectedRarities([])}
                     className={`${styles.filterTag} ${selectedRarities.length === 0 ? styles.filterTagActive : ''}`}
                   >
-                    All
+                    {t('common.all')}
                   </button>
                   {rarityOptions.filter(o => o !== 'all').map(option => (
                     <button
@@ -1151,13 +1154,13 @@ const rarityOptions = useMemo(() => {
 
             {/* Types - Full Width */}
             <div className={styles.filterSection}>
-              <h4 className={styles.filterSectionTitle}>Types</h4>
+              <h4 className={styles.filterSectionTitle}>{t('pokedex.types')}</h4>
               <div className={styles.filterTypesContainer}>
                 <button
                   className={`${styles.filterTypeLabel} ${selectedTypes.length === 0 ? styles.typeActive : ''}`}
                   onClick={() => setSelectedTypes([])}
                 >
-                  All
+                  {t('common.all')}
                 </button>
                 {typeOptions.filter(o => o !== 'all').map(option => (
                   <button
@@ -1180,29 +1183,29 @@ const rarityOptions = useMemo(() => {
             <div className={styles.filterMidRow}>
               {/* Season */}
               <div className={styles.filterSection}>
-                <h4 className={styles.filterSectionTitle}>Season</h4>
+                <h4 className={styles.filterSectionTitle}>{t('pokedex.season')}</h4>
                 <select
                   value={selectedSeason}
                   onChange={(e) => setSelectedSeason(e.target.value)}
                   className={`${styles.filterEssentialSelect} ${styles.seasonSelect}`}
                 >
-                  <option value="">All Seasons</option>
-                  <option value="Spring">Spring</option>
-                  <option value="Summer">Summer</option>
-                  <option value="Autumn">Autumn</option>
-                  <option value="Winter">Winter</option>
+                  <option value="">{t('pokedex.allSeasons')}</option>
+                  <option value="Spring">{t('common.spring')}</option>
+                  <option value="Summer">{t('common.summer')}</option>
+                  <option value="Autumn">{t('common.autumn')}</option>
+                  <option value="Winter">{t('common.winter')}</option>
                 </select>
               </div>
 
               {/* Tiers */}
               <div className={styles.filterSection}>
-                <h4 className={styles.filterSectionTitle}>Tiers</h4>
+                <h4 className={styles.filterSectionTitle}>{t('pokedex.tiers')}</h4>
                 <div className={styles.filterTagsRow}>
                   <button
                     onClick={() => setSelectedTiers([])}
                     className={`${styles.filterTag} ${selectedTiers.length === 0 ? styles.filterTagActive : ''}`}
                   >
-                    All
+                    {t('common.all')}
                   </button>
                   {tierOptions.filter(o => o !== 'all').map(option => (
                     <button
@@ -1220,7 +1223,7 @@ const rarityOptions = useMemo(() => {
 
               {/* Egg Groups */}
               <div className={styles.filterSection}>
-                <h4 className={styles.filterSectionTitle}>Egg Groups</h4>
+                <h4 className={styles.filterSectionTitle}>{t('pokedex.eggGroups')}</h4>
                 <div className={styles.filterTagsRow}>
                   {selectedEggGroups.length > 0 && (
                     <select
@@ -1229,15 +1232,15 @@ const rarityOptions = useMemo(() => {
                       className={styles.filterEssentialSelect}
                       style={{ minWidth: '70px' }}
                     >
-                      <option value="any">Any of</option>
-                      <option value="both">Both</option>
+                      <option value="any">{t('pokedex.anyOf')}</option>
+                      <option value="both">{t('pokedex.both')}</option>
                     </select>
                   )}
                   <button
                     onClick={() => setSelectedEggGroups([])}
                     className={`${styles.filterTag} ${selectedEggGroups.length === 0 ? styles.filterTagActive : ''}`}
                   >
-                    All
+                    {t('common.all')}
                   </button>
                   {eggGroupOptions.filter(o => o !== 'all').map(option => (
                     <button
@@ -1259,10 +1262,10 @@ const rarityOptions = useMemo(() => {
 
               {/* Ability + Alpha */}
               <div className={styles.filterSection}>
-                <h4 className={styles.filterSectionTitle}>Ability</h4>
+                <h4 className={styles.filterSectionTitle}>{t('pokedex.ability')}</h4>
                 <input
                   type="text"
-                  placeholder="Enter ability name..."
+                  placeholder={t('pokedex.enterAbilityName')}
                   value={abilitySearch}
                   onChange={(e) => setAbilitySearch(e.target.value)}
                   className={styles.filterInput}
@@ -1275,7 +1278,7 @@ const rarityOptions = useMemo(() => {
                     onChange={(e) => setFilterAlpha(e.target.checked)}
                     className={styles.filterAlphaCheckbox}
                   />
-                  <span>Hidden Ability Only</span>
+                  <span>{t('pokedex.hiddenAbilityOnly')}</span>
                 </label>
               </div>
             </div>
@@ -1288,9 +1291,9 @@ const rarityOptions = useMemo(() => {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ transform: showAdvancedFilters ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
-              Advanced {showAdvancedFilters ? '(Moves & Base Stats)' : '— Moves & Base Stats'}
+              {t('pokedex.advanced')} {showAdvancedFilters ? `(${t('pokedex.movesAndBaseStats')})` : `— ${t('pokedex.movesAndBaseStats')}`}
               {(movesToFilterBy.some(m => m.trim()) || Object.values(statMinimums).some(v => v && v !== '0')) && (
-                <span className={styles.filterBadge} style={{ marginLeft: '6px' }}>active</span>
+                <span className={styles.filterBadge} style={{ marginLeft: '6px' }}>{t('common.active')}</span>
               )}
             </button>
 
@@ -1299,7 +1302,7 @@ const rarityOptions = useMemo(() => {
               <div className={styles.filterAdvancedGrid}>
                 {/* Moves */}
                 <div className={styles.filterSection}>
-                  <h4 className={styles.filterSectionTitle}>Moves (up to 4)</h4>
+                  <h4 className={styles.filterSectionTitle}>{t('pokedex.movesUpToFour')}</h4>
                   <div className={styles.filterInputGrid}>
                     {[0, 1, 2, 3].map((i) => (
                       <input
@@ -1318,22 +1321,22 @@ const rarityOptions = useMemo(() => {
                   </div>
                   {movesToFilterBy.some(m => m.trim()) && (
                     <button onClick={() => setMovesToFilterBy(['', '', '', ''])} className={styles.filterClearBtn}>
-                      Clear
+                      {t('common.clear')}
                     </button>
                   )}
                 </div>
 
                 {/* Base Stats */}
                 <div className={styles.filterSection}>
-                  <h4 className={styles.filterSectionTitle}>Base Stats (minimum)</h4>
+                  <h4 className={styles.filterSectionTitle}>{t('pokedex.baseStatsMinimum')}</h4>
                   <div className={styles.filterStatsGridVertical}>
                     {[
-                      { label: 'HP', key: 'hp' },
-                      { label: 'Attack', key: 'attack' },
-                      { label: 'Defense', key: 'defense' },
-                      { label: 'Sp. Attack', key: 'spAtk' },
-                      { label: 'Sp. Defense', key: 'spDef' },
-                      { label: 'Speed', key: 'speed' }
+                      { label: t('pokedex.hp'), key: 'hp' },
+                      { label: t('pokedex.attack'), key: 'attack' },
+                      { label: t('pokedex.defense'), key: 'defense' },
+                      { label: t('pokedex.specialAttack'), key: 'spAtk' },
+                      { label: t('pokedex.specialDefense'), key: 'spDef' },
+                      { label: t('pokedex.speed'), key: 'speed' }
                     ].map(({ label, key }) => (
                       <div key={key} className={styles.filterStatRow}>
                         <label className={styles.filterStatLabel}>{label}</label>
@@ -1354,7 +1357,7 @@ const rarityOptions = useMemo(() => {
                       onClick={() => setStatMinimums({ hp: '', attack: '', defense: '', spAtk: '', spDef: '', speed: '' })}
                       className={styles.filterClearBtn}
                     >
-                      Clear
+                      {t('common.clear')}
                     </button>
                   )}
                 </div>
@@ -1367,7 +1370,7 @@ const rarityOptions = useMemo(() => {
       <SearchBar
         value={search}
         onChange={setSearch}
-        placeholder="Search Pokemon"
+        placeholder={t('common.searchPokemonShort')}
         suggestions={searchSuggestions}
       />
 
@@ -1381,7 +1384,7 @@ const rarityOptions = useMemo(() => {
               transition: 'background-color 0.3s ease'
             }}
           >
-            {synergyDataToggle ? 'Synergy PokeDex Data: ON' : 'Synergy PokeDex Data: OFF'}
+            {`Synergy PokeDex Data: ${synergyDataToggle ? t('common.enabled') : t('common.disabled')}`}
           </button>
         </div>
       )}
@@ -1394,13 +1397,13 @@ const rarityOptions = useMemo(() => {
                 className={`${styles.option} ${mode === 'shiny' ? styles.active : ''}`}
                 onClick={() => setMode('shiny')}
               >
-                Shiny Dex
+                {t('pokedex.shinyDex')}
               </span>
               <span
                 className={`${styles.option} ${mode === 'living' ? styles.active : ''}`}
                 onClick={() => setMode('living')}
               >
-                Living Dex
+                {t('pokedex.livingDex')}
               </span>
               <div
                 className={styles.slider}
@@ -1414,7 +1417,7 @@ const rarityOptions = useMemo(() => {
               className={styles.toggleCompleteBtn}
               onClick={() => setHideComplete(!hideComplete)}
             >
-              {hideComplete ? 'Show Complete' : 'Hide Complete'}
+              {hideComplete ? t('pokedex.showComplete') : t('pokedex.hideComplete')}
             </button>
           </div>
         </>
@@ -1543,7 +1546,7 @@ const rarityOptions = useMemo(() => {
             boxShadow: '0 8px 32px rgba(74,144,226,0.2), inset 0 1px 0 rgba(255,255,255,0.08)'
           }}>
             <div style={{ marginBottom: '14px', fontSize: '0.85rem', color: '#aaa', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
-              {mode === 'shiny' ? '✨ Shiny Dex' : '🧬 Living Dex'} Progress
+              {mode === 'shiny' ? `✨ ${t('pokedex.shinyDex')}` : `🧬 ${t('pokedex.livingDex')}`} {t('pokedex.progress')}
             </div>
             <div style={{
               width: '100%',
@@ -1577,7 +1580,7 @@ const rarityOptions = useMemo(() => {
               <span style={{ color: '#4a90e2' }}>{completedPokemon}</span> / <span style={{ color: '#aaa' }}>{totalPokemon}</span>
               <span style={{ color: '#888', marginLeft: '12px' }}>•</span>
               <span style={{ color: remaining > 0 ? '#ff9999' : '#4CAF50', marginLeft: '12px' }}>
-                {remaining} remaining
+                {remaining} {t('pokedex.remaining')}
               </span>
             </div>
           </div>
@@ -1836,7 +1839,7 @@ const rarityOptions = useMemo(() => {
                     <div className={styles.alteringCaveSectionHeader}>
                       <h2 className={styles.generationTitle}>{isCurrent ? `Current Rotation ${cycle.cycle}` : `Rotation ${cycle.cycle}`}</h2>
                       <p>
-                        {cycle.repelTrick ? `Repel Trick: Lvl ${cycle.repelLevel}` : 'No repel trick route'}
+                        {cycle.repelTrick ? `Repel Trick: Lvl ${cycle.repelLevel}` : t('pokedex.noRepelTrickRoute')}
                       </p>
                     </div>
                     <div className={styles.locationGrid}>
@@ -1850,16 +1853,16 @@ const rarityOptions = useMemo(() => {
                 <div key="altering-header" className={styles.alteringCaveHeader}>
                   <div>
                     <h1>Altering Cave</h1>
-                    <p>Current rotation changes every in-game day.</p>
+                    <p>{t('pokedex.currentRotation')}</p>
                   </div>
                   <div className={styles.alteringCaveTimer}>
-                    <span>Next rotation in</span>
+                    <span>{t('pokedex.nextRotationIn')}</span>
                     <strong>{formatRotationDuration(rotationState.msUntilSwap)}</strong>
                   </div>
                 </div>,
                 renderCycle(activeCycle, true),
                 <div key="altering-rest-header" className={styles.alteringCaveRestHeader}>
-                  Rest of Altering Cave Rotations
+                  {t('pokedex.restOfRotations')}
                 </div>,
                 ...otherCycles.map(cycle => renderCycle(cycle)).filter(Boolean)
               ]

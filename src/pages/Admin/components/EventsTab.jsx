@@ -1,5 +1,6 @@
 // EventsTab.jsx
 import { useState, useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import styles from "../Admin.module.css";
 import ConfirmDialog from "./ConfirmDialog";
 
@@ -133,6 +134,7 @@ function zonedDateTimeInputToIso(value, timeZone) {
 }
 
 export default function EventsTab({ eventDB, onCreate, onEdit, onDelete, isMutating }) {
+  const { t } = useTranslation()
   const emptyEvent = {
     published: true,
     title: "",
@@ -332,7 +334,7 @@ export default function EventsTab({ eventDB, onCreate, onEdit, onDelete, isMutat
               <td>{e.endDate ? new Date(e.endDate).toLocaleString() : "-"}</td>
               <td className={styles.actionBtns}>
                 <button className={styles.editBtn} onClick={() => handleEdit(e)}>Edit</button>
-                <button className={styles.deleteBtn} onClick={() => setConfirmDelete(e.id)}>Delete</button>
+                <button className={styles.deleteBtn} onClick={() => setConfirmDelete(e.id)}>{t('admin.delete')}</button>
               </td>
             </tr>
           ))}

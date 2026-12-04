@@ -1,4 +1,5 @@
 import { memo, useMemo, useState, useRef, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import InfoBox from '../InfoBox/InfoBox'
 import costumesData from '../../data/costumes.json'
@@ -46,6 +47,20 @@ const ICON_MAP = {
 const ICON_TITLES = {
   Pkid: 'Particle: PKid',
   Costumed: 'Costumed Mons',
+}
+const ICON_TRANSLATION_KEYS = {
+  'Secret Shiny': 'shinyShowcase.secretShiny',
+  'Honey Tree': 'shinyShowcase.honeyTree',
+  Egg: 'shinyShowcase.eggs',
+  Safari: 'shinyShowcase.safari',
+  Fossil: 'shinyShowcase.fossils',
+  Fishing: 'shinyShowcase.fishing',
+  Swarm: 'shinyShowcase.swarm',
+  Headbutt: 'shinyShowcase.headbutt',
+  'Altering Cave': 'shinyShowcase.alteringCave',
+  Event: 'shinyShowcase.event',
+  MysteriousBall: 'shinyShowcase.mysteriousBall',
+  Costumed: 'shinyShowcase.costumedPokemon',
 }
 
 // Detect if device is mobile
@@ -148,6 +163,7 @@ function wasCaughtPreviousMonth(shiny) {
 }
 
 function ShinyItem({ shiny, points, userName, localizeDates = true, highlightPreviousMonth = false }) {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const shinyGifPath = useMemo(() => getLocalPokemonGif(shiny.Pokemon), [shiny.Pokemon])
   const isCostumed = shiny.Costumed?.toLowerCase() === 'yes'
@@ -190,8 +206,8 @@ const bannerInfo = useMemo(() => {
             key={key}
             src={src}
             className={extraClass.join(' ')}
-            alt={key}
-            title={ICON_TITLES[key] || key}
+            alt={ICON_TRANSLATION_KEYS[key] ? t(ICON_TRANSLATION_KEYS[key]) : key}
+            title={ICON_TITLES[key] || (ICON_TRANSLATION_KEYS[key] ? t(ICON_TRANSLATION_KEYS[key]) : key)}
             width="20"
             height="20"
             loading="lazy"
@@ -223,7 +239,7 @@ const bannerInfo = useMemo(() => {
     }
 
     return iconList
-  }, [shiny])
+  }, [shiny, t])
 
   const isSold = shiny.Sold?.toLowerCase() === 'yes'
   const isHunterOfTheMonthContribution = highlightPreviousMonth && wasCaughtPreviousMonth(shiny)
@@ -369,7 +385,7 @@ const bannerInfo = useMemo(() => {
       src={costumeSpritePath || shinyGifPath}
       alt={shiny.Pokemon}
       /* Hovering the GIF displays full banner name */
-      title={shiny.Costumed?.toLowerCase() === 'yes' ? 'costumed mons' : bannerInfo ? bannerInfo.fullText : shiny.Pokemon}
+      title={shiny.Costumed?.toLowerCase() === 'yes' ? t('shinyShowcase.costumedPokemon') : bannerInfo ? bannerInfo.fullText : shiny.Pokemon}
       className={`${styles.shinyGif} ${costumeSpritePath && loadedCostumeSpritePath === costumeSpritePath ? styles.costumeSprite : ''} ${isSold ? styles.soldPokemon : ''} ${styles.clickable}`}
       width="80"
       height="80"

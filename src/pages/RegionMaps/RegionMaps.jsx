@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import regionMapsData from '../../data/region_maps'
 import styles from './RegionMaps.module.css'
@@ -92,6 +93,7 @@ function normalizeRegionMaps(region) {
 }
 
 export default function RegionMaps() {
+  const { t } = useTranslation()
   const [showAllRegions, setShowAllRegions] = useState(false)
   const regionList = showAllRegions ? allRegionList : defaultRegionList
   const [activeRegionId, setActiveRegionId] = useState(defaultRegionList[0].id)
@@ -105,8 +107,8 @@ export default function RegionMaps() {
     description: 'Explore interactive Pokemon region maps with pan/zoom overlays, spawn filters, and route details.',
     canonicalPath: '/region-maps/',
     breadcrumbs: [
-      { name: 'Home', url: '/' },
-      { name: 'Interactive Region Maps', url: '/region-maps/' },
+      { name: t('navigation.home'), url: '/' },
+      { name: t('regionMaps.title'), url: '/region-maps/' },
     ],
   })
 
@@ -202,16 +204,15 @@ export default function RegionMaps() {
           type="button"
           className={styles.hiddenWorkButton}
           onClick={() => setShowAllRegions(true)}
-          aria-label="Reveal work in progress regions"
+          aria-label={t('regionMaps.revealWorkInProgress')}
         >
           WORK
         </button>
-        <span> IN PROGRESS</span>
+        <span> {t('regionMaps.inProgress')}</span>
       </div>
-      <h1 className="page-title">Interactive Region Maps</h1>
+      <h1 className="page-title">{t('regionMaps.title')}</h1>
       <p className={styles.heroDescription}>
-        Pan, zoom, and inspect area overlays while this section is being built.
-        Use filters to surface specific spawn pools and toggle annotation layers.
+        {t('regionMaps.description')}
       </p>
 
       <div className={`${styles.regionSelector} ${isFullscreen ? styles.hiddenInFullscreen : ''}`}>
@@ -266,7 +267,7 @@ export default function RegionMaps() {
           />
           <p className={styles.mapLegend}>
             <span className={styles.legendSwatch} />
-            Highlighted polygons represent areas matching your current filters.
+            {t('regionMaps.mapLegend')}
           </p>
         </div>
       </div>

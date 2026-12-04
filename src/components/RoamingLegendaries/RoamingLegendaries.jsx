@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import roamingLegendariesData from '../../data/roaming_legendaries.json'
 import styles from './RoamingLegendaries.module.css'
 
 export default function RoamingLegendaries() {
+  const { t } = useTranslation()
   const currentMonth = new Date().getMonth()
   const currentMonthName = roamingLegendariesData.months[currentMonth]
   
@@ -16,11 +18,11 @@ export default function RoamingLegendaries() {
       <div className={styles.card}>
         <div className={styles.header}>
           <span className={styles.icon}>⭐</span>
-          <h2 className={styles.title}>Roaming Legendaries</h2>
+          <h2 className={styles.title}>{t('roamingLegendaries.title')}</h2>
         </div>
         
         <div className={styles.monthLabel}>
-          <span className={styles.monthText}>Available this month:</span>
+          <span className={styles.monthText}>{t('roamingLegendaries.availableThisMonth')}</span>
         </div>
 
         <div className={styles.legendariesGrid}>
@@ -54,7 +56,7 @@ export default function RoamingLegendaries() {
         </div>
 
         <Link to="/roaming-legendaries/" className={styles.calendarButton}>
-          Calendar
+          {t('roamingLegendaries.calendar')}
         </Link>
       </div>
     </div>

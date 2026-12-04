@@ -1,5 +1,6 @@
 import { Link, useParams, useNavigate, useLocation } from 'react-router-dom'
 import { useRef,useMemo, useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { usePokemonDetails } from '../../hooks/usePokemonDetails'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { useDatabase } from '../../hooks/useDatabase'
@@ -711,6 +712,7 @@ function calculateBestCatchMethod(catchRate) {
 }
 
 export default function PokemonDetail() {
+  const { t } = useTranslation()
   const { pokemonName } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
@@ -1058,7 +1060,7 @@ useDocumentHead({
     return (
       <div className={styles.container}>
         <BackButton to={location.state?.fromPokemon ? '/pokedex' : '/pokedex'} />
-        <div className={styles.loadingMessage}>Loading Pokémon data...</div>
+        <div className={styles.loadingMessage}>{t('common.loading')}</div>
       </div>
     )
   }
@@ -1070,21 +1072,21 @@ useDocumentHead({
       <div className={styles.container}>
         <BackButton to={location.state?.fromPokemon ? '/pokedex/' : '/pokedex/'} />
         <div className={styles.errorMessage}>
-          <h2>⚠️ Unable to Load Pokémon</h2>
+          <h2>⚠️ {t('pokemonDetail.unableToLoad')}</h2>
           <p className={styles.errorDescription}>
             {errorMessage}
           </p>
           <div className={styles.suggestions}>
-            <p><strong>Troubleshooting tips:</strong></p>
+            <p><strong>{t('pokemonDetail.troubleshootingTips')}</strong></p>
             <ul>
-              <li>Check that the Pokémon name is spelled correctly</li>
-              <li>Use lowercase names with hyphens (e.g., "mr-mime", "type-null")</li>
-              <li>Try searching on our <button onClick={() => navigate('/pokedex/')} className={styles.linkButton} style={{ background: 'none', border: 'none', color: '#667eea', cursor: 'pointer', textDecoration: 'underline' }}>Pokédex page</button></li>
-              <li>If the issue persists, try again in a few moments (API might be busy)</li>
+              <li>{t('pokemonDetail.checkSpelling')}</li>
+              <li>{t('pokemonDetail.useLowercaseNames')}</li>
+              <li>{t('pokemonDetail.tryPokedex')} <button onClick={() => navigate('/pokedex/')} className={styles.linkButton} style={{ background: 'none', border: 'none', color: '#667eea', cursor: 'pointer', textDecoration: 'underline' }}>{t('pokemonDetail.pokedexPage')}</button></li>
+              <li>{t('pokemonDetail.apiBusy')}</li>
             </ul>
           </div>
           <button onClick={() => navigate('/pokedex/')} className={styles.linkButton}>
-            Back to Pokédex
+            {t('pokemonDetail.backToPokedex')}
           </button>
         </div>
       </div>
@@ -1158,7 +1160,11 @@ useDocumentHead({
 
   const fromPage = location.state?.from
   const backTo = fromPage === 'shotm' ? '/shotm/' : fromPage === 'event-swarms' ? '/catching-calculator/?tab=eventSwarms' : fromPage === 'shiny-war-2025/' ? '/shiny-war-2025/' : fromPage === 'pokemon/' ? -1 : '/pokedex/'
-  const backLabel = fromPage === 'shotm' ? '\u2190 Back to SHOTM' : fromPage === 'event-swarms' ? '\u2190 Back to Event Swarms' : fromPage === 'shiny-war-2025' ? '\u2190 Back to Shiny Wars 2025' : fromPage === 'pokemon' ? '\u2190 Back to Pokémon' : '\u2190 Back to Showcase'
+  const backLabel = fromPage === 'shotm' ? t('pokemonDetail.backToShotm')
+    : fromPage === 'event-swarms' ? t('pokemonDetail.backToEventSwarms')
+      : fromPage === 'shiny-war-2025' ? t('pokemonDetail.backToShinyWars2025')
+        : fromPage === 'pokemon' ? t('pokemonDetail.backToPokemon')
+          : t('pokemonDetail.backToShowcase')
 
   return (
     <article className={styles.container}>
@@ -1168,7 +1174,7 @@ useDocumentHead({
         <SearchBar
           value={pokemonSearch}
           onChange={setPokemonSearch}
-          placeholder="Search Pokémon..."
+          placeholder={t('common.searchPokemon')}
           suggestions={pokemonSuggestions}
           onSuggestionSelect={(suggestion) => {
             setPokemonSearch('')
@@ -1182,8 +1188,8 @@ useDocumentHead({
           className={styles.navArrow}
           onClick={handlePrevious}
           disabled={!prevPokemon}
-          title="Previous Pokémon"
-          aria-label="Previous Pokémon"
+          title={t('common.previous')}
+          aria-label={t('common.previous')}
         >
           ❮
         </button>
@@ -1191,15 +1197,15 @@ useDocumentHead({
           <h1 className={styles.title}>{pokemon.displayName}</h1>
           <span className={styles.pokemonId}>#{String(pokemon.id).padStart(3, '0')}</span>
           {(pokemon.isLegendary || pokemon.isMythical) && !pokemon.obtainable && (
-            <div className={styles.unobtainableLabel}>UNOBTAINABLE</div>
+            <div className={styles.unobtainableLabel}>{t('pokemonDetail.unobtainable')}</div>
           )}
         </div>
         <button
           className={styles.navArrow}
           onClick={handleNext}
           disabled={!nextPokemon}
-          title="Next Pokémon"
-          aria-label="Next Pokémon"
+          title={t('common.next')}
+          aria-label={t('common.next')}
         >
           ❯
         </button>
@@ -1272,7 +1278,7 @@ useDocumentHead({
             </div>
             {availableForms.length > 1 && (
               <div className={styles.formSelector}>
-                <label className={styles.formSelectorLabel}>Available Forms:</label>
+                <label className={styles.formSelectorLabel}>{t('pokemonDetail.availableForms')}</label>
                 <div className={styles.formOptions}>
                   {availableForms.map((form) => (
                     <button
@@ -1295,7 +1301,7 @@ useDocumentHead({
               <div className={styles.spriteNavigationContainer}>
                 {availableGenerations.length > 1 && (
                   <div className={styles.generationSelector}>
-                    <label className={styles.generationLabel}>Generation:</label>
+                    <label className={styles.generationLabel}>{t('pokemonDetail.generation')}:</label>
                     <select 
                       value={activeGeneration} 
                       onChange={(e) => setSelectedGeneration(e.target.value)}
@@ -1312,21 +1318,21 @@ useDocumentHead({
                 
                 {hasFemaleVariants && availableGenerations.includes('generation-v') && (
                   <div className={styles.genderSelector}>
-                    <label className={styles.genderLabel}>Gender:</label>
+                    <label className={styles.genderLabel}>{t('pokemonDetail.gender')}:</label>
                     <div className={styles.genderButtons}>
                       <button
                         className={`${styles.genderButton} ${selectedGender === 'male' ? styles.genderButtonActive : ''}`}
                         onClick={() => setSelectedGender('male')}
-                        title="Male variants"
+                        title={t('pokemonDetail.male')}
                       >
-                        ♂ Male
+                        ♂ {t('pokemonDetail.male')}
                       </button>
                       <button
                         className={`${styles.genderButton} ${selectedGender === 'female' ? styles.genderButtonActive : ''}`}
                         onClick={() => setSelectedGender('female')}
-                        title="Female variants"
+                        title={t('pokemonDetail.female')}
                       >
-                        ♀ Female
+                        ♀ {t('pokemonDetail.female')}
                       </button>
                     </div>
                   </div>
@@ -1337,8 +1343,8 @@ useDocumentHead({
                     <button
                       className={styles.spriteButton}
                       onClick={() => setCurrentSpriteIndex((prev) => (prev === 0 ? filteredSprites.length - 1 : prev - 1))}
-                      title="Previous sprite"
-                      aria-label="Previous sprite"
+                      title={t('common.previous')}
+                      aria-label={t('common.previous')}
                     >
                       ❮
                     </button>
@@ -1348,8 +1354,8 @@ useDocumentHead({
                     <button
                       className={styles.spriteButton}
                       onClick={() => setCurrentSpriteIndex((prev) => (prev === filteredSprites.length - 1 ? 0 : prev + 1))}
-                      title="Next sprite"
-                      aria-label="Next sprite"
+                      title={t('common.next')}
+                      aria-label={t('common.next')}
                     >
                       ❯
                     </button>
@@ -1362,15 +1368,15 @@ useDocumentHead({
           {/* Basic Info */}
           <div className={styles.basicInfo}>
             <div className={styles.infoRow}>
-              <span className={styles.label}>Height</span>
+              <span className={styles.label}>{t('pokemonDetail.height')}</span>
               <span className={styles.value}>{pokemon.height.toFixed(2)}m</span>
             </div>
             <div className={styles.infoRow}>
-              <span className={styles.label}>Weight</span>
+              <span className={styles.label}>{t('pokemonDetail.weight')}</span>
               <span className={styles.value}>{pokemon.weight.toFixed(2)}kg</span>
             </div>
             <div className={styles.infoRow}>
-              <span className={styles.label}>Generation</span>
+              <span className={styles.label}>{t('pokemonDetail.generation')}</span>
               <span className={styles.value}>
                 {pokemon.generation.replace('-', ' ').toUpperCase()}
               </span>
@@ -1378,13 +1384,13 @@ useDocumentHead({
             {/* Gender Ratio */}
             {pokemon.genderRate !== undefined && (
               <div className={styles.basicInfoGenderSection}>
-                <span className={styles.basicInfoGenderLabel}>Gender Ratio</span>
+                <span className={styles.basicInfoGenderLabel}>{t('pokemonDetail.genderRatio')}</span>
                 {genderDistribution.isGenderless ? (
-                  <div style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '0.95rem' }}>Genderless</div>
+                  <div style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '0.95rem' }}>{t('pokemonDetail.genderless')}</div>
                 ) : (
                   <div className={styles.basicInfoGender}>
                     <div className={styles.basicInfoGenderRow}>
-                      <span className={styles.basicInfoGenderLabel2}>♂ Male</span>
+                      <span className={styles.basicInfoGenderLabel2}>♂ {t('pokemonDetail.male')}</span>
                       <div className={styles.basicInfoGenderBar}>
                         <div 
                           className={styles.basicInfoGenderFill} 
@@ -1397,7 +1403,7 @@ useDocumentHead({
                       <span className={styles.basicInfoGenderPercent}>{genderDistribution.malePercent.toFixed(1)}%</span>
                     </div>
                     <div className={styles.basicInfoGenderRow}>
-                      <span className={styles.basicInfoGenderLabel2}>♀ Female</span>
+                      <span className={styles.basicInfoGenderLabel2}>♀ {t('pokemonDetail.female')}</span>
                       <div className={styles.basicInfoGenderBar}>
                         <div 
                           className={styles.basicInfoGenderFill} 
@@ -1416,7 +1422,7 @@ useDocumentHead({
             {/* EV Yields */}
             {pokemon.evYields && pokemon.evYields.length > 0 && (
               <div className={styles.basicInfoEVSection}>
-                <span className={styles.basicInfoEVLabel}>EV Yields</span>
+                <span className={styles.basicInfoEVLabel}>{t('pokemonDetail.evYields')}</span>
                 <div className={styles.basicInfoEVs}>
                   {pokemon.evYields.map((ev, index) => (
                     <div key={index} className={styles.basicInfoEVRow}>
@@ -1432,7 +1438,7 @@ useDocumentHead({
           {/* Evolution Line */}
           {pokemon.evolution_chain?.chain && (
             <div className={`${styles.infoCard} ${styles.evolutionSection}`}>
-              <h2 className={styles.cardTitle}>Evolution Line</h2>
+              <h2 className={styles.cardTitle}>{t('pokemonDetail.evolutionLine')}</h2>
               <div 
                 className={`${styles.evolutionLineContainerHorizontal} ${hasBranchingEvolutions(pokemon?.name) ? styles.evolutionLineContainerBranching : styles.evolutionLineContainerLinear} ${!hasBranchingEvolutions(pokemon?.name) && countLinearEvolutions(pokemon.evolution_chain.chain) <= 2 ? styles.evolutionSmall : ''}`} 
                 ref={hasBranchingEvolutions(pokemon?.name) ? evolutionContainerRef : null}
@@ -1450,7 +1456,7 @@ useDocumentHead({
         <section className={styles.detailsSection}>
           {/* Types */}
           <div className={styles.infoCard}>
-            <h2 className={styles.cardTitle}>Type</h2>
+            <h2 className={styles.cardTitle}>{t('pokemonDetail.type')}</h2>
             <div className={styles.typeContainer}>
               {pokemon.types.map(type => (
                 <span
@@ -1544,7 +1550,7 @@ useDocumentHead({
 
           {/* Stats */}
           <div className={styles.infoCard}>
-            <h2 className={styles.cardTitle}>Base Stats</h2>
+            <h2 className={styles.cardTitle}>{t('pokemonDetail.baseStats')}</h2>
             <div className={styles.statsContainer}>
               {[
                 { label: 'HP', value: pokemon.stats.hp },
@@ -1578,7 +1584,7 @@ useDocumentHead({
 
           {/* Type Effectiveness */}
           <div className={styles.infoCard}>
-            <h2 className={styles.cardTitle}>Type Chart</h2>
+            <h2 className={styles.cardTitle}>{t('pokemonDetail.typeChart')}</h2>
             {(() => {
               const combined = calculateCombinedTypeEffectiveness(pokemon.types)
               
@@ -1586,7 +1592,7 @@ useDocumentHead({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                   {combined.fourxWeak.length > 0 && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>4x Weak To:</span>
+                      <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>{t('pokemonDetail.fourXWeakTo')}</span>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                         {combined.fourxWeak.map(type => (
                           <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(239, 68, 68, 0.3)', border: '2px solid rgba(239, 68, 68, 0.7)', borderRadius: '6px', fontSize: '0.9rem', fontWeight: '600', color: '#fca5a5', textTransform: 'capitalize' }}>
@@ -1599,7 +1605,7 @@ useDocumentHead({
                   
                   {combined.twoXWeak.length > 0 && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>Weak To:</span>
+                      <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>{t('pokemonDetail.weakTo')}</span>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                         {combined.twoXWeak.map(type => (
                           <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(239, 68, 68, 0.2)', border: '1px solid rgba(239, 68, 68, 0.5)', borderRadius: '6px', fontSize: '0.9rem', color: '#fca5a5', textTransform: 'capitalize' }}>
@@ -1612,7 +1618,7 @@ useDocumentHead({
                   
                   {combined.halfDmg.length > 0 && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>Resists: (1/2 Damage)</span>
+                      <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>{t('pokemonDetail.resistsHalf')}</span>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                         {combined.halfDmg.map(type => (
                           <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(74, 222, 128, 0.2)', border: '1px solid rgba(74, 222, 128, 0.5)', borderRadius: '6px', fontSize: '0.9rem', color: '#86efac', textTransform: 'capitalize' }}>
@@ -1625,7 +1631,7 @@ useDocumentHead({
                   
                   {combined.quarterDmg.length > 0 && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>Resists (1/4 Damage):</span>
+                      <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>{t('pokemonDetail.resistsQuarter')}</span>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                         {combined.quarterDmg.map(type => (
                           <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(74, 222, 128, 0.3)', border: '2px solid rgba(74, 222, 128, 0.7)', borderRadius: '6px', fontSize: '0.9rem', fontWeight: '600', color: '#86efac', textTransform: 'capitalize' }}>
@@ -1638,7 +1644,7 @@ useDocumentHead({
                   
                   {combined.immune.length > 0 && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>Immune To:</span>
+                      <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)', fontWeight: '600' }}>{t('pokemonDetail.immuneTo')}</span>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                         {combined.immune.map(type => (
                           <span key={type} style={{ padding: '0.4rem 0.8rem', background: 'rgba(168, 85, 247, 0.2)', border: '1px solid rgba(168, 85, 247, 0.5)', borderRadius: '6px', fontSize: '0.9rem', color: '#d8b4fe', textTransform: 'capitalize' }}>
@@ -1655,10 +1661,10 @@ useDocumentHead({
 
           {/* Breeding & Catch Info */}
           <div className={styles.infoCard}>
-            <h2 className={styles.cardTitle}>Breeding & Catch Information</h2>
+            <h2 className={styles.cardTitle}>{t('pokemonDetail.breedingCatchInformation')}</h2>
             <div className={styles.additionalInfo}>
               <div className={styles.infoGroup}>
-                <span className={styles.label}>Egg Groups</span>
+                <span className={styles.label}>{t('pokemonDetail.eggGroups')}</span>
                 {pokemon.eggGroups.length > 0 ? (
                   <div className={styles.eggGroupList}>
                     {pokemon.eggGroups.map((group) => {
@@ -1675,17 +1681,17 @@ useDocumentHead({
                     })}
                   </div>
                 ) : (
-                  <span className={styles.eggGroupNone}>None</span>
+                  <span className={styles.eggGroupNone}>{t('common.none')}</span>
                 )}
               </div>
 
               <div className={styles.infoGroup}>
-                <span className={styles.label}>Exp Group</span>
+                <span className={styles.label}>{t('pokemonDetail.expGroup')}</span>
                 <span className={styles.value}>{pokemon.growthRate ? pokemon.growthRate.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ') : 'Unknown'}</span>
               </div>
               <div className={styles.infoGroup}>
-                <span className={styles.label}>Shiny Tier</span>
-                <span className={styles.value} style={{ color: TIER_COLORS[pokemon.shinyTier] ?? '#94a3b8' }}>Tier {pokemon.shinyTier}</span>
+                <span className={styles.label}>{t('regionMaps.shinyTier')}</span>
+                <span className={styles.value} style={{ color: TIER_COLORS[pokemon.shinyTier] ?? '#94a3b8' }}>{t('regionMaps.tier', { tier: pokemon.shinyTier })}</span>
               </div>
             </div>
           </div>
@@ -1695,7 +1701,7 @@ useDocumentHead({
       {/* Owners */}
       {Object.keys(owners).length > 0 && (
         <section className={styles.ownersSection}>
-          <h2 className={styles.cardTitle}>Owned By</h2>
+          <h2 className={styles.cardTitle}>{t('pokemonDetail.ownedBy')}</h2>
           <div className={styles.ownersList}>
             {Object.entries(owners)
               .sort(([, a], [, b]) => b - a) // Sort by count descending
@@ -1707,7 +1713,7 @@ useDocumentHead({
                 >
                   <p className={styles.ownerName}>{playerName}</p>
                   <p className={styles.ownerCount}>
-                    {count} Caught
+                    {count} {t('pokemonDetail.caught')}
                   </p>
                 </button>
               ))}
@@ -1717,10 +1723,10 @@ useDocumentHead({
 
       {/* Catch Rate Calculator */}
       <section className={styles.catchRateCalculatorSection}>
-        <h2 className={styles.cardTitle}>Catch Rate Calculator</h2>
+        <h2 className={styles.cardTitle}>{t('pokemonDetail.catchRateCalculator')}</h2>
         <div className={styles.calculatorContainer}>
           <div className={styles.catchRateInfo}>
-            <span className={styles.label}>Base Catch Rate</span>
+            <span className={styles.label}>{t('pokemonDetail.baseCatchRate')}</span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', position: 'relative' }}>
               <span className={styles.value}>{pokemon.catchRate}/255</span>
               <div className={styles.catchBar}>

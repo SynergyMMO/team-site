@@ -1,4 +1,5 @@
 import { useMemo, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { useDatabase } from '../../hooks/useDatabase'
@@ -30,6 +31,7 @@ const TIER_COLORS = {
 const BASE = import.meta.env.BASE_URL || '/'
 
 export default function ShinyWar2025() {
+  const { t } = useTranslation()
   const breadcrumbs = [
     { name: 'Home', url: '/' },
     { name: 'Shiny Wars 2025', url: '/shiny-war-2025' }
@@ -87,7 +89,7 @@ export default function ShinyWar2025() {
 
   return (
     <div>
-      <h1>Shiny Wars 2025</h1>
+      <h1>{t('navigation.officialShinyWars2025')}</h1>
       <img src={getAssetUrl('images/pagebreak.png')} alt="" className="pagebreak" />
 
       <div className={styles.teamHeader}>

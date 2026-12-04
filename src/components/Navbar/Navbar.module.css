@@ -6,6 +6,11 @@
   backdrop-filter: blur(6px);
   z-index: 1002;
   box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding-right: 130px;
+  box-sizing: border-box;
 }
 
 .list {
@@ -14,19 +19,25 @@
   padding: 10px 20px;
   display: flex;
   justify-content: center;
-  gap: 30px;
+  gap: 20px;
+  flex: 1;
+  min-width: 0;
   flex-wrap: wrap;
+  align-content: center;
 }
 
 .link {
   color: #aaa;
   font-weight: bold;
   cursor: pointer;
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-radius: 6px;
   transition: all 0.2s ease;
   text-decoration: none;
   display: block;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  flex-shrink: 0;
 }
 
 .link:hover {
@@ -51,14 +62,16 @@
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
+  gap: 5px;
+  padding: 6px 10px;
   color: #aaa;
   font-weight: bold;
   border-radius: 6px;
   transition: all 0.2s ease;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .dropdownToggle:hover {
@@ -129,12 +142,13 @@
 }
 
 .discordLink {
-  position: absolute;
+  position: fixed;
   right: 20px;
   top: 50%;
   transform: translateY(-50%);
   display: inline-block;
-  z-index: 5;
+  z-index: 1003;
+  flex-shrink: 0;
 }
 
 .discordLink img {
@@ -150,7 +164,7 @@
 }
 
 .infoLink {
-  position: absolute;
+  position: fixed;
   right: 72px;
   top: 50%;
   transform: translateY(-50%);
@@ -168,7 +182,8 @@
   line-height: 1;
   text-decoration: none;
   transition: all 0.2s ease;
-  z-index: 5;
+  z-index: 1003;
+  flex-shrink: 0;
 }
 
 .infoLink:hover,
@@ -179,6 +194,10 @@
 }
 
 @media (max-width: 900px) {
+  .nav {
+    padding-right: 110px;
+  }
+  
   .discordLink {
     right: 10px;
   }
@@ -188,6 +207,47 @@
   .discordLink img {
     height: 36px;
     width: 36px;
+  }
+}
+
+/* Responsive navbar scaling to prevent wrapping */
+@media (max-width: 1400px) {
+  .list {
+    gap: 15px;
+  }
+  
+  .link {
+    padding: 5px 8px;
+    font-size: 0.85rem;
+  }
+  
+  .dropdownToggle {
+    padding: 5px 8px;
+    font-size: 0.85rem;
+  }
+  
+  .dropdownArrow {
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .list {
+    gap: 12px;
+  }
+  
+  .link {
+    padding: 4px 7px;
+    font-size: 0.8rem;
+  }
+  
+  .dropdownToggle {
+    padding: 4px 7px;
+    font-size: 0.8rem;
+  }
+  
+  .dropdownArrow {
+    font-size: 0.55rem;
   }
 }
 

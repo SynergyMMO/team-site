@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { getAssetUrl } from '../../utils/assets'
 import { getLocalPokemonGif, onGifError, getRemoteFallbackUrl, normalizePokemonName } from '../../utils/pokemon'
@@ -64,6 +65,7 @@ const SINNOH_ROTATION = {
 }
 
 function InGameClock({ region }) {
+  const { t, i18n } = useTranslation()
   const [state, setState] = useState(getInGameState)
 
   useEffect(() => {
@@ -76,15 +78,18 @@ function InGameClock({ region }) {
   const countdownStr = realMins >= 60
     ? `${Math.floor(realMins / 60)}h ${realMins % 60}m`
     : `${realMins}m`
+  const dayIndex = IN_GAME_DAYS.indexOf(state.day)
+  const localizedDay = new Intl.DateTimeFormat(i18n.resolvedLanguage || 'en', { weekday: 'long' })
+    .format(new Date(Date.UTC(2023, 0, 2 + dayIndex)))
 
   return (
     <div className={styles.clockContainer}>
       <div className={styles.clockMain}>
         <div className={styles.clockTime}>{timeStr}</div>
         <div className={styles.clockDetails}>
-          <span className={styles.clockDay}>{state.day}</span>
-          <span className={`${styles.clockPeriod} ${styles[`period${state.period}`]}`}>{state.period}</span>
-          <span className={styles.clockCountdown}>{countdownStr} until next period</span>
+          <span className={styles.clockDay}>{localizedDay}</span>
+          <span className={`${styles.clockPeriod} ${styles[`period${state.period}`]}`}>{t(`common.${state.period.toLowerCase()}`)}</span>
+          <span className={styles.clockCountdown}>{t('safariZones.countdownUntilNextPeriod', { countdown: countdownStr })}</span>
         </div>
       </div>
     </div>
@@ -97,24 +102,14 @@ function getOddsClass(odds) {
   return styles.oddsLow
 }
 
-const ENCOUNTER_LABELS = {
-  standard: 'Always',
-  day: 'Day',
-  night: 'Night',
-  rotation: 'Rotation',
-  water: 'Water',
-  grass: 'Grass',
-  lure: 'Lure',
-}
-
-const STRATEGY_LABELS = {
-  ballsOnly: 'Balls Only',
-  oneBait: 'One Bait',
-  oneMud: 'One Mud',
-}
-
-function normalizeStrategy(strategy) {
-  return STRATEGY_LABELS[strategy] || strategy
+const ENCOUNTER_TRANSLATION_KEYS = {
+  standard: 'safariZones.always',
+  day: 'common.day',
+  night: 'common.night',
+  rotation: 'safariZones.rotation',
+  water: 'safariZones.water',
+  grass: 'safariZones.grass',
+  lure: 'safariZones.lure',
 }
 
 function getEncounterClass(type) {
@@ -129,6 +124,7 @@ function getEncounterClass(type) {
 }
 
 function PokemonCard({ name, encounterType, catchData, boosted }) {
+  const { t } = useTranslation()
   const data = catchData?.[name];
   const showStrategy = data && (data.bestStrategy === 'oneBait' || data.bestStrategy === 'oneMud');
 
@@ -167,14 +163,17 @@ function PokemonCard({ name, encounterType, catchData, boosted }) {
       />
       <span className={styles.pokemonName} title={name}>{name}</span>
       {showStrategy && (
-        <span className={`${styles.strategyBadge} ${getStrategyClass(data.bestStrategy)}`}>{normalizeStrategy(data.bestStrategy)}</span>
+        <span className={`${styles.strategyBadge} ${getStrategyClass(data.bestStrategy)}`}>{t(`safariZones.${data.bestStrategy}`)}</span>
       )}
       {data && (
         <span className={`${styles.pokemonOdds} ${getOddsClass(data.bestOdds)}`}>
           {data.bestOdds}%
         </span>
       )}
-      <span className={`${styles.encounterBadge} ${getEncounterClass(encounterType)}`}>{ENCOUNTER_LABELS[encounterType] || encounterType}{boosted ? ' (Boosted)' : ''}</span>
+      <span className={`${styles.encounterBadge} ${getEncounterClass(encounterType)}`}>
+        {ENCOUNTER_TRANSLATION_KEYS[encounterType] ? t(ENCOUNTER_TRANSLATION_KEYS[encounterType]) : encounterType}
+        {boosted ? ` (${t('safariZones.boosted')})` : ''}
+      </span>
 
       </Link>
     );
@@ -182,6 +181,7 @@ function PokemonCard({ name, encounterType, catchData, boosted }) {
 
 
 function CatchDataTable({ catchData }) {
+  const { t } = useTranslation()
   const [sortKey, setSortKey] = useState('bestOdds')
   const [sortDir, setSortDir] = useState('desc')
   const [search, setSearch] = useState('')
@@ -211,10 +211,10 @@ function CatchDataTable({ catchData }) {
 
   return (
     <div className={styles.tableSection}>
-      <h3>Full Catch Data</h3>
+      <h3>{t('safariZones.fullCatchData')}</h3>
       <input
         type="text"
-        placeholder="Search Pokemon..."
+        placeholder={t('common.searchPokemon')}
         value={search}
         onChange={e => setSearch(e.target.value)}
         className={styles.searchInput}
@@ -223,13 +223,13 @@ function CatchDataTable({ catchData }) {
         <table className={styles.catchTable}>
           <thead>
             <tr>
-              <th onClick={() => handleSort('name')}>Pokemon<span className={styles.sortIcon}>{sortIcon('name')}</span></th>
-              <th onClick={() => handleSort('catchRate')}>Catch Rate<span className={styles.sortIcon}>{sortIcon('catchRate')}</span></th>
-              <th onClick={() => handleSort('fleeRate')}>Flee Rate<span className={styles.sortIcon}>{sortIcon('fleeRate')}</span></th>
-              <th onClick={() => handleSort('ballsOnly')}>Balls Only<span className={styles.sortIcon}>{sortIcon('ballsOnly')}</span></th>
-              <th onClick={() => handleSort('oneBait')}>One Bait<span className={styles.sortIcon}>{sortIcon('oneBait')}</span></th>
-              <th onClick={() => handleSort('oneMud')}>One Mud<span className={styles.sortIcon}>{sortIcon('oneMud')}</span></th>
-              <th onClick={() => handleSort('bestOdds')}>Best Odds<span className={styles.sortIcon}>{sortIcon('bestOdds')}</span></th>
+              <th onClick={() => handleSort('name')}>{t('safariZones.pokemon')}<span className={styles.sortIcon}>{sortIcon('name')}</span></th>
+              <th onClick={() => handleSort('catchRate')}>{t('safariZones.catchRate')}<span className={styles.sortIcon}>{sortIcon('catchRate')}</span></th>
+              <th onClick={() => handleSort('fleeRate')}>{t('safariZones.fleeRate')}<span className={styles.sortIcon}>{sortIcon('fleeRate')}</span></th>
+              <th onClick={() => handleSort('ballsOnly')}>{t('safariZones.ballsOnly')}<span className={styles.sortIcon}>{sortIcon('ballsOnly')}</span></th>
+              <th onClick={() => handleSort('oneBait')}>{t('safariZones.oneBait')}<span className={styles.sortIcon}>{sortIcon('oneBait')}</span></th>
+              <th onClick={() => handleSort('oneMud')}>{t('safariZones.oneMud')}<span className={styles.sortIcon}>{sortIcon('oneMud')}</span></th>
+              <th onClick={() => handleSort('bestOdds')}>{t('safariZones.bestOdds')}<span className={styles.sortIcon}>{sortIcon('bestOdds')}</span></th>
             </tr>
           </thead>
           <tbody>
@@ -263,11 +263,15 @@ function CatchDataTable({ catchData }) {
 }
 
 function RotationSchedule({ schedule, currentDay }) {
+  const { t, i18n } = useTranslation()
   const todayData = schedule.days.find(d => d.day === currentDay)
+  const dayIndex = IN_GAME_DAYS.indexOf(currentDay)
+  const localizedDay = new Intl.DateTimeFormat(i18n.resolvedLanguage || 'en', { weekday: 'long' })
+    .format(new Date(Date.UTC(2023, 0, 2 + dayIndex)))
 
   return (
     <div className={styles.rotationSection}>
-      <h3>Today's Rotation</h3>
+      <h3>{t('safariZones.todaysRotation')}</h3>
       <div className={styles.rotationCards}>
         {schedule.pokemon.map(name => {
           const areas = todayData?.areas[name] || []
@@ -282,22 +286,23 @@ function RotationSchedule({ schedule, currentDay }) {
               {areas.length > 0 ? (
                 <div className={styles.rotationAreas}>
                   {areas.map(a => (
-                    <span key={a} className={styles.rotationAreaPill}>Area {a}</span>
+                    <span key={a} className={styles.rotationAreaPill}>{t('safariZones.areaNumber', { number: a })}</span>
                   ))}
                 </div>
               ) : (
-                <span className={styles.rotationNone}>Not available today</span>
+                <span className={styles.rotationNone}>{t('safariZones.notAvailableToday')}</span>
               )}
             </div>
           )
         })}
       </div>
-      <p className={styles.rotationNote}>Rotates every in-game day (~6 real hours). Schedule repeats weekly.</p>
+      <p className={styles.rotationNote}>{t('safariZones.rotationHelp')}</p>
     </div>
   )
 }
 
 function RegionContent({ region, initialArea }) {
+  const { t } = useTranslation()
   const data = safariData[region]
   const initialAreaIndex = initialArea && data?.areas
     ? data.areas.findIndex(a => a.name.toLowerCase() === initialArea.toLowerCase())
@@ -308,7 +313,7 @@ function RegionContent({ region, initialArea }) {
     return (
       <div className={styles.comingSoon}>
         <h2>{REGION_LABELS[region]} Safari Zone</h2>
-        <p>Coming Soon — check back later!</p>
+        <p>{t('safariZones.comingSoon')}</p>
       </div>
     )
   }
@@ -366,7 +371,7 @@ function RegionContent({ region, initialArea }) {
         <div style={{ textAlign: 'center', margin: '1.5rem 0' }}>
           <img
             src={getAssetUrl('images/hoennareas.png')}
-            alt="Hoenn Safari Zone Areas Map"
+            alt={t('safariZones.areaMapAlt', { region: REGION_LABELS.hoenn })}
             style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}
           />
         </div>
@@ -377,7 +382,7 @@ function RegionContent({ region, initialArea }) {
         <div style={{ textAlign: 'center', margin: '1.5rem 0' }}>
           <img
             src={getAssetUrl('images/sinnohareas.png')}
-            alt="Sinnoh Safari Zone Areas Map"
+            alt={t('safariZones.areaMapAlt', { region: REGION_LABELS.sinnoh })}
             style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}
           />
         </div>
@@ -396,9 +401,9 @@ function RegionContent({ region, initialArea }) {
       </div>
 
       <div className={styles.infoBox}>
-        <p><strong>Encounters:</strong> <span className={styles.encounterDay} style={{fontSize:'0.8rem',padding:'1px 5px',borderRadius:'4px'}}>Day</span> = 4:00–21:00, <span className={styles.encounterNight} style={{fontSize:'0.8rem',padding:'1px 5px',borderRadius:'4px'}}>Night</span> = 21:00–4:00, <span className={styles.encounterRotation} style={{fontSize:'0.8rem',padding:'1px 5px',borderRadius:'4px'}}>Rotation</span> = changes every in-game day (~6 hrs, rotates at 0:00), <span className={styles.encounterWater} style={{fontSize:'0.8rem',padding:'1px 5px',borderRadius:'4px'}}>Water</span> = surfing/fishing.</p>
-        <p><strong>Shiny Hunting:</strong> Lure boosts encounter rate by 10→15%. Abilities like Illuminate, Swarm, and Arena Trap also increase encounters.</p>
-        <p><strong>Tips:</strong> Pokemon sometimes sleep at night, such as Riolu, sleeping Pokemon have their catch rates doubled.</p>
+        <p><strong>{t('safariZones.encounters')}</strong> <span className={styles.encounterDay} style={{fontSize:'0.8rem',padding:'1px 5px',borderRadius:'4px'}}>{t('common.day')}</span> = 4:00–21:00, <span className={styles.encounterNight} style={{fontSize:'0.8rem',padding:'1px 5px',borderRadius:'4px'}}>{t('common.night')}</span> = 21:00–4:00, <span className={styles.encounterRotation} style={{fontSize:'0.8rem',padding:'1px 5px',borderRadius:'4px'}}>{t('safariZones.rotation')}</span> = changes every in-game day (~6 hrs, rotates at 0:00), <span className={styles.encounterWater} style={{fontSize:'0.8rem',padding:'1px 5px',borderRadius:'4px'}}>{t('safariZones.water')}</span> = surfing/fishing.</p>
+        <p><strong>{t('safariZones.shinyHunting')}</strong> {t('safariZones.shinyHuntingTip')}</p>
+        <p><strong>{t('safariZones.tips')}</strong> {t('safariZones.tipsContent')}</p>
       </div>
 
       {data.rotationSchedule && <RotationSchedule schedule={data.rotationSchedule} currentDay={getInGameState().day} />}
@@ -415,7 +420,7 @@ function RegionContent({ region, initialArea }) {
         ))}
       </div>
 
-      <h3 className={styles.thanks}>Thanks to Immo for helping with the spawn pools</h3>
+      <h3 className={styles.thanks}>{t('safariZones.thanks')}</h3>
 
       <CatchDataTable catchData={data.catchData} />
     </div>
@@ -423,6 +428,7 @@ function RegionContent({ region, initialArea }) {
 }
 
 export default function SafariZones() {
+  const { t } = useTranslation()
   const { state } = useLocation()
   const [activeRegion, setActiveRegion] = useState(state?.region || 'johto')
   const [initialArea, setInitialArea] = useState(state?.area || null)
@@ -432,14 +438,14 @@ export default function SafariZones() {
     description: 'Complete PokeMMO Safari Zone guide with catch rates, flee rates, and optimal strategies for Johto and Sinnoh (Great Marsh). Find the best approach for every Safari Zone Pokemon.',
     canonicalPath: '/safari-zones/',
     breadcrumbs: [
-      { name: 'Home', url: '/' },
-      { name: 'Safari Zone Guide', url: '/safari-zones' }
+      { name: t('navigation.home'), url: '/' },
+      { name: t('safariZones.title'), url: '/safari-zones' }
     ]
   })
 
   return (
     <>
-      <h1 className="page-title">Safari Zone Guide</h1>
+      <h1 className="page-title">{t('safariZones.title')}</h1>
       <img src={getAssetUrl('images/pagebreak.png')} alt="" className="pagebreak" />
 
       <div className={styles.regionTabs}>
@@ -453,7 +459,7 @@ export default function SafariZones() {
               disabled={isDisabled}
             >
               {REGION_LABELS[r]}
-              {isDisabled && ' (Soon)'}
+              {isDisabled && ` ${t('safariZones.soon')}`}
             </button>
           )
         })}

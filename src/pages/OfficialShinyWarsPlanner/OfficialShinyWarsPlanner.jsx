@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { API } from '../../api/endpoints'
@@ -16,16 +17,16 @@ import styles from './OfficialShinyWarsPlanner.module.css'
 const methodJsonUsed = false
 const TIER_ORDER = [7, 6, 5, 4, 3, 2, 1, 0]
 const VIEW_TABS = [
-  { id: 'grid', label: 'Tier Grid' },
-  { id: 'caught', label: 'Caught Shinies' },
+  { id: 'grid', translationKey: 'officialShinyWarsPlanner.tierGrid' },
+  { id: 'caught', translationKey: 'officialShinyWarsPlanner.caughtShinies' },
 ]
 const GRID_FILTER_TABS = [
-  { id: 'all', label: 'All' },
-  { id: '5x Horde', label: '5x Horde' },
-  { id: '3x Horde', label: '3x Horde' },
+  { id: 'all', translationKey: 'officialShinyWarsPlanner.all' },
+  { id: '5x Horde', translationKey: 'officialShinyWarsPlanner.fiveXHorde' },
+  { id: '3x Horde', translationKey: 'officialShinyWarsPlanner.threeXHorde' },
   { id: 'Fishing', label: 'Fishing' },
-  { id: 'Single Encounter', label: 'Single Encounters' },
-  { id: 'Fossils', label: 'Fossils' },
+  { id: 'Single Encounter', translationKey: 'officialShinyWarsPlanner.singleEncounters' },
+  { id: 'Fossils', translationKey: 'officialShinyWarsPlanner.fossils' },
 ]
 const OSW_METHOD_KEYS = {
   five_x_horde: '5x Horde',
@@ -400,6 +401,7 @@ function getTeamSummary(tierColumns, caughtSet) {
 }
 
 export default function OfficialShinyWarsPlanner() {
+  const { t } = useTranslation()
   const [activeTeamId, setActiveTeamId] = useState('')
   const [activeView, setActiveView] = useState('grid')
   const [activeGridFilter, setActiveGridFilter] = useState('all')
@@ -462,8 +464,8 @@ export default function OfficialShinyWarsPlanner() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1>Official Shiny Wars Planner</h1>
-        <div className={styles.tabs} role="tablist" aria-label="Official Shiny Wars teams">
+        <h1>{t('officialShinyWarsPlanner.title')}</h1>
+        <div className={styles.tabs} role="tablist" aria-label={t('officialShinyWarsPlanner.title')}>
           {teams.map(team => (
             <button
               key={team.id}
@@ -491,7 +493,7 @@ export default function OfficialShinyWarsPlanner() {
               role="tab"
               aria-selected={activeView === tab.id}
             >
-              {tab.label}
+              {t(tab.translationKey)}
             </button>
           ))}
         </div>
@@ -512,7 +514,7 @@ export default function OfficialShinyWarsPlanner() {
               role="tab"
               aria-selected={activeGridFilter === tab.id}
             >
-              {tab.label}
+              {tab.translationKey ? t(tab.translationKey) : tab.label}
             </button>
           ))}
         </div>
@@ -567,7 +569,7 @@ export default function OfficialShinyWarsPlanner() {
       {activeView === 'caught' && (
         <section className={styles.caughtSection} aria-label={`${activeTeam.label} caught shinies`}>
           <div className={styles.spotsHeader}>
-            <h2>Caught Shinies</h2>
+            <h2>{t('officialShinyWarsPlanner.caughtShinies')}</h2>
             <p>{caughtPokemon.length === 0 ? 'No caught shinies have been entered for this team yet.' : `${caughtPokemon.length} caught shinies entered for ${activeTeam.label}.`}</p>
           </div>
           <div className={styles.playerGroups}>

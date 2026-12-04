@@ -5,15 +5,17 @@ import styles from './EventsDetail.module.css'
 import BackButton from '../../components/BackButton/BackButton'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { slugify } from '../../utils/slugify'
+import { useTranslation } from 'react-i18next'
 
 export default function EventsDetail() {
+  const { t } = useTranslation()
   const { slug } = useParams()
   const [event, setEvent] = useState(null)
   const [loading, setLoading] = useState(true)
 
   const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'Events', url: '/events' },
+    { name: t('navigation.home'), url: '/' },
+    { name: t('navigation.events'), url: '/events' },
     { name: event?.title || 'Event', url: `/event/${slug}` }
   ];
 
@@ -90,13 +92,13 @@ export default function EventsDetail() {
     )
   }
 
-  if (loading) return <div className="message">Loading event...</div>
-  if (!event) return <div className="message">Event not found.</div>
+  if (loading) return <div className="message">{t('common.loading')}</div>
+  if (!event) return <div className="message">{t('common.noResults')}</div>
 
 
   return (
     <div className={styles.container}>
-      <BackButton to="/events/" label="&larr; Return to Events" />
+      <BackButton to="/events/" label={`← ${t('common.back')} · ${t('navigation.events')}`} />
       <h1 className={styles.title}>{event.title}</h1>
 
       {event.imageLink && (

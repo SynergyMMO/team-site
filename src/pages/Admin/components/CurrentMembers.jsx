@@ -1,8 +1,10 @@
 import { useState, useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import useAdminDB from '../hooks/useAdminDatabase';
 import styles from './CurrentMembers.module.css';
 
 export default function CurrentMembers({ auth }) {
+  const { t } = useTranslation()
   const db = useAdminDB(auth);
 
   const [editingPlayer, setEditingPlayer] = useState(null);
@@ -113,7 +115,7 @@ export default function CurrentMembers({ auth }) {
   // ------------------ Render ------------------
   return (
     <div className={styles.panel}>
-      <h1>Current Members</h1>
+      <h1>{t('admin.currentMembers')}</h1>
 
       <button onClick={() => setShowMembers(v => !v)} style={{ marginBottom: 8 }}>
         {showMembers ? 'Hide Members' : 'Show Members'}
@@ -145,15 +147,15 @@ export default function CurrentMembers({ auth }) {
                           }
                           placeholder="Name"
                         />
-                        <button onClick={() => handleSaveEdit(editingPlayer)}>Save</button>
-                        <button onClick={() => setEditingPlayer(null)}>Cancel</button>
+                        <button onClick={() => handleSaveEdit(editingPlayer)}>{t('admin.save')}</button>
+                        <button onClick={() => setEditingPlayer(null)}>{t('admin.cancel')}</button>
                       </div>
                     ) : (
                       <div>
                         <span>{idx + 1}: {player.name}</span>
                         <button onClick={() => handleOpenDetails(player)}>Details</button>
                         <button onClick={() => handleEdit(player)}>Edit</button>
-                        <button onClick={() => handleDelete(player.id)}>Delete</button>
+                        <button onClick={() => handleDelete(player.id)}>{t('admin.delete')}</button>
                       </div>
                     )}
                   </li>

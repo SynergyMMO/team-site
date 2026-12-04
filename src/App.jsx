@@ -1,6 +1,7 @@
 
 import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, Link, useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Navbar from './components/Navbar/Navbar'
 import StarField from './components/StarField/StarField'
 
@@ -50,6 +51,7 @@ const NotFound = lazy(() => import('./pages/NotFound/NotFound'))
 
 export default function App() {
   const location = useLocation()
+  const { t } = useTranslation()
 
   // Scroll to top when route changes
   useEffect(() => {
@@ -105,7 +107,7 @@ export default function App() {
       <section className="background" />
       <StarField />
       <main id="main-container">
-        <Suspense fallback={<div className="message">Loading...</div>}>
+        <Suspense fallback={<div className="message">{t('app.loading')}</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/shiny-showcase" element={<ShinyShowcase />} />
@@ -158,9 +160,9 @@ export default function App() {
       </main>
       <footer className="site-footer">
         <p>
-          @ 2026 Team Synergy - All rights Reserved -{' '}
-          <Link to="/pokedex/">PokeMMO Pokédex</Link> -{' '}
-          <Link to="/credits/">Terms of Service</Link>
+          {t('app.footerCopyright')}{' '}
+          <Link to="/pokedex/">{t('app.pokedexLink')}</Link> -{' '}
+          <Link to="/credits/">{t('app.termsOfServiceLink')}</Link>
         </p>
       </footer>
     </>

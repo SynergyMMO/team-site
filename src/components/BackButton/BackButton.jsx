@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 const buttonStyle = {
   background: 'linear-gradient(135deg, #5e3370, #9b59b6)',
@@ -17,8 +18,9 @@ const buttonStyle = {
   marginRight: 'auto',
 }
 
-export default function BackButton({ to, label = '\u2190 Back' }) {
+export default function BackButton({ to, label }) {
   const navigate = useNavigate()
+  const { t } = useTranslation()
 
   const withTrailingSlash = (url) => {
     if (!url) return url
@@ -43,7 +45,7 @@ export default function BackButton({ to, label = '\u2190 Back' }) {
       onMouseDown={e => { e.currentTarget.style.transform = 'scale(0.97)' }}
       onMouseUp={e => { e.currentTarget.style.transform = 'scale(1.05)' }}
     >
-      {label}
+      {label || `← ${t('common.back')}`}
     </button>
   )
 }

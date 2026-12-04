@@ -1,4 +1,5 @@
 import { useDocumentHead } from '../../hooks/useDocumentHead';
+import { useTranslation } from 'react-i18next'
 import React, { useState, useMemo } from 'react';
 import styles from './ShinyOdds.module.css'
 import {
@@ -15,6 +16,7 @@ import {
 
 
 export default function ShinyOdds() {
+  const { t } = useTranslation()
   useDocumentHead({
     title: 'Advanced Shiny Odds Calculator',
     description: 'Deep shiny odds calculator with boosts, progress tracking, and probability graph.',
@@ -28,10 +30,10 @@ export default function ShinyOdds() {
 
   return (
     <div className={styles.shinyOddsPage}>
-      <h1>Shiny Odds Calculator</h1>
+      <h1>{t('shinyOdds.title')}</h1>
 
       <p className={styles.copingCenter}>
-        <strong>I'm not coping, you're coping!</strong>
+        <strong>{t('shinyOdds.copingMessage')}</strong>
       </p>
 
       <ShinyProbabilityCalculator />
@@ -41,6 +43,7 @@ export default function ShinyOdds() {
 
 
 function ShinyProbabilityCalculator() {
+  const { t } = useTranslation()
   const BASE_DENOMINATOR = 30000;
   const POPULATION = 1000000;
 
@@ -93,19 +96,19 @@ function ShinyProbabilityCalculator() {
 
   return (
     <div style={{ marginTop: '2em' }}>
-      <h2>Boost Options</h2>
+      <h2>{t('shinyOdds.boostOptions')}</h2>
       <label>
         <input type="checkbox" checked={donator} onChange={() => setDonator(!donator)} className={styles.shinyInput} />
-        Donator Status (+10%)
+        {t('shinyOdds.donatorStatus')}
       </label>
       <br />
       <label>
         <input type="checkbox" checked={charm} onChange={() => setCharm(!charm)} className={styles.shinyInput} />
-        Shiny Charm (+10%)
+        {t('shinyOdds.shinyCharm')}
       </label>
       <br />
       <label>
-        Custom Boost (%):{' '}
+        {t('shinyOdds.customBoost')}{' '}
         <input
           type="number"
           value={customBoost}
@@ -117,9 +120,9 @@ function ShinyProbabilityCalculator() {
 
       <hr />
 
-      <h2>Encounters</h2>
+      <h2>{t('common.encounters')}</h2>
       <label>
-        Your Current Encounters:{' '}
+        {t('shinyOdds.yourCurrentEncounters')}{' '}
         <input
           type="number"
           value={currentEncountersInput}
@@ -130,17 +133,17 @@ function ShinyProbabilityCalculator() {
 
       <hr />
 
-      <h2>Results</h2>
-      <p><strong>Effective shiny rate:</strong> 1 / {Math.round(effectiveDenominator).toLocaleString()}</p>
+      <h2>{t('shinyOdds.results')}</h2>
+      <p><strong>{t('shinyOdds.effectiveShinyRate')}</strong> 1 / {Math.round(effectiveDenominator).toLocaleString()}</p>
       <p><strong>Out of 1.000.000 players:</strong> {Math.round(percentile).toLocaleString()} people have hit</p>
-      <p><strong>50% odds:</strong> {Math.round(expected50).toLocaleString()} encounters</p>
-      <p><strong>90% odds:</strong> {Math.round(expected90).toLocaleString()} encounters</p>
-      <p><strong>99% odds:</strong> {Math.round(expected99).toLocaleString()} encounters</p>
+      <p><strong>{t('shinyOdds.fiftyPercentOdds')}</strong> {Math.round(expected50).toLocaleString()} {t('common.encounters').toLowerCase()}</p>
+      <p><strong>{t('shinyOdds.ninetyPercentOdds')}</strong> {Math.round(expected90).toLocaleString()} {t('common.encounters').toLowerCase()}</p>
+      <p><strong>{t('shinyOdds.ninetyNinePercentOdds')}</strong> {Math.round(expected99).toLocaleString()} {t('common.encounters').toLowerCase()}</p>
 
       <hr />
 
       {/* Chart */}
-      <h2>Shiny Distribution (Out of 1.000,000 People)</h2>
+      <h2>{t('shinyOdds.shinyDistribution')}</h2>
       <div style={{ width: "100%", maxWidth: 900, height: 400, margin: "0 auto" }}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData}>
@@ -157,10 +160,10 @@ function ShinyProbabilityCalculator() {
                 return (
                   <div className={styles.customTooltip}>
                     <div>
-                      <strong>Encounters:</strong> {d.encounters.toLocaleString()}
+                      <strong>{t('common.encounters')}:</strong> {d.encounters.toLocaleString()}
                     </div>
                     <div>
-                      <strong>People who have found a shiny:</strong>{" "}
+                      <strong>{t('shinyOdds.peopleWhoFoundShiny')}</strong>{" "}
                       {Math.round(d.people).toLocaleString()}
                     </div>
                   </div>

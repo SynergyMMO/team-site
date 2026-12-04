@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { API } from '../../../api/endpoints'
 import { onGifError } from '../../../utils/pokemon'
 import styles from '../Admin.module.css'
 
 export default function ShinyTable({ shinies, onEdit, onDelete, onReorder }) {
+  const { t } = useTranslation()
   const entries = Object.entries(shinies).sort(([a], [b]) => parseInt(b) - parseInt(a))
 
   const [draggedId, setDraggedId] = useState(null)
@@ -138,7 +140,7 @@ export default function ShinyTable({ shinies, onEdit, onDelete, onReorder }) {
                 <td>
                   <div className={styles.actionBtns}>
                     <button className={styles.editBtn} onClick={() => onEdit(id, shiny)}>Edit</button>
-                    <button className={styles.deleteBtn} onClick={() => onDelete(id, shiny)}>Delete</button>
+                    <button className={styles.deleteBtn} onClick={() => onDelete(id, shiny)}>{t('admin.delete')}</button>
                   </div>
                 </td>
               </tr>

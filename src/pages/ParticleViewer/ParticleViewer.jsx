@@ -1,10 +1,12 @@
 import { useState, useRef, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
 import { getAssetUrl } from '../../utils/assets'
 import particlesData from '../../data/particles.json'
 import styles from './ParticleViewer.module.css'
 
 export default function ParticleViewer() {
+  const { t } = useTranslation()
   useDocumentHead({
     title: 'Particle Viewer - Team Synergy',
     description: 'Watch in-game particle effects from PokeMMO. View all available particles including shiny effects and special animations.',
@@ -88,7 +90,7 @@ export default function ParticleViewer() {
 
   return (
     <div className={styles.container}>
-      <h1>Particle Viewer</h1>
+      <h1>{t('particleViewer.title')}</h1>
       <div className={styles.creditBanner}>
         <p>Special thanks to Dracula for helping me record the particles.</p>
         <p>Special thanks to Coffee (IGN Evolution) for lending us the Pokemon!</p>

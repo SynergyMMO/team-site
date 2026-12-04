@@ -1,13 +1,15 @@
 import { useState, useRef, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './SearchBar.module.css'
 
 export default function SearchBar({
   value,
   onChange,
-  placeholder = 'Search for a player...',
+  placeholder,
   suggestions = [],
   onSuggestionSelect
 }) {
+  const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(-1)
   const inputRef = useRef(null)
@@ -85,7 +87,8 @@ export default function SearchBar({
           }}
           onKeyDown={handleKeyDown}
           autoComplete="off"
-          placeholder={placeholder}
+          placeholder={placeholder || t('common.search')}
+          aria-label={placeholder || t('common.search')}
           aria-autocomplete="list"
           aria-expanded={showDropdown}
           role="combobox"

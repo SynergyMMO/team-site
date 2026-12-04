@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from '../Admin.module.css'
 
 export default function ConfirmDialog({ title, message, confirmLabel = 'Confirm', typeToConfirm, onConfirm, onCancel }) {
+  const { t } = useTranslation()
   const [typed, setTyped] = useState('')
   const needsTyping = !!typeToConfirm
   const canConfirm = !needsTyping || typed === typeToConfirm
@@ -34,9 +36,9 @@ export default function ConfirmDialog({ title, message, confirmLabel = 'Confirm'
               cursor: canConfirm ? 'pointer' : 'not-allowed',
             }}
           >
-            {confirmLabel}
+            {confirmLabel === 'Confirm' ? t('admin.confirm') : confirmLabel}
           </button>
-          <button onClick={onCancel}>Cancel</button>
+          <button onClick={onCancel}>{t('admin.cancel')}</button>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { useDatabase } from '../../hooks/useDatabase'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
@@ -76,6 +77,7 @@ function normalizeShiniesForCard(shinies) {
 }
 
 export default function SHOTM() {
+  const { t } = useTranslation()
   const breadcrumbs = [
     { name: 'Home', url: '/' },
     { name: 'Shiny Hunters of the Month', url: '/shotm' }
@@ -225,13 +227,13 @@ export default function SHOTM() {
 
   // If current selection is before January 2026, show nothing
   if (getMonthKey(currentMonth, currentYear) < MIN_MONTH_KEY) {
-    return <div className="message">No data available before January 2026.</div>;
+    return <div className="message">{t('common.noData')}</div>;
   }
-  if (selectedIsCurrent && !selectedIsPaused && isLoading) return <div className="message">Loading...</div>
+  if (selectedIsCurrent && !selectedIsPaused && isLoading) return <div className="message">{t('app.loading')}</div>
 
   return (
     <div>
-      <h1>Team Synergy SHOTM <Link to="/admin" className="invisible-link">!</Link></h1>
+      <h1>{t('shotm.teamTitle')} <Link to="/admin" className="invisible-link">!</Link></h1>
       <img src={getAssetUrl('images/pagebreak.png')} alt="Page Break" className="pagebreak" />
 
       {/* Collapsible sections */}
@@ -300,14 +302,14 @@ export default function SHOTM() {
 
       {/* Month navigation and rankings */}
       <div className={styles.shotmPage}>
-        <h1>Shiny Hunters of the Month</h1>
+        <h1>{t('shotm.title')}</h1>
         <div className={styles.monthNav}>
           <h2 className={styles.monthTitle}>
             {currentMonthDisplay} {currentYear}
           </h2>
           <div className={styles.monthButtons}>
             {hasPrevData && <button onClick={goPrev} className={styles.monthBtn}>&#9664; Previous</button>}
-            {!selectedIsCurrent && <button onClick={goNext} className={styles.monthBtn}>Next &#9654;</button>}
+            {!selectedIsCurrent && <button onClick={goNext} className={styles.monthBtn}>{t('common.next')} &#9654;</button>}
           </div>
         </div>
 

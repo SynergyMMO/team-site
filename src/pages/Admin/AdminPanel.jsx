@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useAdmin } from '../../context/AdminContext'
 import useAdminDB from './hooks/useAdminDatabase'
@@ -20,6 +21,7 @@ import AccessControlTab from './components/AccessControlTab'
 import styles from './Admin.module.css'
 
 export default function AdminPanel() {
+  const { t } = useTranslation()
   const { auth } = useAdmin()
   const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('osw')
@@ -73,10 +75,10 @@ export default function AdminPanel() {
   if (db.isLoading) {
     return (
       <div className={styles.panel}>
-        <h1>Admin Panel</h1>
+        <h1>{t('admin.title')}</h1>
         <div className={styles.loadingOverlay}>
           <div className={styles.spinner} />
-          <span>Loading database...</span>
+          <span>{t('app.loading')}</span>
         </div>
       </div>
     )
@@ -84,13 +86,13 @@ export default function AdminPanel() {
 
   return (
     <div className={styles.panel}>
-      <h1>Admin Panel</h1>
+      <h1>{t('admin.title')}</h1>
       <TabBar activeTab={activeTab} onTabChange={setActiveTab} visibleTabs={allowedTabs} />
 
       {db.isMutating && (
         <div className={styles.loadingOverlay} style={{ padding: '12px 0' }}>
           <div className={styles.spinner} />
-          <span>Saving...</span>
+          <span>{t('admin.save')}...</span>
         </div>
       )}
 

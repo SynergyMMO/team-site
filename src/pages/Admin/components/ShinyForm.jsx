@@ -1,4 +1,5 @@
 import { useReducer, useEffect, useMemo, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import useEnterToSubmit from './useEnterToSubmit'
 import Autocomplete from './Autocomplete'
 import pokemonData from '../../../data/pokemmo_data/pokemon-data.json'
@@ -118,6 +119,7 @@ function normalizeLegacyEncounterMethod(method) {
 }
 
 export default function ShinyForm({ initialData, onSubmit, submitLabel='Add', allPokemonNames=[], isMutating=false }) {
+  const { t } = useTranslation()
   const [form, dispatch] = useReducer(reducer, initialData || getDefaultState())
 
   useEffect(() => { if(initialData) dispatch({ type:'LOAD', data:initialData }) }, [initialData])
@@ -292,7 +294,7 @@ export default function ShinyForm({ initialData, onSubmit, submitLabel='Add', al
 
       <div className={styles.shinyFormActions}>
         <button type="submit" disabled={isMutating || !form.Pokemon.trim()}>{isMutating ? 'Saving...' : submitLabel}</button>
-        <button type="button" onClick={() => dispatch({ type:'RESET' })} style={{ backgroundColor:'#555' }}>Reset</button>
+        <button type="button" onClick={() => dispatch({ type:'RESET' })} style={{ backgroundColor:'#555' }}>{t('common.reset')}</button>
       </div>
     </form>
   )

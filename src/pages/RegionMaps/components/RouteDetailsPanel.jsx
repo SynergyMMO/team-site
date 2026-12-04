@@ -1,4 +1,5 @@
 import styles from '../RegionMaps.module.css'
+import { useTranslation } from 'react-i18next'
 import { getLocalPokemonGif, onGifError } from '../../../utils/pokemon'
 import { getSpawnRarityValues } from './mapHelpers'
 
@@ -158,12 +159,12 @@ function SpawnRow({ spawn }) {
 }
 
 function MatchingRouteList({ matchingAreas, selectedAreaId, onSelectArea }) {
-  const routeLabel = matchingAreas.length === 1 ? 'route' : 'routes'
+  const { t } = useTranslation()
 
   return (
     <section className={styles.matchingRoutesSection}>
-      <h3 className={styles.sectionHeading}>Total routes selected</h3>
-      <p className={styles.panelSubtle}>{matchingAreas.length} {routeLabel} match the current filters.</p>
+      <h3 className={styles.sectionHeading}>{t('regionMaps.totalRoutesSelected')}</h3>
+      <p className={styles.panelSubtle}>{t('regionMaps.routeCountSummary', { count: matchingAreas.length })}</p>
       {matchingAreas.length > 0 ? (
         <div className={styles.routeChipGrid}>
           {matchingAreas.map((area) => (
@@ -178,7 +179,7 @@ function MatchingRouteList({ matchingAreas, selectedAreaId, onSelectArea }) {
           ))}
         </div>
       ) : (
-        <p className={styles.panelSubtle}>No routes match the current filters.</p>
+        <p className={styles.panelSubtle}>{t('regionMaps.noRoutesMatch')}</p>
       )}
     </section>
   )
@@ -190,11 +191,12 @@ export default function RouteDetailsPanel({
   matchingAreas = [],
   onSelectArea,
 }) {
+  const { t } = useTranslation()
   if (!selectedArea) {
     return (
       <section className={styles.panelCard}>
-        <h2 className={styles.panelTitle}>Route Details</h2>
-        <p className={styles.panelSubtle}>Select an area on the map to inspect encounters, notes, and metadata.</p>
+        <h2 className={styles.panelTitle}>{t('regionMaps.routeDetails')}</h2>
+        <p className={styles.panelSubtle}>{t('regionMaps.selectArea')}</p>
         <MatchingRouteList
           matchingAreas={matchingAreas}
           selectedAreaId={selectedArea?.id}
@@ -212,12 +214,12 @@ export default function RouteDetailsPanel({
       <p className={styles.areaKind}>{selectedArea.kind}</p>
       <p className={styles.panelSubtle}>{selectedArea.notes}</p>
 
-      <h3 className={styles.sectionHeading}>Pokemon Spawns</h3>
+      <h3 className={styles.sectionHeading}>{t('regionMaps.pokemonSpawns')}</h3>
       {filteredSpawns.length > 0 ? (
         <div className={styles.spawnCategoryList}>
           {spawnCategories.map((category) => (
             <section key={category.key} className={styles.spawnCategory}>
-              <h4 className={styles.spawnCategoryTitle}>{category.label}</h4>
+              <h4 className={styles.spawnCategoryTitle}>{t(`regionMaps.spawnCategories.${category.key}`)}</h4>
               <ul className={styles.spawnList}>
                 {category.spawns.map((spawn) => (
                   <SpawnRow
@@ -230,7 +232,7 @@ export default function RouteDetailsPanel({
           ))}
         </div>
       ) : (
-        <p className={styles.panelSubtle}>No spawns match the current filters.</p>
+        <p className={styles.panelSubtle}>{t('regionMaps.noSpawnsMatch')}</p>
       )}
 
       <MatchingRouteList

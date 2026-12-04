@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useDocumentHead } from '../../hooks/useDocumentHead'
+import { useTranslation } from 'react-i18next'
 import encounterPercents from '../../data/encounter_percents.json'
 import styles from './Credits.module.css'
 
@@ -50,20 +51,21 @@ function CreditList({ names }) {
 }
 
 export default function Credits() {
+  const { t } = useTranslation()
   useDocumentHead({
     title: 'Credits',
     description: 'Meet the creators, Route Finder contributors, and moderators behind Team Synergy.',
     canonicalPath: '/credits/',
     breadcrumbs: [
-      { name: 'Home', url: '/' },
-      { name: 'Credits', url: '/credits/' }
+      { name: t('navigation.home'), url: '/' },
+      { name: t('credits.title'), url: '/credits/' }
     ]
   })
 
   return (
     <div className={styles.container}>
             <section className={`${styles.creditSection} ${styles.termsSection}`}>
-        <h2>Terms of Use</h2>
+        <h2>{t('credits.termsOfUse')}</h2>
         <p className={styles.termsUpdated}>Last updated September 29, 2026</p>
 
         <section>
@@ -81,23 +83,23 @@ export default function Credits() {
           <p>We may update these terms at any time. Continued use of the site means you accept the current version.</p>
         </section>
       </section>
-      <h1>Credits</h1>
+      <h1>{t('credits.title')}</h1>
 
       <section className={styles.creditSection}>
-        <h2>Site Creators</h2>
+        <h2>{t('credits.siteCreators')}</h2>
         <CreditList names={SITE_CREATORS} />
       </section>
 
           <section className={styles.creditSection}>
-        <h2>Site Moderators</h2>
+        <h2>{t('credits.siteModerators')}</h2>
         <CreditList names={SITE_MODERATORS} />
       </section>
 
       <section className={styles.creditSection}>
-        <h2>Route Finder Project</h2>
+        <h2>{t('credits.routeFinderProject')}</h2>
         <CreditList names={ROUTE_FINDER_CREDITS} />
       </section>
-      <Link to="/" className={styles.backLink}>Back to Home</Link>
+      <Link to="/" className={styles.backLink}>{t('common.backToHome')}</Link>
     </div>
     
   )

@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import ConfirmDialog from './ConfirmDialog'
 import styles from '../Admin.module.css'
 
@@ -173,6 +174,7 @@ export default function AdvancedJsonTab({
   onUpdateEvents,
   isMutating,
 }) {
+  const { t } = useTranslation()
   const [mode, setMode] = useState('pokemon')
   const [editingJson, setEditingJson] = useState('')
   const [isEditing, setIsEditing] = useState(false)
@@ -305,7 +307,7 @@ export default function AdvancedJsonTab({
             <button onClick={handleValidateAndSave} disabled={isMutating}>
               {isMutating ? 'Saving...' : 'Validate & Save'}
             </button>
-            <button onClick={() => setIsEditing(false)}>Cancel</button>
+            <button onClick={() => setIsEditing(false)}>{t('admin.cancel')}</button>
           </div>
         </>
       )}

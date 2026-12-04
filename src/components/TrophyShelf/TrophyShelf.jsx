@@ -1,9 +1,11 @@
 import { useNavigate } from 'react-router-dom'
 import { slugify } from '../../utils/slugify'
 import styles from './TrophyShelf.module.css'
+import { useTranslation } from 'react-i18next'
 
 export default function TrophyShelf({ playerName, trophies, trophyAssignments }) {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const normalizedPlayerName = playerName.trim().toLowerCase()
 
   const playerTrophies = []
@@ -19,7 +21,7 @@ export default function TrophyShelf({ playerName, trophies, trophyAssignments })
 
   return (
     <div className={styles.section}>
-      <h2 className={styles.heading}>Trophy Board</h2>
+      <h2 className={styles.heading}>{t('trophy.boardTitle')}</h2>
       <div className={styles.shelfContainer}>
         <div className={styles.shelf}>
           {playerTrophies.map(({ awardName, imgSrc, assignedPlayers }) => {

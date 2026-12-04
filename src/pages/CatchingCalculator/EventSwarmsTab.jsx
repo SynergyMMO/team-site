@@ -1,5 +1,6 @@
 import React, { useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import useCatchCalcs, { getCatchRateByName } from "../../hooks/useCatchCalcs";
 import lnyPokemon from "../../data/lny_pokemon.json";
 import styles from "./EventSwarmsTab.module.css";
@@ -21,6 +22,7 @@ const getDefaultSeasonId = (date = new Date()) => {
 };
 
 const EventSwarmsTab = () => {
+  const { t } = useTranslation();
   const [useLevelBall, setUseLevelBall] = useState(false);
   const { getTopBalls } = useCatchCalcs();
   const [activeSeasonId, setActiveSeasonId] = useState(getDefaultSeasonId);
@@ -44,7 +46,7 @@ const EventSwarmsTab = () => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.seasonTabs} role="tablist" aria-label="Event season">
+      <div className={styles.seasonTabs} role="tablist" aria-label={t("catchingCalculator.eventSwarms")}>
         {lnyPokemon.seasons.map((season) => (
           <button
             key={season.id}
@@ -71,8 +73,8 @@ const EventSwarmsTab = () => {
           <>
             <p className={styles.infoBoxMuted}>
               <span className={styles.infoBoxHighlight}>Fast Balls:</span> Tauros, Fearow, Espeon<br />
-              <span className={styles.infoBoxHighlight}>Friend Ball:</span> Buneary, Pikachu, Riolu<br />
-              <span className={styles.infoBoxHighlight}>Moon Ball:</span> Nidorans, Munna<br />
+                  <span className={styles.infoBoxHighlight}>Friend Ball:</span> Buneary, Pikachu, Riolu<br />
+                  <span className={styles.infoBoxHighlight}>Moon Ball:</span> Nidorans, Munna<br />
               94.11% catch rate at 100% HP asleep — 100% full HP asleep<br />
               Friend Balls are cheaper for Riolu than Ultras and you can immediately evolve them into Lucario!
             </p>
@@ -105,7 +107,7 @@ const EventSwarmsTab = () => {
       <div className={styles.searchWrapper}>
         <input
           type="text"
-          placeholder="Search Pokémon..."
+          placeholder={t("common.searchPokemon")}
           value={search}
           onChange={e => {
             setSearch(e.target.value);
@@ -114,7 +116,7 @@ const EventSwarmsTab = () => {
           onFocus={() => setShowSuggestions(true)}
           onBlur={() => setTimeout(() => setShowSuggestions(false), 120)}
           className={styles.searchBar}
-          aria-label="Search Pokémon"
+          aria-label={t("common.searchPokemon")}
           ref={inputRef}
           autoComplete="off"
         />
@@ -147,9 +149,9 @@ const EventSwarmsTab = () => {
         aria-labelledby={`season-tab-${activeSeasonId}`}
       >
         {seasonPokemon.length === 0 ? (
-          <div className={styles.empty}>No Pokémon have been added for this season yet.</div>
+          <div className={styles.empty}>{t("catchingCalculator.noPokemonForSeason")}</div>
         ) : filteredPokemon.length === 0 ? (
-          <div className={styles.empty}>No Pokémon found.</div>
+          <div className={styles.empty}>{t("catchingCalculator.noPokemonFound")}</div>
         ) : (
           filteredPokemon.map((poke) => {
             const catchRate = getCatchRateByName(poke.name);
@@ -213,7 +215,7 @@ const EventSwarmsTab = () => {
                   )}
                 </div>
                 <div className={styles.catchRate}>
-                  Catch Rate: <b>{catchRate !== null && catchRate !== undefined ? catchRate : "?"}</b>
+                  {t("catchingCalculator.catchRate")} <b>{catchRate !== null && catchRate !== undefined ? catchRate : "?"}</b>
                 </div>
                 <div className={styles.ballInfo}>
                   <div className={styles.best}>

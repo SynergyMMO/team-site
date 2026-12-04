@@ -12,9 +12,11 @@ import { getPlayerRole, getRoleStyle } from '../../config/playerRoles'
 import styles from './PlayerPage.module.css'
 import { getLocalPokemonGif } from '../../utils/pokemon'
 import { getPlayerRanks } from '../../utils/playerStatistics'
+import { useTranslation } from 'react-i18next'
 
 
 export default function PlayerPage() {
+    const { t } = useTranslation()
     // Redirect to correct case-sensitive URL if needed
   const { playerName } = useParams()
   const location = useLocation()
@@ -40,8 +42,8 @@ export default function PlayerPage() {
   }, [])
 
   const breadcrumbs = realKey ? [
-    { name: 'Home', url: '/' },
-    { name: 'Shiny Showcase', url: '/shiny-showcase/' },
+    { name: t('navigation.home'), url: '/' },
+    { name: t('navigation.shinyShowcase'), url: '/shiny-showcase/' },
     { name: realKey, url: `/player/${encodeURIComponent(realKey)}/` }
   ] : null;
 
@@ -88,7 +90,13 @@ export default function PlayerPage() {
   // --- Back button logic ---
   const fromPage = location.state?.from
   const backTo = fromPage === 'shotm' ? '/shotm' : fromPage === 'shiny-war-2025' ? '/shiny-war-2025' : fromPage === 'pokemon' ? -1 : '/shiny-showcase'
-  const backLabel = fromPage === 'shotm' ? '\u2190 Back to SHOTM' : fromPage === 'shiny-war-2025' ? '\u2190 Back to Shiny Wars 2025' : fromPage === 'pokemon' ? '\u2190 Back to Pokémon' : '\u2190 Back to Showcase'
+  const backLabel = fromPage === 'shotm'
+    ? `← ${t('common.back')} to ${t('navigation.shotm')}`
+    : fromPage === 'shiny-war-2025'
+      ? `← ${t('common.back')} to ${t('navigation.officialShinyWars2025')}`
+      : fromPage === 'pokemon'
+        ? `← ${t('common.back')} to ${t('common.pokemon')}`
+        : `← ${t('common.back')} to ${t('navigation.shinyShowcase')}`
 
   // --- Find streamer info ---
     const streamerInfo = useMemo(() => {
@@ -176,12 +184,12 @@ export default function PlayerPage() {
   const parentDomain = typeof window !== 'undefined' ? window.location.hostname : 'synergymmo.com'
 
   // --- Loading / not found ---
-  if (isLoading) return <div className="message">Loading...</div>
+  if (isLoading) return <div className="message">{t('common.loading')}</div>
 
   if (!playerData) {
     return (
       <h2 style={{ color: 'white', textAlign: 'center' }}>
-        Player "{playerName}" not found
+        {t('playerPage.playerNotFound', { name: playerName })}
       </h2>
     )
   }
@@ -194,7 +202,7 @@ export default function PlayerPage() {
     if (isLive) {
       return (
         <div className={styles.twitchSection}>
-          <h2>🔴 Live on Twitch</h2>
+          <h2>🔴 {t('playerPage.liveOnTwitch')}</h2>
 
           <div className={styles.twitchWrapper}>
             <iframe
@@ -213,7 +221,7 @@ export default function PlayerPage() {
     // OFFLINE CARD
     return (
       <div className={styles.streamerSection}>
-        <h2>📺 Streamer</h2>
+        <h2>📺 {t('playerPage.streamer')}</h2>
 
         <a
           href={`https://www.twitch.tv/${streamerInfo.twitch_username.toLowerCase()}`}
@@ -242,7 +250,7 @@ export default function PlayerPage() {
       <BackButton to={backTo} label={backLabel} />
       
       <h1>
-        {safeRealKey}'s Shiny Collection &#10024;
+        {t('playerPage.shinyCollection', { name: safeRealKey })}
         {role && (
           <span
             className={styles.roleBadge}
@@ -255,11 +263,11 @@ export default function PlayerPage() {
           </span>
         )}
       </h1>
-      <p>Total Shinies: {playerData.shiny_count ?? 0}</p>
+      <p>{t('playerPage.totalShinies')} {playerData.shiny_count ?? 0}</p>
 
       {safeFavourites.length > 0 && (
         <div className={styles.favouriteList}>
-          <h2 className={styles.favouritesHeader}>My Favourites</h2>
+          <h2 className={styles.favouritesHeader}>{t('playerPage.myFavourites')}</h2>
           <div className={styles.favouriteGrid}>
             {safeFavourites.map(([id, s]) => (
               <div key={id} className={styles.bigShinyWrapper}>
@@ -280,32 +288,32 @@ export default function PlayerPage() {
 
       {playerRanks && (
         <div className={styles.rankSection}>
-          <h2>📊 Rankings</h2>
+          <h2>📊 {t('playerPage.rankings')}</h2>
 
           <ul>
             {[
-              { key: 'luckiest', label: 'Luckiest' },
-              { key: 'unluckiest', label: 'Unluckiest' },
-              { key: 'mostEncounters', label: 'Most Encounters' },
-              { key: 'highestDryStreak', label: 'Highest Dry Streak' },
-              { key: 'lowestEncounter', label: 'Lowest Encounter Shinies' },
-              { key: 'mostRares', label: 'Most Rare Shinies' },
-              { key: 'mostPhases', label: 'Most Phases' },
-              { key: 'mostInWeek', label: 'Most Shinies in a Week' },
-              { key: 'mostSingleEncounters', label: 'Most Single Encounters' },
-              { key: 'most5xHordes', label: 'Most 5x Hordes' },
-              { key: 'mostFishing', label: 'Most Fishing Shinies' },
-              { key: 'mostFossils', label: 'Most Fossil Shinies' },
-              { key: 'mostSwarm', label: 'Most Swarm Shinies' },
-              { key: 'mostHeadbutt', label: 'Most Headbutt Shinies' },
+              { key: 'luckiest', label: t('playerPage.luckiest') },
+              { key: 'unluckiest', label: t('playerPage.unluckiest') },
+              { key: 'mostEncounters', label: t('playerPage.mostEncounters') },
+              { key: 'highestDryStreak', label: t('playerPage.highestDryStreak') },
+              { key: 'lowestEncounter', label: t('playerPage.lowestEncounterShinies') },
+              { key: 'mostRares', label: t('playerPage.mostRareShinies') },
+              { key: 'mostPhases', label: t('playerPage.mostPhases') },
+              { key: 'mostInWeek', label: t('playerPage.mostShiniesInAWeek') },
+              { key: 'mostSingleEncounters', label: t('playerPage.mostSingleEncounters') },
+              { key: 'most5xHordes', label: t('playerPage.mostFiveXHordes') },
+              { key: 'mostFishing', label: t('playerPage.mostFishingShinies') },
+              { key: 'mostFossils', label: t('playerPage.mostFossilShinies') },
+              { key: 'mostSwarm', label: t('playerPage.mostSwarmShinies') },
+              { key: 'mostHeadbutt', label: t('playerPage.mostHeadbuttShinies') },
               { key: 'mostMysteriousBall', label: 'Most Mysterious Ball Shinies' },
-              { key: 'mostSafariCatches', label: 'Most Safari Catches' },
-              { key: 'mostSafariFlees', label: 'Most Safari Flees' },
-              { key: 'mostBountiesClaimed', label: 'Most Bounties Claimed' },
-              { key: 'contributors', label: 'Contributors' },
-              { key: 'mostTeamDexEntries', label: 'Most Team Dex Entries' },
-              { key: 'newLivingDexEntries', label: 'New Living Dex Entries' },
-              { key: 'highestWildIvShiny', label: 'Highest Wild IV Shiny' },
+              { key: 'mostSafariCatches', label: t('playerPage.mostSafariCatches') },
+              { key: 'mostSafariFlees', label: t('playerPage.mostSafariFlees') },
+              { key: 'mostBountiesClaimed', label: t('playerPage.mostBountiesClaimed') },
+              { key: 'contributors', label: t('playerPage.contributors') },
+              { key: 'mostTeamDexEntries', label: t('playerPage.mostTeamDexEntries') },
+              { key: 'newLivingDexEntries', label: t('playerPage.newLivingDexEntries') },
+              { key: 'highestWildIvShiny', label: t('playerPage.highestWildIvShiny') },
             ].map(({ key, label }) => {
               const rank = playerRanks[key]
               if (!rank) return null

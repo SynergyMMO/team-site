@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './StatisticsSection.module.css'
 import GraphZoomModal from './GraphZoomModal'
 import ZoomableChart from './ZoomableChart'
@@ -7,6 +8,7 @@ import tierPokemonData from '../../data/tier_pokemon.json'
 import { getLocalPokemonGif, onGifError } from '../../utils/pokemon'
 
 export default function StatisticsSection({ playerData, playerName, sectionFlags = {} }) {
+  const { t } = useTranslation()
   const [statsExpanded, setStatsExpanded] = useState(false)
   const [statsClosing, setStatsClosing] = useState(false)
   const [zoomModalOpen, setZoomModalOpen] = useState(false)
@@ -581,8 +583,8 @@ export default function StatisticsSection({ playerData, playerName, sectionFlags
     return (
       <div className={styles.encounterTable}>
         <div className={styles.tableHeader}>
-          <div className={styles.tableHeaderCell}>Pokémon</div>
-          <div className={styles.tableHeaderCell}>Encounters</div>
+          <div className={styles.tableHeaderCell}>{t('common.pokemon')}</div>
+          <div className={styles.tableHeaderCell}>{t('common.encounters')}</div>
         </div>
         {sortedData.map((pokemon, i) => (
           <div key={i} className={styles.tableRow}>
@@ -701,6 +703,7 @@ export default function StatisticsSection({ playerData, playerName, sectionFlags
                 <div className={styles.methodsHeader}>
                   <div className={styles.methodsHeaderCell}>Method</div>
                   <div className={styles.methodsHeaderCell}>Count</div>
+                  <div className={styles.methodsHeaderCell}>{t('common.encounters')}</div>
                   <div className={styles.methodsHeaderCell}>Percentage</div>
                   <div className={styles.methodsHeaderCell}>Total Encounters</div>
                   <div className={styles.methodsHeaderCell}>Avg Encounter/Shiny</div>
