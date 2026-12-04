@@ -1300,6 +1300,7 @@
       "typeMatchTuesdays": "유형 경기 화요일"
     },
     "bonusDaysDescription": "보너스 데이는 UTC-12(가장 빠른 시간대)로 보너스 데이가 될 때 시작하여 UTC+14(최근 시간대)가 지나면 종료되며 모든 시간대에 걸쳐 총 약 36시간 동안 지속됩니다.",
+    "bonusDaysTitle": "보너스 데이",
     "bossLabel": "전설적인 보스",
     "bossPowerDescription": "빛나는 히트작 하나하나가 팀에 힘을 실어줍니다. 막대는 선두 팀에 비해 상대적인 힘을 보여줍니다.",
     "captain": "선장",

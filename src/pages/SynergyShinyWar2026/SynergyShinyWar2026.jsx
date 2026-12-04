@@ -81,7 +81,7 @@ export default function SynergyShinyWar2026() {
 
   // Show test banner for Fishing Friday (this will be removed when event starts)
   useEffect(() => {
-    setCurrentBonusDay({ day: 'Friday', name: 'Fishing Friday' })
+    setCurrentBonusDay({ day: 'Friday', key: 'fishingFriday' })
   }, [])
 
   useDocumentHead({
@@ -256,7 +256,7 @@ export default function SynergyShinyWar2026() {
             </div>
             
             <div className={styles.scoringCategory}>
-              <h3>{t('synergyShinyWar2026.bonusDays')}</h3>
+              <h3>{t('synergyShinyWar2026.bonusDaysTitle')}</h3>
               <p className={styles.bonusDescription}>{t('synergyShinyWar2026.bonusDaysDescription')}</p>
               <div className={styles.bonusDaysList}>
                 <BonusDay 

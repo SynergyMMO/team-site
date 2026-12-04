@@ -1307,6 +1307,7 @@
       "typeMatchTuesdays": "Type Match Tuesdays"
     },
     "bonusDaysDescription": "Bonus days start when it becomes the bonus day in UTC-12 (earliest timezone) and end when it passes in UTC+14 (latest timezone), lasting approximately 36 hours total across all time zones.",
+    "bonusDaysTitle": "Bonus Days",
     "bossLabel": "Legendary boss",
     "bossPowerDescription": "Every shiny hit powers up its team. Bars show power relative to the leading team.",
     "captain": "Captain",

@@ -1300,6 +1300,7 @@
       "typeMatchTuesdays": "Terças de Correspondência de Tipo"
     },
     "bonusDaysDescription": "Os dias de bônus começam quando se torna o dia de bônus em UTC-12 (fuso horário mais antigo) e terminam quando passa em UTC+14 (fuso horário mais recente), durando aproximadamente 36 horas no total em todos os fusos horários.",
+    "bonusDaysTitle": "Dias Bônus",
     "bossLabel": "Chefe lendário",
     "bossPowerDescription": "Cada shiny capturado potencializa sua equipe. As barras mostram o poder em relação à equipe líder.",
     "captain": "Capitão",

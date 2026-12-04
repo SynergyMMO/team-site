@@ -1307,6 +1307,7 @@
       "typeMatchTuesdays": "Type Match les mardis"
     },
     "bonusDaysDescription": "Les jours bonus commencent lorsqu'ils deviennent le jour bonus en UTC-12 (premier fuseau horaire) et se terminent lorsqu'ils passent en UTC+14 (dernier fuseau horaire), d'une durée totale d'environ 36 heures dans tous les fuseaux horaires.",
+    "bonusDaysTitle": "Jours bonus",
     "bossLabel": "Patron légendaire",
     "bossPowerDescription": "Chaque coup brillant dynamise son équipe. Les barres montrent la puissance par rapport à l’équipe leader.",
     "captain": "Capitaine",

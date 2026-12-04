@@ -1307,6 +1307,7 @@
       "typeMatchTuesdays": "周二比赛类型"
     },
     "bonusDaysDescription": "奖励日从成为 UTC-12（最早时区）奖励日时开始，到 UTC+14（最新时区）过去时结束，所有时区总共持续约 36 小时。",
+    "bonusDaysTitle": "奖励日",
     "bossLabel": "传奇老大",
     "bossPowerDescription": "每一次闪亮的打击都会增强其团队的力量。条形显示相对于领先团队的力量。",
     "captain": "队长",

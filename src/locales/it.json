@@ -1300,6 +1300,7 @@
       "typeMatchTuesdays": "Tipo Partita martedì"
     },
     "bonusDaysDescription": "I giorni bonus iniziano quando diventa il giorno bonus in UTC-12 (primo fuso orario) e terminano quando passa in UTC+14 (ultimo fuso orario), per una durata totale di circa 36 ore in tutti i fusi orari.",
+    "bonusDaysTitle": "Giorni bonus",
     "bossLabel": "Capo leggendario",
     "bossPowerDescription": "Ogni colpo brillante potenzia la sua squadra. Le barre mostrano il potere rispetto alla squadra in testa.",
     "captain": "Capitano",
