@@ -547,6 +547,7 @@
     </div>
   </div>
 
+  <script src="/editor-security.js"></script>
   <script>
     let currentPath = [];
     let pendingDelete = null;
@@ -562,6 +563,14 @@
       if (data) options.body = JSON.stringify(data);
 
       try {
+        if (method !== 'GET') {
+          try {
+            options.headers['X-Editor-Token'] = await getEditorToken();
+          } catch (error) {
+            showError(error.message);
+            throw error;
+          }
+        }
         const response = await fetch(url, options);
         if (!response.ok) {
           const error = await response.json();

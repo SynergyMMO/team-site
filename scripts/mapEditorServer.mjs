@@ -5,6 +5,7 @@ import fs from 'fs'
 import path from 'path'
 import open from 'open'
 import { fileURLToPath } from 'url'
+import { protectEditor } from './editorSecurity.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.join(__dirname, '..')
@@ -16,8 +17,12 @@ const PORT = Number(process.env.MAP_EDITOR_PORT || 5176)
 const MAX_PORT_ATTEMPTS = 20
 const regionIds = ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova']
 
+protectEditor(app)
 app.use(express.json({ limit: '50mb' }))
 app.use('/images', express.static(path.join(repoRoot, 'public', 'images')))
+app.get('/editor-security.js', (req, res) => {
+  res.sendFile(path.join(publicDir, 'editor-security.js'))
+})
 
 function regionPath(regionId) {
   if (!regionIds.includes(regionId)) throw new Error(`Unknown region: ${regionId}`)
@@ -375,8 +380,8 @@ app.delete('/api/regions/:regionId/:collection/:itemId', (req, res) => {
 })
 
 function startServer(port, attemptsLeft = MAX_PORT_ATTEMPTS) {
-  const server = app.listen(port, () => {
-    const url = `http://localhost:${port}/mapeditor`
+  const server = app.listen(port, '127.0.0.1', () => {
+    const url = `http://127.0.0.1:${port}/mapeditor`
     console.log(`\nMap Editor UI running at ${url}`)
     console.log(`Editing: ${regionMapsDir}\n`)
     open(url).catch(() => {

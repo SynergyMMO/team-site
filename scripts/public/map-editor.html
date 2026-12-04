@@ -281,6 +281,7 @@
       </div>
     </section>
   </main>
+  <script src="/editor-security.js"></script>
   <script>
     const state = {
       regions: [],
@@ -331,9 +332,13 @@
     }
 
     async function api(url, options = {}) {
+      const headers = { 'Content-Type': 'application/json', ...options.headers }
+      if (options.method && options.method !== 'GET') {
+        headers['X-Editor-Token'] = await getEditorToken()
+      }
       const response = await fetch(url, {
-        headers: { 'Content-Type': 'application/json' },
         ...options,
+        headers,
       })
       const data = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(data.error || response.statusText)

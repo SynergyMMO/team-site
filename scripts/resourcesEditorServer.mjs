@@ -5,6 +5,7 @@ import open from 'open';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { protectEditor } from './editorSecurity.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const resourcesPath = path.join(__dirname, '../src/data/resources.json');
@@ -12,6 +13,7 @@ const app = express();
 const PORT = 5174;
 
 // Middleware
+protectEditor(app);
 app.use(express.json({ limit: '50mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -599,8 +601,8 @@ app.post('/api/categories/:category/subcategories/:subcategory/nests/:nest/items
 });
 
 // Start server
-app.listen(PORT, () => {
-  const url = `http://localhost:${PORT}`;
+app.listen(PORT, '127.0.0.1', () => {
+  const url = `http://127.0.0.1:${PORT}`;
   console.log(`\n🚀 Resources Editor UI running at ${url}`);
   console.log(`📝 Editing: ${resourcesPath}\n`);
   
