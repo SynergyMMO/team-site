@@ -14,6 +14,96 @@ function FlagIcon({ language }) {
     )
   }
 
+  if (language === 'es') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="60" height="40" fill="#C60B1E" />
+        <rect y="10" width="60" height="20" fill="#FFC400" />
+        <rect width="60" height="40" fill="none" stroke="#C60B1E" strokeWidth="1" />
+      </svg>
+    )
+  }
+
+  if (language === 'de') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="60" height="13.33" fill="#000" />
+        <rect y="13.33" width="60" height="13.33" fill="#D00" />
+        <rect y="26.66" width="60" height="13.34" fill="#FFCE00" />
+      </svg>
+    )
+  }
+
+  if (language === 'fr') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="20" height="40" fill="#002395" />
+        <rect x="20" width="20" height="40" fill="#fff" />
+        <rect x="40" width="20" height="40" fill="#ED2939" />
+      </svg>
+    )
+  }
+
+  if (language === 'ja') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="60" height="40" fill="#fff" stroke="#999" strokeWidth="1" />
+        <circle cx="30" cy="20" r="12" fill="#BC002D" />
+      </svg>
+    )
+  }
+
+  if (language === 'zh-Hans') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="60" height="40" fill="#DE2910" />
+        <polygon points="30,10 35,25 50,25 38,34 43,49 30,40 17,49 22,34 10,25 25,25" fill="#FFDE00" />
+      </svg>
+    )
+  }
+
+  if (language === 'hi') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="60" height="13.33" fill="#FF9933" />
+        <rect y="13.33" width="60" height="13.33" fill="#FFFFFF" />
+        <rect y="26.66" width="60" height="13.34" fill="#138808" />
+        <circle cx="30" cy="20" r="4" fill="#000080" />
+      </svg>
+    )
+  }
+
+  if (language === 'it') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="20" height="40" fill="#009246" />
+        <rect x="20" width="20" height="40" fill="#FFFFFF" />
+        <rect x="40" width="20" height="40" fill="#CE2B37" />
+      </svg>
+    )
+  }
+
+  if (language === 'ko') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="60" height="40" fill="#C60C30" />
+        <circle cx="30" cy="20" r="10" fill="#003478" />
+        <circle cx="30" cy="20" r="6" fill="#C60C30" />
+        <line x1="30" y1="20" x2="30" y2="10" stroke="#003478" strokeWidth="1.5" />
+      </svg>
+    )
+  }
+
+  if (language === 'ar') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="60" height="40" fill="#CE1126" />
+        <rect y="10" width="60" height="20" fill="#007A5E" />
+        <polygon points="15,20 20,15 25,20 20,25" fill="#FFFFFF" />
+      </svg>
+    )
+  }
+
   return (
     <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
       <rect width="60" height="40" fill="#012169" />
@@ -27,11 +117,21 @@ function FlagIcon({ language }) {
 
 export default function LanguageSwitcher({ mobile = false, variant = 'default' }) {
   const { t, i18n } = useTranslation()
-  const language = i18n.resolvedLanguage?.startsWith('pt') ? 'pt' : 'en'
+  const resolvedLang = i18n.resolvedLanguage || 'en'
+  const language = resolvedLang === 'zh-Hans' ? 'zh-Hans' : resolvedLang?.startsWith('pt') ? 'pt' : resolvedLang?.startsWith('es') ? 'es' : resolvedLang?.startsWith('de') ? 'de' : resolvedLang?.startsWith('fr') ? 'fr' : resolvedLang?.startsWith('ja') ? 'ja' : resolvedLang?.startsWith('hi') ? 'hi' : resolvedLang?.startsWith('it') ? 'it' : resolvedLang?.startsWith('ko') ? 'ko' : resolvedLang?.startsWith('ar') ? 'ar' : resolvedLang?.startsWith('zh') ? 'zh-Hans' : 'en'
   const [isOpen, setIsOpen] = useState(false)
   const languages = [
     { code: 'en', label: 'English' },
+    { code: 'de', label: 'Deutsch' },
+    { code: 'es', label: 'Español' },
+    { code: 'fr', label: 'Français' },
+    { code: 'ja', label: '日本語' },
     { code: 'pt', label: 'Português (Brasil)' },
+    { code: 'zh-Hans', label: '中文 (简体)' },
+    { code: 'hi', label: 'हिन्दी' },
+    { code: 'it', label: 'Italiano' },
+    { code: 'ko', label: '한국어' },
+    { code: 'ar', label: 'العربية' },
   ]
   const currentLanguage = languages.find(option => option.code === language) || languages[0]
   const switcherRef = useRef(null)

@@ -1614,7 +1614,7 @@
             }
         ]
     },
-    "compound-eyes": {
+    "compoundeyes": {
         "id": 14,
         "name": "compound-eyes",
         "effect": "Increases moves' accuracy to 1.3×.",

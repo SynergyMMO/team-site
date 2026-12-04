@@ -1,5 +1,6 @@
 import { useRef, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { getTranslatedPokemonName } from '../../utils/translateData'
 import styles from './InfoBox.module.css'
 
 const TRAIT_CHECKS = [
@@ -137,8 +138,13 @@ export default function InfoBox({
   showOnMobile = false,
   hunterOfTheMonthContribution = false,
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const boxRef = useRef(null)
+
+  const translatedPokemonName = useMemo(() => {
+    if (!shiny?.Pokemon) return ''
+    return getTranslatedPokemonName(shiny.Pokemon, i18n.language)
+  }, [shiny?.Pokemon, i18n.language])
 
   useEffect(() => {
     const box = boxRef.current
@@ -248,7 +254,7 @@ export default function InfoBox({
       ref={boxRef}
       data-show-mobile={showOnMobile}
     >
-      <strong>{customText || shiny.Pokemon}</strong>
+      <strong>{customText || translatedPokemonName}</strong>
       {hunterOfTheMonthContribution && (
         <div className={styles.hunterOfTheMonthContribution}>
           {t('shinyShowcase.contributedToHunterOfTheMonth')}

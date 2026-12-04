@@ -8,6 +8,7 @@ import { usePokemonOrder } from '../../hooks/usePokemonOrder'
 import { usePokemonSprites } from '../../hooks/usePokemonSprites'
 import { usePokemonForms } from '../../hooks/usePokemonForms'
 import { getLocalPokemonGif } from '../../utils/pokemon'
+import { getTranslatedAbility, getTranslatedPokemonName } from '../../utils/translateData'
 import BackButton from '../../components/BackButton/BackButton'
 import SearchBar from '../../components/SearchBar/SearchBar'
 import styles from './PokemonDetail.module.css'
@@ -302,6 +303,14 @@ function getAbilityInfo(abilityName) {
   if (!abilityName) return null
   const slugName = abilityName.toLowerCase().replace(/\s+/g, '-')
   return abilitiesData[slugName] || null
+}
+
+/**
+ * Get translated ability info with current language
+ */
+function getTranslatedAbilityInfo(abilityName, language) {
+  if (!abilityName) return null
+  return getTranslatedAbility(abilityName, language)
 }
 
 /**
@@ -712,7 +721,7 @@ function calculateBestCatchMethod(catchRate) {
 }
 
 export default function PokemonDetail() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { pokemonName } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
@@ -782,7 +791,11 @@ export default function PokemonDetail() {
     return t(`types.${lowerType}`, type.charAt(0).toUpperCase() + type.slice(1))
   }
 
-  // Calculate branch count from evolution chain (only for branching Pokemon)
+  // Get translated Pokémon name based on current language
+  const translatedPokemonName = useMemo(() => {
+    if (!pokemon) return ''
+    return getTranslatedPokemonName(pokemon.name, i18n.language)
+  }, [pokemon, i18n.language])
   useEffect(() => {
     if (!hasBranchingEvolutions(pokemon?.name)) {
       setBranchCount(0)
@@ -1020,7 +1033,7 @@ export default function PokemonDetail() {
   const breadcrumbs = pokemon ? [
     { name: 'Home', url: '/' },
     { name: 'PokeMMO Pokédex', url: '/pokedex' },
-    { name: capitalize(pokemon.displayName), url: `/pokemon/${pokemonName?.toLowerCase()}/` }
+    { name: capitalize(translatedPokemonName), url: `/pokemon/${pokemonName?.toLowerCase()}/` }
   ] : [
     { name: 'Home', url: '/' },
     { name: 'PokeMMO Pokédex', url: '/pokedex' }
@@ -1028,7 +1041,7 @@ export default function PokemonDetail() {
 
   useDocumentHead({
     title: pokemon
-      ? `${capitalize(pokemon.displayName)} PokeMMO Hunting Guide | Encounter Locations & Tier`
+      ? `${capitalize(translatedPokemonName)} PokeMMO Hunting Guide | Encounter Locations & Tier`
       : "Pokémon Details | PokeMMO Shiny Dex",
 
     description: buildDescription(pokemon),
@@ -1043,7 +1056,7 @@ export default function PokemonDetail() {
     twitterCard: "summary_large_image",
 
     twitterTitle: pokemon
-      ? `${capitalize(pokemon.displayName)} PokeMMO Shiny Hunt | Tier & Locations`
+      ? `${capitalize(translatedPokemonName)} PokeMMO Shiny Hunt | Tier & Locations`
       : "Pokémon Details | PokeMMO Shiny Dex",
 
     twitterDescription: buildDescription(pokemon),
@@ -1129,7 +1142,7 @@ export default function PokemonDetail() {
   const prevPokemon = getPreviousPokemon(pokemonName)
   const currentSprite = (filteredSprites.length > 0 && filteredSprites[validSpriteIndex])
     ? filteredSprites[validSpriteIndex]
-    : { url: pokemon.sprite, label: pokemon.displayName, type: 'png', backUrl: pokemon.sprite }
+    : { url: pokemon.sprite, label: translatedPokemonName, type: 'png', backUrl: pokemon.sprite }
   const currentSpriteUrl = showBack ? (currentSprite?.backUrl || currentSprite?.url) : currentSprite?.url
   const isSpriteLoaded = loadedSpriteUrl === currentSpriteUrl
   const genderDistribution = getGenderDistribution(pokemon.genderRate, pokemon.eggGroups)
@@ -1194,7 +1207,7 @@ export default function PokemonDetail() {
           ❮
         </button>
         <div className={styles.titleContainer}>
-          <h1 className={styles.title}>{pokemon.displayName}</h1>
+          <h1 className={styles.title}>{translatedPokemonName}</h1>
           <span className={styles.pokemonId}>#{String(pokemon.id).padStart(3, '0')}</span>
           {(pokemon.isLegendary || pokemon.isMythical) && !pokemon.obtainable && (
             <div className={styles.unobtainableLabel}>{t('pokemonDetail.unobtainable')}</div>
@@ -1227,7 +1240,7 @@ export default function PokemonDetail() {
                   <img
                     key={currentSpriteUrl}
                     src={currentSpriteUrl}
-                    alt={`${pokemon.displayName} - ${currentSprite.label}`}
+                    alt={`${translatedPokemonName} - ${currentSprite.label}`}
                     className={`${styles.pokemonImage} ${isSpriteLoaded ? styles.pokemonImageLoaded : styles.pokemonImageLoading}`}
                     onLoad={() => setLoadedSpriteUrl(currentSpriteUrl)}
                     loading="lazy"
@@ -1239,7 +1252,7 @@ export default function PokemonDetail() {
                   <img
                     key={currentSpriteUrl}
                     src={pokemon.sprite}
-                    alt={pokemon.displayName}
+                    alt={translatedPokemonName}
                     className={`${styles.pokemonImage} ${isSpriteLoaded ? styles.pokemonImageLoaded : styles.pokemonImageLoading}`}
                     onLoad={() => setLoadedSpriteUrl(currentSpriteUrl)}
                     loading="lazy"
@@ -1251,7 +1264,7 @@ export default function PokemonDetail() {
                   onClick={playCry}
                   className={styles.volumeButton}
                   title="Play Pokémon cry"
-                  aria-label={`Play ${pokemon.displayName} cry`}
+                  aria-label={`Play ${translatedPokemonName} cry`}
                 >
                   🔊
                 </button>
@@ -1484,9 +1497,9 @@ export default function PokemonDetail() {
             <ul className={styles.abilityList}>
               {pokemon.abilities.normal.map((ability, index) => {
                 const abilityName = ability || ''
-                const abilityInfo = getAbilityInfo(abilityName)
+                const abilityInfo = getTranslatedAbilityInfo(abilityName, i18n.language)
 
-                const displayName = abilityName
+                const displayName = abilityInfo?.name || abilityName
                   .replace(/-/g, ' ')
                   .replace(/\b\w/g, char => char.toUpperCase())
 
@@ -1519,9 +1532,9 @@ export default function PokemonDetail() {
             <ul className={styles.abilityList}>
               {pokemon.abilities.hidden.map((ability, index) => {
                 const abilityName = ability || ''
-                const abilityInfo = getAbilityInfo(abilityName)
+                const abilityInfo = getTranslatedAbilityInfo(abilityName, i18n.language)
 
-                const displayName = abilityName
+                const displayName = abilityInfo?.name || abilityName
                   .replace(/-/g, ' ')
                   .replace(/\b\w/g, char => char.toUpperCase())
 

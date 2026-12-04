@@ -14,6 +14,7 @@ import {
   getAlteringCaveMoveWarning,
 } from '../../utils/alteringCave'
 import { normalizePokemonName, onGifError, getBasePokemonName } from '../../utils/pokemon'
+import { getTranslatedPokemonName } from '../../utils/translateData'
 import {
   formatDangerousPokemonWarningTitle,
   getDangerousPokemonWarnings,
@@ -80,7 +81,7 @@ function PokemonIndex() {
 }
 
 export default function Pokedex() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [renderClientPokemonIndex] = useState(() =>
     typeof document === 'undefined' || !document.querySelector('[data-prerender-pokemon-index]')
   )
@@ -897,27 +898,27 @@ const rarityOptions = useMemo(() => {
       if (synergyDataToggle) {
         infoLines.push(`Owned by: ${formattedOwners.length ? formattedOwners.join(', ') : 'No one yet'}`)
       } else {
-        const displayName = target.alt.charAt(0).toUpperCase() + target.alt.slice(1)
+        const displayName = getTranslatedPokemonName(target.alt, i18n.language)
         const pokemonInfo = [displayName]
         if (pokemonDetails.shiny_tier !== undefined && pokemonDetails.shiny_tier !== null) {
-          pokemonInfo.push(`Shiny Tier: Tier ${pokemonDetails.shiny_tier}`)
+          pokemonInfo.push(`${t('pokemonDetail.pokedexCardShinyTier')}: Tier ${pokemonDetails.shiny_tier}`)
         }
         if (Array.isArray(pokemonDetails.egg_groups) && pokemonDetails.egg_groups.length) {
-          pokemonInfo.push(`Egg Groups: ${pokemonDetails.egg_groups.join(', ')}`)
+          pokemonInfo.push(`${t('pokemonDetail.pokedexCardEggGroups')}: ${pokemonDetails.egg_groups.join(', ')}`)
         }
         if (Array.isArray(pokemonDetails.types) && pokemonDetails.types.length) {
-          pokemonInfo.push(`Types: ${pokemonDetails.types.map(formatTypeName).join(', ')}`)
+          pokemonInfo.push(`${t('pokemonDetail.pokedexCardTypes')}: ${pokemonDetails.types.map(formatTypeName).join(', ')}`)
         }
         if (pokemonDetails.capture_rate !== undefined && pokemonDetails.capture_rate !== null) {
-          pokemonInfo.push(`Catch Rate: ${pokemonDetails.capture_rate}`)
+          pokemonInfo.push(`${t('pokemonDetail.pokedexCardCatchRate')}: ${pokemonDetails.capture_rate}`)
         }
-        if (pokemonDetails.alpha) pokemonInfo.push(`Alpha: ${pokemonDetails.alpha === 'yes' ? 'Yes' : 'No'}`)
+        if (pokemonDetails.alpha) pokemonInfo.push(`${t('pokemonDetail.pokedexCardAlpha')}: ${pokemonDetails.alpha === 'yes' ? t('app.yes') : t('app.no')}`)
         infoLines.push(pokemonInfo.join('\n'))
       }
-      infoLines.push('Click for more info!')
+      infoLines.push(t('pokedex.detailsInstruction'))
 
       showInfoBoxForTarget(target, infoLines.join('\n\n'))
-    }, [ownerMap, showInfoBoxForTarget, synergyDataToggle])
+    }, [ownerMap, showInfoBoxForTarget, synergyDataToggle, i18n.language, t])
 
 
 
