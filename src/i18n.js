@@ -12,6 +12,7 @@ import hi from './locales/hi.json'
 import it from './locales/it.json'
 import ko from './locales/ko.json'
 import ar from './locales/ar.json'
+import no from './locales/no.json'
 
 i18n
   .use(LanguageDetector)
@@ -29,9 +30,10 @@ i18n
       it: { translation: it },
       ko: { translation: ko },
       ar: { translation: ar },
+      no: { translation: no },
     },
     fallbackLng: 'en',
-    supportedLngs: ['en', 'de', 'es', 'fr', 'ja', 'pt', 'zh-Hans', 'hi', 'it', 'ko', 'ar'],
+    supportedLngs: ['en', 'de', 'es', 'fr', 'ja', 'pt', 'zh-Hans', 'hi', 'it', 'ko', 'ar', 'no'],
     detection: {
       order: ['localStorage'],
       lookupLocalStorage: 'team-site-language',
@@ -76,6 +78,8 @@ if (typeof document !== 'undefined') {
       langCode = 'ko'
     } else if (language.toLowerCase().startsWith('ar')) {
       langCode = 'ar'
+    } else if (language.toLowerCase().startsWith('no')) {
+      langCode = 'no'
     }
     document.documentElement.lang = langCode
   }

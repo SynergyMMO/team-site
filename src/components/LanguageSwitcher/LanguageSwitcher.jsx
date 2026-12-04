@@ -119,6 +119,17 @@ function FlagIcon({ language }) {
     )
   }
 
+  if (language === 'no') {
+    return (
+      <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        <rect width="60" height="40" fill="#BA0C2F" />
+        <rect x="24" width="12" height="40" fill="#002868" />
+        <rect y="16" width="60" height="8" fill="#002868" />
+        <rect x="26" y="18" width="8" height="4" fill="#BA0C2F" />
+      </svg>
+    )
+  }
+
   return (
     <svg className={styles.languageFlag} viewBox="0 0 60 40" aria-hidden="true" focusable="false">
       <rect width="60" height="40" fill="#012169" />
@@ -133,7 +144,7 @@ function FlagIcon({ language }) {
 export default function LanguageSwitcher({ mobile = false, variant = 'default' }) {
   const { t, i18n } = useTranslation()
   const resolvedLang = i18n.resolvedLanguage || 'en'
-  const language = resolvedLang === 'zh-Hans' ? 'zh-Hans' : resolvedLang?.startsWith('pt') ? 'pt' : resolvedLang?.startsWith('es') ? 'es' : resolvedLang?.startsWith('de') ? 'de' : resolvedLang?.startsWith('fr') ? 'fr' : resolvedLang?.startsWith('ja') ? 'ja' : resolvedLang?.startsWith('hi') ? 'hi' : resolvedLang?.startsWith('it') ? 'it' : resolvedLang?.startsWith('ko') ? 'ko' : resolvedLang?.startsWith('ar') ? 'ar' : resolvedLang?.startsWith('zh') ? 'zh-Hans' : 'en'
+  const language = resolvedLang === 'zh-Hans' ? 'zh-Hans' : resolvedLang?.startsWith('pt') ? 'pt' : resolvedLang?.startsWith('es') ? 'es' : resolvedLang?.startsWith('de') ? 'de' : resolvedLang?.startsWith('fr') ? 'fr' : resolvedLang?.startsWith('ja') ? 'ja' : resolvedLang?.startsWith('hi') ? 'hi' : resolvedLang?.startsWith('it') ? 'it' : resolvedLang?.startsWith('ko') ? 'ko' : resolvedLang?.startsWith('ar') ? 'ar' : resolvedLang?.startsWith('no') ? 'no' : resolvedLang?.startsWith('zh') ? 'zh-Hans' : 'en'
   const [isOpen, setIsOpen] = useState(false)
   const languages = [
     { code: 'en', label: 'English' },
@@ -147,6 +158,7 @@ export default function LanguageSwitcher({ mobile = false, variant = 'default' }
     { code: 'it', label: 'Italiano' },
     { code: 'ko', label: '한국어' },
     { code: 'ar', label: 'العربية' },
+    { code: 'no', label: 'Norsk' },
   ]
   const currentLanguage = languages.find(option => option.code === language) || languages[0]
   const switcherRef = useRef(null)
