@@ -21,6 +21,8 @@
   "scripts": {
     "dev": "vite",
     "build": "node src/utils/sitemap-builder.js && vite build && node scripts/prerender.mjs",
+    "update:cosmetic-data": "node scripts/updateCosmeticData.mjs",
+    "test:cosmetic-id": "node scripts/testCosmeticId.mjs",
     "preview": "vite preview",
     "sitemap": "node src/utils/sitemap-builder.js",
     "MergeData": "node scripts/mergeShinyData.js",

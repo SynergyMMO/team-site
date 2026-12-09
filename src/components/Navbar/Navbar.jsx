@@ -43,6 +43,7 @@ const NAV_ITEMS = [
       { to: '/sprite-recolour/', labelKey: 'navigation.spriteRecolour' },
       { to: '/particle-viewer/', labelKey: 'navigation.particleViewer' },
       { to: '/costume-viewer/', labelKey: 'navigation.costumeViewer' },
+      { to: '/cosmetic-viewer/', labelKey: 'navigation.cosmeticViewer' },
     ]
   },
   { to: '/themes/', labelKey: 'navigation.themes' },
