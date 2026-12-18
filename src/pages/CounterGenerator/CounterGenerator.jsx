@@ -160,10 +160,9 @@ export default function CounterGenerator() {
         return r.text()
       })
 
-      const [counterThemeBottom, infoXML] = await Promise.all([
-        fetchXml('/xml/counterThemeBottom.xml'),
-        fetchXml('/xml/info.xml'),
-      ])
+      // Interface Revision 12 moved the encounter HUD to hud-encounter-panel.
+      // The animated artwork is now applied to the full panel through fillImage.
+      const infoXML = await fetchXml('/xml/info.xml')
 
       const zip = new JSZip()
       const base = 'data'
@@ -208,7 +207,24 @@ export default function CounterGenerator() {
       })
 
       xml += `        </animation>\n    </images>\n\n`
-      xml += counterThemeBottom
+      // PokeMMO Interface Revision 12 HUD overrides.
+      // Keep the encounter-counter theme above for the expanded counter,
+      // and apply the animated artwork to the full HUD panel via fillImage.
+      xml += `
+  <theme name="hud-encounter" ref="-defaults" allowWildcard="true">
+    <param name="background"><image>none</image></param>
+  </theme>
+
+  <theme name="hud-encounter-panel" ref="base-panel">
+    <param name="shadowImage"><image>none</image></param>
+    <param name="fillImage"><image>encounter_counter_anim</image></param>
+    <param name="edgeImage"><image>none</image></param>
+    <param name="overlay"><image>none</image></param>
+    <param name="awakeOpacity"><float>1.0</float></param>
+    <param name="restOpacity"><float>1.0</float></param>
+  </theme>
+</themes>
+`
 
       zip.file(`${base}/custom-counter.xml`, xml)
 
