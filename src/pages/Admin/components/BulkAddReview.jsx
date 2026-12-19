@@ -22,6 +22,7 @@ const FLAG_FIELDS = [
   { key: 'Pkid', label: 'Pkid' },
   { key: 'Legendary', label: 'Legendary' },
   { key: 'Costumed', label: 'Costumed Mons' },
+  { key: '2026 Team War', label: '2026 Team War' },
 ]
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December']
 
@@ -39,6 +40,7 @@ export default function BulkAddReview({ entries, playerNames, allPokemonNames, o
   // entries: [{ player, Pokemon, ...flags }]
   const [pending, setPending] = useState(entries)
   const [useCurrentMonth, setUseCurrentMonth] = useState(false)
+  const [addAllToShinyWar, setAddAllToShinyWar] = useState(false)
 
   function handleFieldChange(idx, field, value) {
     const updated = pending.map((entry, i) => {
@@ -94,6 +96,7 @@ export default function BulkAddReview({ entries, playerNames, allPokemonNames, o
       .filter(e => e.player && e.Pokemon)
       .map(entry => ({
         ...entry,
+        '2026 Team War': addAllToShinyWar ? 'Yes' : (entry['2026 Team War'] || 'No'),
         Reaction: entry['Reaction Link']?.trim() ? 'Yes' : 'No',
         Month: entry.Month || null,
         Year: entry.Year || null,
@@ -117,7 +120,16 @@ export default function BulkAddReview({ entries, playerNames, allPokemonNames, o
             />
             Current Month
           </label>
+          <label className={styles.bulkCurrentMonth}>
+            <input
+              type="checkbox"
+              checked={addAllToShinyWar}
+              onChange={e => setAddAllToShinyWar(e.target.checked)}
+            />
+            Add all to Shiny War?
+          </label>
         </div>
+        <p className={styles.fieldHint}>Only players on a 2026 Team War roster will appear on the war page.</p>
         <div className={styles.bulkApplyAll}>
           <div className={styles.bulkReviewField}>
             <label htmlFor="bulk-all-month">Month (all entries)</label>
@@ -200,7 +212,8 @@ export default function BulkAddReview({ entries, playerNames, allPokemonNames, o
                   <label key={f.key} className={styles.shinyFlag}>
                     <input
                       type="checkbox"
-                      checked={entry[f.key] === 'Yes'}
+                      checked={(f.key === '2026 Team War' && addAllToShinyWar) || entry[f.key] === 'Yes'}
+                      disabled={f.key === '2026 Team War' && addAllToShinyWar}
                       onChange={e => handleFlagChange(idx, f.key, e.target.checked)}
                     />
                     {f.label}

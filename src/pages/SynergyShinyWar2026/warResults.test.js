@@ -66,6 +66,30 @@ test('returns zero scores for empty rosters and invalid or missing dates', () =>
   assert.deepEqual(result.teams.map(team => team.points), [0, 0])
 })
 
+test('scores explicitly marked roster catches regardless of date, but not unmarked catches', () => {
+  const database = {
+    ' Captain ': { shinies: {
+      marked: { Pokemon: 'Eevee', '2026 Team War': 'Yes' },
+      markedInRange: { Pokemon: 'Pikachu', date_caught: '2027-01-01T00:00:00Z', '2026 Team War': 'Yes' },
+      excluded: { Pokemon: 'Eevee', date_caught: '2027-01-01T00:00:00Z', '2026 Team War': 'No' },
+    } },
+    hunter: { shinies: {
+      marked: { Pokemon: 'Pikachu', date_caught: 'invalid', '2026 Team War': 'Yes' },
+    } },
+    Outsider: { shinies: {
+      marked: { Pokemon: 'Eevee', '2026 Team War': 'Yes' },
+    } },
+  }
+  const result = buildWarResults(database, teams, tierPoints, tierLookup)
+  assert.deepEqual(result.hits.map(hit => [hit.player, hit.pokemon, hit.points]), [
+    [' Captain ', 'Eevee', 45],
+    [' Captain ', 'Pikachu', 10],
+    ['hunter', 'Pikachu', 10],
+  ])
+  assert.equal(result.teams[0].points, 65)
+  assert.equal(result.teams[0].roster[0].points, 55)
+})
+
 test('includes removable example hits in sorted hits, captain totals, and team scores', () => {
   const examples = [
     { team: 'cobalion', player: 'CAPTAIN', pokemon: 'Cobalion', points: 50 },
@@ -116,5 +140,101 @@ test('Legendary takes precedence over other replacement scores like Alpha', () =
   assert.deepEqual(result.hits.map(hit => [hit.pokemon, hit.points]), [
     ['Zapdos', 250],
     ['Pikachu', 100],
+  ])
+})
+
+test('uses event-specific Tier 3 points and awards configured PokeDex entries', () => {
+  const database = {
+    Captain: { shinies: {
+      tier3: { Pokemon: 'Pikachu', date_caught: '2027-01-01T00:00:00Z' },
+      dexEntry: { Pokemon: 'Eevee', date_caught: '2027-01-01T00:00:00Z' },
+      unlisted: { Pokemon: 'Pikachu', date_caught: '2027-01-01T00:00:00Z' },
+    } },
+  }
+  const result = buildWarResults(database, teams, { ...tierPoints, 'Tier 3': 30 }, {
+    pikachu: 'Tier 3',
+    eevee: 'Tier 1',
+  }, [], ['EEVEE'])
+
+  assert.deepEqual(result.hits.map(hit => [hit.pokemon, hit.points]), [
+    ['Eevee', 55],
+    ['Pikachu', 25],
+    ['Pikachu', 25],
+  ])
+})
+
+test('Mystery Ball shinies are worth exactly 3 points regardless of other bonuses', () => {
+  const result = buildWarResults({
+    Captain: { shinies: {
+      mysteryBall: {
+        Pokemon: 'Eevee',
+        date_caught: '2027-01-01T00:00:00Z',
+        MysteriousBall: 'Yes',
+        Legendary: 'Yes',
+        Alpha: 'Yes',
+      },
+      soldMysteryBall: {
+        Pokemon: 'Eevee',
+        date_caught: '2027-01-01T00:00:00Z',
+        MysteriousBall: 'Yes',
+        Sold: 'Yes',
+      },
+    } },
+  }, teams, tierPoints, tierLookup, [], ['Eevee'])
+
+  assert.deepEqual(result.hits.map(hit => [hit.pokemon, hit.points]), [
+    ['Eevee', 3],
+    ['Eevee', 0],
+  ])
+})
+
+test('Egg shinies use a 30-point base or higher tier points like Costumed shinies', () => {
+  const result = buildWarResults({
+    Captain: { shinies: {
+      belowBase: {
+        Pokemon: 'Pikachu',
+        date_caught: '2027-01-01T00:00:00Z',
+        Egg: 'Yes',
+        Safari: 'Yes',
+      },
+      aboveBase: {
+        Pokemon: 'Eevee',
+        date_caught: '2027-01-01T00:00:00Z',
+        Egg: 'Yes',
+      },
+    } },
+  }, teams, { ...tierPoints, 'Tier 3': 30 }, {
+    pikachu: 'Tier 3',
+    eevee: 'Tier 1',
+  })
+
+  assert.deepEqual(result.hits.map(hit => [hit.pokemon, hit.points]), [
+    ['Eevee', 45],
+    ['Pikachu', 30],
+  ])
+})
+
+test('Costumed shinies use a 50-point base or higher tier points', () => {
+  const result = buildWarResults({
+    Captain: { shinies: {
+      belowBase: {
+        Pokemon: 'Pikachu',
+        date_caught: '2027-01-01T00:00:00Z',
+        Costumed: 'Yes',
+      },
+      aboveBase: {
+        Pokemon: 'Eevee',
+        date_caught: '2027-01-01T00:00:00Z',
+        Costumed: 'Yes',
+      },
+    } },
+  }, teams, { ...tierPoints, 'Tier 0': 60 }, {
+    pikachu: 'Tier 5',
+    eevee: 'Tier 0',
+  })
+
+  assert.deepEqual(result.hits.map(hit => [hit.pokemon, hit.points]), [
+    ['Eevee', 60],
+    ['Pikachu', 50],
   ])
 })

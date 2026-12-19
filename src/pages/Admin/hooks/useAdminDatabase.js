@@ -1,4 +1,5 @@
  import { useState, useCallback, useRef, useMemo } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { API } from '../../../api/endpoints';
 import generationData from '../../../data/generation.json';
 import oswCaughtData from '../../../data/osw-caught.json';
@@ -152,6 +153,7 @@ function findCanonicalOswPlayerName(teamData, playerName) {
 
 // ---------------- HOOK ----------------
 export default function useAdminDB(auth) {
+  const queryClient = useQueryClient();
   // --- Database / Streamers / Events / Log / Bounties ---
   const [database, setDatabase] = useState({});
   const [streamersDB, setStreamersDB] = useState({});
@@ -180,8 +182,13 @@ export default function useAdminDB(auth) {
     });
     if (!res.ok) throw new Error(`POST ${endpoint} failed: ${res.status}`);
     const text = await res.text();
-    try { return JSON.parse(text); } catch { return text; }
-  }, []);
+    let result;
+    try { result = JSON.parse(text); } catch { return text; }
+    if (endpoint === API.updateDatabase && result?.success) {
+      await queryClient.invalidateQueries({ queryKey: ['database'] });
+    }
+    return result;
+  }, [queryClient]);
 
   
   const snapshotRef = useRef(null);

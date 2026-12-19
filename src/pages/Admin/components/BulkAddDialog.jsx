@@ -114,6 +114,7 @@ export function parseBulkAddText(text, pokemonNames = []) {
         Reaction: 'No',
         Legendary: hasFlag('legendary') ? 'Yes' : 'No',
         Costumed: hasFlag('costumed') ? 'Yes' : 'No',
+        '2026 Team War': 'No',
         'Reaction Link': '',
         Month: null,
         Year: null,

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import useEnterToSubmit from './useEnterToSubmit'
 import Autocomplete from './Autocomplete'
 import pokemonData from '../../../data/pokemmo_data/pokemon-data.json'
+import { isWarShiny } from '../../SynergyShinyWar2026/warResults'
 import styles from '../Admin.module.css'
 
 
@@ -41,6 +42,7 @@ const YES_NO_FIELDS = [
   { key: 'Pkid', label: 'Pkid' },
   { key: 'Legendary', label: 'Legendary' },
   { key: 'Costumed', label: 'Costumed Mons' },
+  { key: '2026 Team War', label: '2026 Team War' },
 ]
 
 const POKEMON_KEY_MAP = {}
@@ -154,6 +156,7 @@ export default function ShinyForm({ initialData, onSubmit, submitLabel='Add', al
     if(!form.Pokemon.trim()) return
     const cleaned = {
       ...form,
+      ...(!initialData && { '2026 Team War': form['2026 Team War'] || 'No' }),
       Reaction: form['Reaction Link']?.trim() ? 'Yes' : 'No',
       Month: form.Month || null,
       Year: form.Year || null,
@@ -283,7 +286,9 @@ export default function ShinyForm({ initialData, onSubmit, submitLabel='Add', al
             <label key={key} className={styles.shinyFlag}>
               <input
                 type="checkbox"
-                checked={form[key] === 'Yes'}
+                checked={key === '2026 Team War' && initialData && form[key] == null
+                  ? isWarShiny({ ...form, date_caught: form.date_caught === initialData.date_caught?.split('T')[0] ? initialData.date_caught : form.date_caught })
+                  : form[key] === 'Yes'}
                 onChange={e=>dispatch({ type:'SET_FIELD', field:key, value:e.target.checked ? 'Yes' : 'No' })}
               />
               {label}

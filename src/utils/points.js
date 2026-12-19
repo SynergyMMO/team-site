@@ -10,7 +10,7 @@ const TRAIT_POINTS = {
   Swarm: 5,
   Fishing: 0,
   Headbutt: 10,
-  Costumed: 40,
+  Costumed: 50,
 }
 
 export { TRAIT_POINTS }
@@ -33,7 +33,7 @@ export function calculateShinyPoints(shiny, tierPoints, tierLookup) {
     basePts = TRAIT_POINTS.Alpha
     hasReplacementScore = true
   } else if (shiny.Costumed?.toLowerCase() === 'yes') {
-    // If tier points are higher than costume default (40), use tier points
+    // If tier points exceed the costume baseline, use tier points.
     basePts = tierPts > TRAIT_POINTS.Costumed ? tierPts : TRAIT_POINTS.Costumed
     hasReplacementScore = true
   } else {

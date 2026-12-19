@@ -17,7 +17,7 @@ function HitCard({ hit, teamName, t }) {
         <strong>{hit.player}</strong> hit <strong>{hit.pokemon}</strong>
         <span>{teamName}{hit.example && ` · ${t('synergyShinyWar2026.exampleHit')}`}</span>
       </div>
-      <strong className={styles.hitPoints}>+{hit.points} ${t('synergyShinyWar2026.pts')}</strong>
+      <strong className={styles.hitPoints}>+{hit.points} {t('synergyShinyWar2026.pts')}</strong>
     </article>
   )
 }
@@ -94,7 +94,7 @@ export default function SynergyShinyWar2026() {
   const { tierPoints, tierLookup } = useTierData()
   const [hitView, setHitView] = useState('teams')
   const results = useMemo(
-    () => data ? buildWarResults(data, warData.teams, tierPoints, tierLookup, warData.exampleHits) : null,
+    () => data ? buildWarResults(data, warData.teams, tierPoints, tierLookup, warData.exampleHits, warData.pokedexEntryBonus) : null,
     [data, tierPoints, tierLookup]
   )
   const teams = results?.teams || warData.teams.map(team => ({ ...team, roster: buildTeamRoster(team) }))
@@ -229,7 +229,7 @@ export default function SynergyShinyWar2026() {
                     <li><span>{t('synergyShinyWar2026.tierPoints.tier0')}</span> <strong>{t('synergyShinyWar2026.tierPoints.50')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.tierPoints.tier1')}</span> <strong>{t('synergyShinyWar2026.tierPoints.45')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.tierPoints.tier2')}</span> <strong>{t('synergyShinyWar2026.tierPoints.40')}</strong></li>
-                    <li><span>{t('synergyShinyWar2026.tierPoints.tier3')}</span> <strong>{t('synergyShinyWar2026.tierPoints.30')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.tierPoints.tier3')}</span> <strong>{t('synergyShinyWar2026.tierPoints.25')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.tierPoints.tier4')}</span> <strong>{t('synergyShinyWar2026.tierPoints.15')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.tierPoints.tier5')}</span> <strong>{t('synergyShinyWar2026.tierPoints.10')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.tierPoints.tier6')}</span> <strong>{t('synergyShinyWar2026.tierPoints.5')}</strong></li>
@@ -242,14 +242,16 @@ export default function SynergyShinyWar2026() {
                   <ul className={styles.scoringList}>
                     <li><span>{t('synergyShinyWar2026.traitBonus.alpha')}</span> <strong>{t('synergyShinyWar2026.traitBonus.alphaPoints')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.traitBonus.costumed')}</span> <strong>{t('synergyShinyWar2026.traitBonus.costumPoints')}</strong> <span className={styles.note}>{t('synergyShinyWar2026.traitBonus.costumNote')}</span></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.egg')}</span> <strong>{t('synergyShinyWar2026.traitBonus.eggPoints')}</strong> <span className={styles.note}>{t('synergyShinyWar2026.traitBonus.eggNote')}</span></li>
                     <li><span>{t('synergyShinyWar2026.traitBonus.headbutt')}</span> <strong>{t('synergyShinyWar2026.traitBonus.headbuttPoints')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.traitBonus.secretShiny')}</span> <strong>{t('synergyShinyWar2026.traitBonus.secretPoints')}</strong></li>
-                    <li><span>{t('synergyShinyWar2026.traitBonus.egg')}</span> <strong>{t('synergyShinyWar2026.traitBonus.eggPoints')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.traitBonus.safari')}</span> <strong>{t('synergyShinyWar2026.traitBonus.safariPoints')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.traitBonus.event')}</span> <strong>{t('synergyShinyWar2026.traitBonus.eventPoints')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.traitBonus.honeyTree')}</span> <strong>{t('synergyShinyWar2026.traitBonus.honeyPoints')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.traitBonus.fossil')}</span> <strong>{t('synergyShinyWar2026.traitBonus.fossilPoints')}</strong></li>
                     <li><span>{t('synergyShinyWar2026.traitBonus.swarm')}</span> <strong>{t('synergyShinyWar2026.traitBonus.swarmPoints')}</strong></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.mysteryBalls')}</span> <strong>{t('synergyShinyWar2026.traitBonus.mysteryBallsPoints')}</strong> <span className={styles.note}>{t('synergyShinyWar2026.traitBonus.mysteryBallsNote')}</span></li>
+                    <li><span>{t('synergyShinyWar2026.traitBonus.pokedexEntryBonus')}</span> <strong>{t('synergyShinyWar2026.traitBonus.pokedexEntryBonusPoints')}</strong></li>
                   </ul>
                 </div>
               </div>
