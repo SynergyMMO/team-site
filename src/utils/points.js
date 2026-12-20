@@ -15,45 +15,54 @@ const TRAIT_POINTS = {
 
 export { TRAIT_POINTS }
 
-export function calculateShinyPoints(shiny, tierPoints, tierLookup) {
+export function calculateShinyPointBreakdown(shiny, tierPoints, tierLookup) {
   if (shiny.Sold?.toLowerCase() === 'yes' || shiny.Flee?.toLowerCase() === 'yes') {
-    return 0
+    return [{ source: shiny.Sold?.toLowerCase() === 'yes' ? 'Sold' : 'Flee', points: 0 }]
   }
 
   const tier = tierLookup[shiny.Pokemon.toLowerCase()] || null
   const tierPts = tierPoints[tier] || 0
 
   let basePts
+  let baseSource = tier || 'Tier'
   let hasReplacementScore
 
   if (shiny.Legendary?.toLowerCase() === 'yes') {
     basePts = TRAIT_POINTS.Legendary
+    baseSource = 'Legendary'
     hasReplacementScore = true
   } else if (shiny.Alpha?.toLowerCase() === 'yes') {
     basePts = TRAIT_POINTS.Alpha
+    baseSource = 'Alpha'
     hasReplacementScore = true
   } else if (shiny.Costumed?.toLowerCase() === 'yes') {
     // If tier points exceed the costume baseline, use tier points.
     basePts = tierPts > TRAIT_POINTS.Costumed ? tierPts : TRAIT_POINTS.Costumed
+    if (tierPts <= TRAIT_POINTS.Costumed) baseSource = 'Costumed'
     hasReplacementScore = true
   } else {
     basePts = tierPts
     hasReplacementScore = false
   }
 
-  let total = basePts
+  const breakdown = [{ source: baseSource, points: basePts }]
 
-  total += Object.entries(TRAIT_POINTS).reduce((acc, [trait, pts]) => {
-    if (hasReplacementScore || trait === 'Alpha' || trait === 'Legendary' || trait === 'Costumed') return acc
+  for (const [trait, pts] of Object.entries(TRAIT_POINTS)) {
+    if (hasReplacementScore || trait === 'Alpha' || trait === 'Legendary' || trait === 'Costumed') continue
     if (trait === 'Egg') {
       if (tier && tierPoints[tier] < tierPoints['Tier 1'] && shiny[trait]?.toLowerCase() === 'yes') {
-        return acc + pts
+        breakdown.push({ source: trait, points: pts })
       }
-      return acc
+      continue
     }
 
-    return acc + (shiny[trait]?.toLowerCase() === 'yes' ? pts : 0)
-  }, 0)
+    if (pts && shiny[trait]?.toLowerCase() === 'yes') breakdown.push({ source: trait, points: pts })
+  }
 
-  return total
+  return breakdown
+}
+
+export function calculateShinyPoints(shiny, tierPoints, tierLookup) {
+  return calculateShinyPointBreakdown(shiny, tierPoints, tierLookup)
+    .reduce((total, entry) => total + entry.points, 0)
 }

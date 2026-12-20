@@ -39,6 +39,7 @@ const ICON_MAP = {
   'Altering Cave': [`${BASE}images/Shiny Showcase/alteringcave.png`, 'alteringCaveIcon'],
   Pkid: [`${BASE}images/pkid.png`, 'pkidIcon'],
   Event: [`${BASE}images/Shiny Showcase/event.png`, 'eventIcon'],
+  '2026 Team War': [`${BASE}images/Shiny Showcase/teamwar2026.svg`, 'eventIcon'],
   MysteriousBall: [`${BASE}images/Shiny Showcase/mysteriousball.gif`, 'mysteriousballGif'],
   Favourite: [`${BASE}images/Shiny Showcase/heart.png`, 'favouriteHeart'],
   Costumed: [`${BASE}images/Shiny Showcase/costumed.png`, 'costumedIcon'],
@@ -59,6 +60,7 @@ const ICON_TRANSLATION_KEYS = {
   Headbutt: 'shinyShowcase.headbutt',
   'Altering Cave': 'shinyShowcase.alteringCave',
   Event: 'shinyShowcase.event',
+  '2026 Team War': 'shinyShowcase.shinyWars2026',
   MysteriousBall: 'shinyShowcase.mysteriousBall',
   Costumed: 'shinyShowcase.costumedPokemon',
 }

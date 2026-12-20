@@ -402,7 +402,7 @@
     opacity: 1;
   }
   100% {
-    transform: scale(1) translateY(60px) translateX(-120px);
+    transform: scale(1) translateY(80px) translateX(0);
     opacity: 1;
   }
 }
@@ -413,7 +413,7 @@
     opacity: 1;
   }
   100% {
-    transform: scale(1) translateY(80px) translateX(0);
+    transform: scale(1) translateY(60px) translateX(-120px);
     opacity: 1;
   }
 }

@@ -1306,7 +1306,7 @@
       "singleSaturdays": "独身土曜日",
       "typeMatchTuesdays": "火曜日のタイプマッチ"
     },
-    "bonusDaysDescription": "ボーナスデーは、UTC-12 (最も早いタイムゾーン) でボーナスデーになるときに始まり、UTC+14 (最も遅いタイムゾーン) を通過するときに終了し、すべてのタイムゾーンで合計約 36 時間続きます。",
+    "bonusDaysDescription": "ボーナスデーは UTC+14 の午前0時に始まり、UTC-12 でその日が終わると終了します。全タイムゾーンで合計50時間続きます。",
     "bonusDaysTitle": "ボーナスデー",
     "bossLabel": "伝説のボス",
     "bossPowerDescription": "すべての輝かしいヒットがチームをパワーアップします。バーは、上位チームと比較した力を示します。",
@@ -1330,6 +1330,8 @@
     "results": "結果",
     "safariDescription": "野生で捕まえたサファリ シャイニーにボーナス +10 ポイント",
     "scores": "スコア",
+    "scoreFled": "逃げた",
+    "scoreSold": "売却済み",
     "scoring": "採点",
     "scoringBonusDays": "得点/ボーナスデー",
     "scoringNote": "これは現時点ではプレースホルダーであり、最終イベントの前に変更される可能性があります。現在は SHOTM ポイント システムのみを使用しています",

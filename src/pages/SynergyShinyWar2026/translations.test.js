@@ -6,7 +6,7 @@ import i18next from 'i18next'
 test('bonus day heading and names resolve to translated strings in every locale', async () => {
   const localesDir = new URL('../../locales/', import.meta.url)
   const files = (await readdir(localesDir)).filter(file => file.endsWith('.json'))
-  const keys = ['bonusDaysTitle', 'bonusDays.fishingFriday', 'bonusDays.safariSunday', 'bonusDays.singleSaturdays', 'bonusDays.typeMatchTuesdays']
+  const keys = ['bonusDaysTitle', 'bonusDays.fishingFriday', 'bonusDays.safariSunday', 'bonusDays.singleSaturdays', 'bonusDays.typeMatchTuesdays', 'scoreFled', 'scoreSold']
 
   for (const file of files) {
     const language = file.slice(0, -5)

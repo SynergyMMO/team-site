@@ -4,6 +4,7 @@ import useEnterToSubmit from './useEnterToSubmit'
 import Autocomplete from './Autocomplete'
 import pokemonData from '../../../data/pokemmo_data/pokemon-data.json'
 import { isWarShiny } from '../../SynergyShinyWar2026/warResults'
+import { WAR_BONUS_DAYS } from '../../SynergyShinyWar2026/bonusDays'
 import styles from '../Admin.module.css'
 
 
@@ -90,6 +91,7 @@ function getDefaultState() {
     Pkid: 'No',
     Legendary: 'No',
     Costumed: 'No',
+    '2026 Team War': 'No',
     'Reaction Link': '',
   }
 }
@@ -100,9 +102,11 @@ function reducer(state, action) {
     case 'RESET': return getDefaultState()
     case 'LOAD':
       const normalizedDate = action.data?.date_caught ? action.data.date_caught.split('T')[0] : null
+      const teamWarFlag = action.data?.['2026 Team War']
       return {
         ...getDefaultState(),
         ...action.data,
+        '2026 Team War': teamWarFlag ?? (isWarShiny(action.data) ? 'Yes' : 'No'),
         Reaction: action.data?.['Reaction Link']?.trim() ? 'Yes' : 'No',
         encounter_method: action.data?.encounter_method ?? normalizeLegacyEncounterMethod(action.data?.['Encounter Type']) ?? '',
         location: action.data?.location ?? action.data?.Location ?? '',
@@ -185,6 +189,9 @@ export default function ShinyForm({ initialData, onSubmit, submitLabel='Add', al
 
 
   const formatIVs = raw => raw
+  const isTeamWar = initialData && form['2026 Team War'] == null
+    ? isWarShiny({ ...form, date_caught: form.date_caught === initialData.date_caught?.split('T')[0] ? initialData.date_caught : form.date_caught })
+    : form['2026 Team War'] === 'Yes'
 
   return (
     <form ref={formRef} className={styles.shinyForm} onSubmit={handleSubmit} onKeyDown={handleKeyDown}>
@@ -286,9 +293,7 @@ export default function ShinyForm({ initialData, onSubmit, submitLabel='Add', al
             <label key={key} className={styles.shinyFlag}>
               <input
                 type="checkbox"
-                checked={key === '2026 Team War' && initialData && form[key] == null
-                  ? isWarShiny({ ...form, date_caught: form.date_caught === initialData.date_caught?.split('T')[0] ? initialData.date_caught : form.date_caught })
-                  : form[key] === 'Yes'}
+                checked={key === '2026 Team War' ? isTeamWar : form[key] === 'Yes'}
                 onChange={e=>dispatch({ type:'SET_FIELD', field:key, value:e.target.checked ? 'Yes' : 'No' })}
               />
               {label}
@@ -296,6 +301,24 @@ export default function ShinyForm({ initialData, onSubmit, submitLabel='Add', al
           ))}
         </div>
       </section>
+
+      {isTeamWar && (
+        <section className={styles.shinyFormSection}>
+          <h4>2026 Team War - {t('synergyShinyWar2026.bonusDaysTitle')}</h4>
+          <div className={styles.shinyFlagGrid}>
+            {WAR_BONUS_DAYS.map(bonus => (
+              <label key={bonus.field} className={styles.shinyFlag}>
+                <input
+                  type="checkbox"
+                  checked={form[bonus.field] === 'Yes'}
+                  onChange={e => dispatch({ type: 'SET_FIELD', field: bonus.field, value: e.target.checked ? 'Yes' : 'No' })}
+                />
+                {t(`synergyShinyWar2026.bonusDays.${bonus.key}`)} (+{bonus.points})
+              </label>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className={styles.shinyFormActions}>
         <button type="submit" disabled={isMutating || !form.Pokemon.trim()}>{isMutating ? 'Saving...' : submitLabel}</button>

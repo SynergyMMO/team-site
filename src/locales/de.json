@@ -1306,7 +1306,7 @@
       "singleSaturdays": "Einzelne Samstage",
       "typeMatchTuesdays": "Geben Sie „Match Tuesdays“ ein"
     },
-    "bonusDaysDescription": "Bonustage beginnen, wenn sie zum Bonustag in UTC-12 (früheste Zeitzone) werden, und enden, wenn sie in UTC+14 (neueste Zeitzone) vergehen, und dauern in allen Zeitzonen insgesamt etwa 36 Stunden.",
+    "bonusDaysDescription": "Bonustage beginnen um Mitternacht in UTC+14 und enden nach Ablauf des Tages in UTC-12. Über alle Zeitzonen dauern sie 50 Stunden.",
     "bonusDaysTitle": "Bonustage",
     "bossLabel": "Legendärer Boss",
     "bossPowerDescription": "Jeder glänzende Treffer stärkt sein Team. Balken zeigen die Stärke im Verhältnis zum führenden Team an.",
@@ -1330,6 +1330,8 @@
     "results": "Ergebnisse",
     "safariDescription": "Bonus +10 Punkte für jedes wild gefangene Safari Shiny",
     "scores": "Partituren",
+    "scoreFled": "Geflohen",
+    "scoreSold": "Verkauft",
     "scoring": "Wertung",
     "scoringBonusDays": "Punkte-/Bonustage",
     "scoringNote": "Dies ist vorerst ein Platzhalter und kann sich vor der letzten Veranstaltung ändern. Derzeit wird nur das SHOTM-Punktesystem verwendet",

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Autocomplete from './Autocomplete'
 import useEnterToSubmit from './useEnterToSubmit'
+import { WAR_BONUS_DAYS } from '../../SynergyShinyWar2026/bonusDays'
 import styles from '../Admin.module.css'
 
 const FLAG_FIELDS = [
@@ -220,6 +221,20 @@ export default function BulkAddReview({ entries, playerNames, allPokemonNames, o
                   </label>
                 ))}
               </div>
+              {(addAllToShinyWar || entry['2026 Team War'] === 'Yes') && (
+                <div className={styles.bulkReviewFlags} aria-label={t('synergyShinyWar2026.bonusDaysTitle')}>
+                  {WAR_BONUS_DAYS.map(bonus => (
+                    <label key={bonus.field} className={styles.shinyFlag}>
+                      <input
+                        type="checkbox"
+                        checked={entry[bonus.field] === 'Yes'}
+                        onChange={e => handleFlagChange(idx, bonus.field, e.target.checked)}
+                      />
+                      {t(`synergyShinyWar2026.bonusDays.${bonus.key}`)} (+{bonus.points})
+                    </label>
+                  ))}
+                </div>
+              )}
             </article>
           ))}
         </div>

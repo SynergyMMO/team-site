@@ -1,4 +1,5 @@
-import { calculateShinyPoints } from '../../utils/points.js'
+import { calculateShinyPointBreakdown } from '../../utils/points.js'
+import { WAR_BONUS_DAYS } from './bonusDays.js'
 
 const START = Date.UTC(2026, 11, 25)
 const END = Date.UTC(2027, 0, 9)
@@ -57,30 +58,38 @@ export function buildWarResults(database, teams, tierPoints, tierLookup, example
 
       for (const [id, shiny] of Object.entries(player.data.shinies || {})) {
         if (!shiny.Pokemon || !isWarShiny(shiny)) continue
-        let points
+        let breakdown
         if (shiny.Sold?.toLowerCase() === 'yes' || shiny.Flee?.toLowerCase() === 'yes') {
-          points = 0
+          breakdown = calculateShinyPointBreakdown(shiny, warTierPoints, tierLookup)
         } else if (shiny.MysteriousBall?.toLowerCase() === 'yes') {
-          points = MYSTERY_BALL_POINTS
+          breakdown = [{ source: 'MysteriousBall', points: MYSTERY_BALL_POINTS }]
         } else {
           const hasHigherPriorityReplacementScore = ['Legendary', 'Alpha', 'Costumed']
             .some(trait => shiny[trait]?.toLowerCase() === 'yes')
           if (shiny.Egg?.toLowerCase() === 'yes' && !hasHigherPriorityReplacementScore) {
             const tier = tierLookup[shiny.Pokemon.toLowerCase()]
-            points = Math.max(EGG_BASE_POINTS, warTierPoints[tier] || 0)
+            const tierScore = warTierPoints[tier] || 0
+            breakdown = [{ source: tierScore > EGG_BASE_POINTS ? tier : 'Egg', points: Math.max(EGG_BASE_POINTS, tierScore) }]
           } else {
-            points = calculateShinyPoints(shiny, warTierPoints, tierLookup)
+            breakdown = calculateShinyPointBreakdown(shiny, warTierPoints, tierLookup)
           }
           if (pokedexEntryBonusPokemon.has(shiny.Pokemon.toLowerCase())) {
-            points += POKEDEX_ENTRY_BONUS_POINTS
+            breakdown.push({ source: 'PokedexEntry', points: POKEDEX_ENTRY_BONUS_POINTS })
+          }
+          for (const bonus of WAR_BONUS_DAYS) {
+            if (shiny[bonus.field]?.toLowerCase() === 'yes') {
+              breakdown.push({ source: bonus.key, points: bonus.points })
+            }
           }
         }
+        const points = breakdown.reduce((total, entry) => total + entry.points, 0)
         hits.push({
           id: `${team.id}-${member}-${id}`,
           team: team.id,
           player: player.name,
           pokemon: shiny.Pokemon,
           points,
+          breakdown,
         })
       }
     }

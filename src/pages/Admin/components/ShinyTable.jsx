@@ -96,6 +96,7 @@ export default function ShinyTable({ shinies, onEdit, onDelete, onReorder }) {
             if (shiny.MysteriousBall === 'Yes') traits.push({ label: 'Mystery', cls: 'traitMystery' })
             if (shiny.Reaction === 'Yes') traits.push({ label: 'Reaction', cls: 'traitReaction' })
             if (shiny.Costumed === 'Yes') traits.push({ label: 'Costumed Mons', cls: 'traitEvent' })
+            if (shiny['2026 Team War'] === 'Yes') traits.push({ label: '2026 Team War', cls: 'traitTeamWar' })
 
             const spriteName = shiny.Pokemon.toLowerCase().replace(/[^a-z0-9-]/g, '')
 

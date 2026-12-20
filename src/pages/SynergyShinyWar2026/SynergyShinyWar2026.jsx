@@ -5,17 +5,49 @@ import { useDatabase } from '../../hooks/useDatabase'
 import { useTierData } from '../../hooks/useTierData'
 import { getLocalPokemonGif, onGifError } from '../../utils/pokemon'
 import warData from '../../data/synergy-shiny-war-2026.json'
+import { getCurrentBonusDays } from './bonusDays'
 import { buildTeamRoster, buildWarResults } from './warResults'
 import OpeningCutscene from './OpeningCutscene'
 import styles from './SynergyShinyWar2026.module.css'
 
+const scoreSourceKeys = {
+  Tier: 'synergyShinyWar2026.baseAnnounce',
+  Legendary: 'shinyShowcase.legendaryLabel',
+  Alpha: 'synergyShinyWar2026.traitBonus.alpha',
+  Costumed: 'synergyShinyWar2026.traitBonus.costumed',
+  Egg: 'synergyShinyWar2026.traitBonus.egg',
+  'Secret Shiny': 'synergyShinyWar2026.traitBonus.secretShiny',
+  Safari: 'synergyShinyWar2026.traitBonus.safari',
+  Event: 'synergyShinyWar2026.traitBonus.event',
+  'Honey Tree': 'synergyShinyWar2026.traitBonus.honeyTree',
+  Fossil: 'synergyShinyWar2026.traitBonus.fossil',
+  Swarm: 'synergyShinyWar2026.traitBonus.swarm',
+  Headbutt: 'synergyShinyWar2026.traitBonus.headbutt',
+  MysteriousBall: 'synergyShinyWar2026.traitBonus.mysteryBalls',
+  PokedexEntry: 'synergyShinyWar2026.traitBonus.pokedexEntryBonus',
+  Sold: 'synergyShinyWar2026.scoreSold',
+  Flee: 'synergyShinyWar2026.scoreFled',
+}
+
 function HitCard({ hit, teamName, t }) {
+  const breakdown = hit.example
+    ? [{ source: 'exampleHit', points: hit.points }]
+    : hit.breakdown
   return (
     <article className={styles.hit}>
       <img src={getLocalPokemonGif(hit.pokemon)} onError={onGifError(hit.pokemon)} alt="" width="64" height="64" loading="lazy" />
       <div>
         <strong>{hit.player}</strong> hit <strong>{hit.pokemon}</strong>
         <span>{teamName}{hit.example && ` · ${t('synergyShinyWar2026.exampleHit')}`}</span>
+        <span>
+          {breakdown.map(({ source, points }) => {
+            const tier = /^Tier ([0-7])$/.exec(source)
+            const key = tier
+              ? `synergyShinyWar2026.tierPoints.tier${tier[1]}`
+              : scoreSourceKeys[source] || `synergyShinyWar2026.${source === 'exampleHit' ? source : `bonusDays.${source}`}`
+            return `${t(key)}: ${points > 0 ? '+' : ''}${points}`
+          }).join(' · ')}
+        </span>
       </div>
       <strong className={styles.hitPoints}>+{hit.points} {t('synergyShinyWar2026.pts')}</strong>
     </article>
@@ -31,33 +63,6 @@ function BonusDay({ name, description }) {
   )
 }
 
-function getCurrentBonusDay() {
-  // Determine which day of the week it is across all timezones
-  // We check the earliest (UTC-12) and latest (UTC+14) timezones
-  const now = new Date()
-  
-  // Get the day in both earliest and latest timezones
-  const earliestTime = new Date(now.getTime() - (12 * 60 * 60 * 1000)) // UTC-12
-  const latestTime = new Date(now.getTime() + (14 * 60 * 60 * 1000)) // UTC+14
-  
-  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-  const bonusDayMap = {
-    'Tuesday': 'typeMatchTuesdays',
-    'Friday': 'fishingFriday',
-    'Saturday': 'singleSaturdays',
-    'Sunday': 'safariSunday'
-  }
-  
-  // Check if it's a bonus day in ANY timezone
-  const earliestDay = days[earliestTime.getUTCDay()]
-  const latestDay = days[latestTime.getUTCDay()]
-  
-  if (bonusDayMap[earliestDay]) return { day: earliestDay, key: bonusDayMap[earliestDay] }
-  if (bonusDayMap[latestDay]) return { day: latestDay, key: bonusDayMap[latestDay] }
-  
-  return null
-}
-
 export default function SynergyShinyWar2026() {
   const { t } = useTranslation()
   const [showCutscene, setShowCutscene] = useState(() => {
@@ -65,7 +70,7 @@ export default function SynergyShinyWar2026() {
     return !hasSeenCutscene
   })
   const [cutscenePhase, setCutscenePhase] = useState('active') // 'active', 'transitioning', 'hidden'
-  const [currentBonusDay, setCurrentBonusDay] = useState(null)
+  const [currentBonusDays, setCurrentBonusDays] = useState(getCurrentBonusDays)
 
   useEffect(() => {
     document.body.classList.add('shiny-war-2026-active')
@@ -73,15 +78,8 @@ export default function SynergyShinyWar2026() {
   }, [])
 
   useEffect(() => {
-    // Check for bonus day on mount and every 60 seconds
-    setCurrentBonusDay(getCurrentBonusDay())
-    const interval = setInterval(() => setCurrentBonusDay(getCurrentBonusDay()), 60000)
+    const interval = setInterval(() => setCurrentBonusDays(getCurrentBonusDays()), 60000)
     return () => clearInterval(interval)
-  }, [])
-
-  // Show test banner for Fishing Friday (this will be removed when event starts)
-  useEffect(() => {
-    setCurrentBonusDay({ day: 'Friday', key: 'fishingFriday' })
   }, [])
 
   useDocumentHead({
@@ -99,6 +97,9 @@ export default function SynergyShinyWar2026() {
   )
   const teams = results?.teams || warData.teams.map(team => ({ ...team, roster: buildTeamRoster(team) }))
   const leadingScore = results ? Math.max(0, ...teams.map(team => team.points)) : 0
+  const tuesdayTypes = warData.typeMatchTuesdayTypes.filter(Boolean).map(type =>
+    t(`types.${type.toLowerCase()}`, type.charAt(0).toUpperCase() + type.slice(1).toLowerCase())
+  ).join(', ')
 
   const handleCutscenePhaseChange = (phase) => {
     setCutscenePhase(phase)
@@ -121,24 +122,30 @@ export default function SynergyShinyWar2026() {
 
   const pageContent = (
     <div className={`${styles.page} ${showCutscene && cutscenePhase === 'transitioning' ? styles.cutsceneTransitioning : ''}`}>
-      {currentBonusDay && (
+      {currentBonusDays.length > 0 && (
         <div className={styles.bonusBanner} role="alert">
           <span className={styles.bonusEmoji}>⭐</span>
-          <strong>{t(`synergyShinyWar2026.currentBonus`)} {t(`synergyShinyWar2026.bonusDays.${currentBonusDay.key}`)}!</strong>
+          <strong>
+            {t('synergyShinyWar2026.currentBonus')}{' '}
+            {currentBonusDays.map(key => (
+              <span className={styles.activeBonus} key={key}>
+                {t(`synergyShinyWar2026.bonusDays.${key}`)}{key === 'typeMatchTuesdays' && tuesdayTypes ? ` (${tuesdayTypes})` : ''}
+              </span>
+            ))}
+          </strong>
           <span className={styles.bonusEmoji}>⭐</span>
         </div>
       )}
       
-      <button 
-        className={`${styles.replayButton} ${currentBonusDay ? styles.replayButtonWithBanner : ''}`}
-        onClick={handleReplayCutscene}
-        aria-label="Replay opening cutscene"
-        title="Replay the opening cutscene"
-      >
-        <span aria-hidden="true">▶</span>
-      </button>
-      
       <header className={styles.hero}>
+        <button
+          className={styles.replayButton}
+          onClick={handleReplayCutscene}
+          aria-label="Replay opening cutscene"
+          title="Replay the opening cutscene"
+        >
+          <span aria-hidden="true">▶</span>
+        </button>
         <h1 className={styles.title}>{t('synergyShinyWar2026.title')}</h1>
         
           <p>{t('synergyShinyWar2026.wipWarning')}</p>
@@ -262,7 +269,7 @@ export default function SynergyShinyWar2026() {
               <p className={styles.bonusDescription}>{t('synergyShinyWar2026.bonusDaysDescription')}</p>
               <div className={styles.bonusDaysList}>
                 <BonusDay 
-                  name={t('synergyShinyWar2026.bonusDays.typeMatchTuesdays')}
+                  name={`${t('synergyShinyWar2026.bonusDays.typeMatchTuesdays')}${tuesdayTypes ? ` (${tuesdayTypes})` : ''}`}
                   description={t('synergyShinyWar2026.typeMatchDescription')}
                 />
                 <BonusDay 

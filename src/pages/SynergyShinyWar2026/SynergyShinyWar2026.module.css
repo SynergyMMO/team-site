@@ -115,6 +115,10 @@
   animation: bonusBannerPulse 2s ease-in-out infinite;
 }
 
+.activeBonus:not(:last-child)::after {
+  content: ' / ';
+}
+
 @keyframes bonusBannerPulse {
   0%, 100% {
     box-shadow: 0 0 20px rgba(255, 215, 0, 0.3), inset 0 0 20px rgba(255, 215, 0, 0.1);
@@ -157,10 +161,6 @@
 .replayButton:focus-visible {
   outline: 2px solid rgba(220, 163, 90, 0.8);
   outline-offset: 2px;
-}
-
-.replayButtonWithBanner {
-  top: 100px;
 }
 
 .infoSection {
@@ -340,6 +340,7 @@
 }
 
 .hero {
+  position: relative;
   padding: 48px 20px 10px;
   text-align: center;
   background: radial-gradient(ellipse at top, #75523f55, transparent 70%);

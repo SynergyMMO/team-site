@@ -120,6 +120,7 @@
     { "team": "terrakion", "player": "QuisbyTV", "pokemon": "Terrakion", "points": 50 },
     { "team": "virizion", "player": "SheepieNei", "pokemon": "Virizion", "points": 25 }
   ],
+  "typeMatchTuesdayTypes": ["", ""],
   "pokedexEntryBonus": [
     "Mime Jr",
     "Mr Mime",

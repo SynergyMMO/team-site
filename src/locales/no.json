@@ -1306,7 +1306,7 @@
       "singleSaturdays": "Single lørdager",
       "typeMatchTuesdays": "Type Kamp tirsdager"
     },
-    "bonusDaysDescription": "Bonusdager starter når den blir bonusdagen i UTC-12 (tidligste tidssone) og slutter når den passerer i UTC+14 (siste tidssone), og varer i omtrent 36 timer totalt over alle tidssoner.",
+    "bonusDaysDescription": "Bonusdager starter ved midnatt i UTC+14 og slutter når dagen er over i UTC-12. De varer i 50 timer på tvers av alle tidssoner.",
     "bonusDaysTitle": "Bonusdager",
     "bossLabel": "Legendarisk sjef",
     "bossPowerDescription": "Hvert skinnende treff styrker laget sitt. Søyler viser kraft i forhold til det ledende laget.",
@@ -1330,6 +1330,8 @@
     "results": "Resultater",
     "safariDescription": "Bonus +10 poeng til enhver villfanget Safari Shiny",
     "scores": "Scorer",
+    "scoreFled": "Flyktet",
+    "scoreSold": "Solgt",
     "scoring": "Scoring",
     "scoringBonusDays": "Scoring / bonusdager",
     "scoringNote": "Dette er plassholder for nå og kan endres før den siste hendelsen, bruker for øyeblikket bare SHOTM-poengsystem",

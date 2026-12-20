@@ -1306,7 +1306,7 @@
       "singleSaturdays": "单周六",
       "typeMatchTuesdays": "周二比赛类型"
     },
-    "bonusDaysDescription": "奖励日从成为 UTC-12（最早时区）奖励日时开始，到 UTC+14（最新时区）过去时结束，所有时区总共持续约 36 小时。",
+    "bonusDaysDescription": "奖励日从 UTC+14 的午夜开始，到 UTC-12 的当天结束时结束，跨所有时区共持续 50 小时。",
     "bonusDaysTitle": "奖励日",
     "bossLabel": "传奇老大",
     "bossPowerDescription": "每一次闪亮的打击都会增强其团队的力量。条形显示相对于领先团队的力量。",
@@ -1330,6 +1330,8 @@
     "results": "结果",
     "safariDescription": "任何野外捕获的 Safari Shiny 奖励 +10 积分",
     "scores": "分数",
+    "scoreFled": "已逃跑",
+    "scoreSold": "已出售",
     "scoring": "评分",
     "scoringBonusDays": "计分/奖励日",
     "scoringNote": "这是目前的占位符，可能会在最终活动之前更改，目前仅使用 SHOTM 积分系统",

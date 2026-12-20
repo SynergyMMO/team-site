@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { buildTeamRoster, buildWarResults } from './warResults.js'
+import { calculateShinyPoints } from '../../utils/points.js'
 
 const teams = [
   { id: 'cobalion', captain: 'CAPTAIN', players: ['captain', 'Hunter', 'No Hits'] },
@@ -237,4 +238,60 @@ test('Costumed shinies use a 50-point base or higher tier points', () => {
     ['Eevee', 60],
     ['Pikachu', 50],
   ])
+})
+
+test('adds only selected bonus days and shows all sources in team and roster totals', () => {
+  const result = buildWarResults({
+    Captain: { shinies: {
+      hit: {
+        Pokemon: 'Pikachu', '2026 Team War': 'Yes', Fishing: 'Yes', Safari: 'Yes',
+        '2026 War Fishing Friday': 'Yes', '2026 War Single Saturday': 'Yes',
+        '2026 War Type Match Tuesday': 'Yes', '2026 War Safari Sunday': 'Yes',
+      },
+      unselected: {
+        Pokemon: 'Pikachu', '2026 Team War': 'Yes', Fishing: 'Yes',
+        '2026 War Fishing Friday': 'No',
+      },
+    } },
+  }, teams, tierPoints, tierLookup, [], ['Pikachu'])
+
+  assert.deepEqual(result.hits[0].breakdown, [
+    { source: 'Tier 5', points: 10 },
+    { source: 'Safari', points: 5 },
+    { source: 'PokedexEntry', points: 10 },
+    { source: 'typeMatchTuesdays', points: 1 },
+    { source: 'fishingFriday', points: 3 },
+    { source: 'singleSaturdays', points: 6 },
+    { source: 'safariSunday', points: 10 },
+  ])
+  assert.equal(result.hits[0].points, 45)
+  assert.equal(result.hits[1].points, 20)
+  assert.equal(result.teams[0].points, 65)
+  assert.equal(result.teams[0].roster[0].points, 65)
+})
+
+test('sold and mystery ball catches ignore selected bonus days', () => {
+  const result = buildWarResults({
+    Captain: { shinies: {
+      sold: { Pokemon: 'Pikachu', '2026 Team War': 'Yes', Sold: 'Yes', '2026 War Fishing Friday': 'Yes' },
+      mystery: { Pokemon: 'Pikachu', '2026 Team War': 'Yes', MysteriousBall: 'Yes', '2026 War Safari Sunday': 'Yes' },
+    } },
+  }, teams, tierPoints, tierLookup)
+
+  assert.deepEqual(result.hits.map(hit => hit.breakdown), [
+    [{ source: 'MysteriousBall', points: 3 }],
+    [{ source: 'Sold', points: 0 }],
+  ])
+})
+
+test('shared SHOTM scoring still applies traits and replacement scores', () => {
+  assert.equal(calculateShinyPoints({
+    Pokemon: 'Pikachu', Egg: 'Yes', Safari: 'Yes', Event: 'Yes',
+  }, tierPoints, tierLookup), 25)
+  assert.equal(calculateShinyPoints({
+    Pokemon: 'Pikachu', Alpha: 'Yes', Safari: 'Yes',
+  }, tierPoints, tierLookup), 100)
+  assert.equal(calculateShinyPoints({
+    Pokemon: 'Eevee', Egg: 'Yes',
+  }, tierPoints, tierLookup), 45)
 })

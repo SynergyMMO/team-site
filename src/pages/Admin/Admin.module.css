@@ -206,6 +206,10 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
+.bulkReviewFlags + .bulkReviewFlags {
+  margin-top: 8px;
+}
+
 .bulkReviewCard .shinyFlag {
   display: flex;
   align-items: center;
@@ -867,6 +871,12 @@
   background-color: rgba(255, 235, 59, 0.15);
   color: #fff176;
   border: 1px solid rgba(255, 235, 59, 0.35);
+}
+
+.traitTeamWar {
+  background-color: rgba(212, 175, 55, 0.2);
+  color: #ffea88;
+  border: 1px solid rgba(212, 175, 55, 0.45);
 }
 
 .traitNone {
