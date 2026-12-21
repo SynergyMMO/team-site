@@ -530,7 +530,7 @@
   "huntPlanner": {
     "currentInGameState": "Current in-game state:",
     "hideOtherPokemon": "Hide other Pokémon on this route",
-    "includedEvolutions": "Included evolutions:",
+    "includedEvolutions": "Included evolutions and pre-evolutions:",
     "noAdditionalPokemon": "No additional Pokémon were found for this exact route window.",
     "noEncounters": "No encounters found for the selected filters.",
     "noHorde": "No Horde",
@@ -541,7 +541,7 @@
     "priorityOrder": "Priority order is always",
     "priorityOrderDetails": "5x Horde > 3x Horde > Non-horde",
     "rankedHuntSpot": "ranked hunt spot",
-    "searchDescription": "Search a Pokémon to rank the best hunting spots using the newest Pokédex encounter data. Rankings include that Pokémon and all of its evolutions.",
+    "searchDescription": "Search a Pokémon to rank the best hunting spots using the newest Pokédex encounter data. Rankings include that Pokémon, its pre-evolutions, and its evolutions.",
     "season": "Season",
     "seasonalExclusiveDescription": "Pokémon whose horde encounters are available in only one season. Click the GIF to show where",
     "seasonalExclusives": "Seasonal Exclusives",

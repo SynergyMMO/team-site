@@ -528,7 +528,7 @@
   "huntPlanner": {
     "currentInGameState": "Estado atual no jogo:",
     "hideOtherPokemon": "Ocultar outros Pokémon nesta rota",
-    "includedEvolutions": "Evoluções incluídas:",
+    "includedEvolutions": "Evoluções e pré-evoluções incluídas:",
     "noAdditionalPokemon": "Nenhum outro Pokémon foi encontrado neste período específico da rota.",
     "noEncounters": "Nenhum encontro encontrado com os filtros selecionados.",
     "noHorde": "Sem horda",
@@ -539,7 +539,7 @@
     "priorityOrder": "A ordem de prioridade é sempre",
     "priorityOrderDetails": "Horda de 5 > Horda de 3 > Sem horda",
     "rankedHuntSpot": "local de caça classificado",
-    "searchDescription": "Busque um Pokémon para classificar os melhores locais de caça usando os dados de encontros mais recentes da Pokédex. A classificação inclui esse Pokémon e todas as suas evoluções.",
+    "searchDescription": "Busque um Pokémon para classificar os melhores locais de caça usando os dados de encontros mais recentes da Pokédex. A classificação inclui esse Pokémon, suas pré-evoluções e suas evoluções.",
     "season": "Estação",
     "seasonalExclusiveDescription": "Pokémon que só aparecem em hordas durante uma estação. Clique no GIF para ver onde encontrá-los",
     "seasonalExclusives": "Exclusivos de estação",

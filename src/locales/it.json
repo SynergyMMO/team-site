@@ -528,7 +528,7 @@
   "huntPlanner": {
     "currentInGameState": "Stato attuale del gioco:",
     "hideOtherPokemon": "Nascondi altri Pokémon su questo percorso",
-    "includedEvolutions": "Evoluzioni incluse:",
+    "includedEvolutions": "Evoluzioni e preevoluzioni incluse:",
     "noAdditionalPokemon": "Non è stato trovato alcun Pokémon aggiuntivo per questa esatta finestra del percorso.",
     "noEncounters": "Nessun incontro trovato per i filtri selezionati.",
     "noHorde": "Nessuna Orda",
@@ -539,7 +539,7 @@
     "priorityOrder": "L'ordine di priorità è sempre",
     "priorityOrderDetails": "5x Orda > 3x Orda > Non orda",
     "rankedHuntSpot": "luogo di caccia classificato",
-    "searchDescription": "Cerca un Pokémon per classificare i migliori punti di caccia utilizzando i dati sugli incontri del Pokédex più recenti. Le classifiche includono quel Pokémon e tutte le sue evoluzioni.",
+    "searchDescription": "Cerca un Pokémon per classificare i migliori punti di caccia utilizzando i dati sugli incontri del Pokédex più recenti. Le classifiche includono quel Pokémon, le sue preevoluzioni e le sue evoluzioni.",
     "season": "Stagione",
     "seasonalExclusiveDescription": "Pokémon i cui incontri con l'orda sono disponibili in una sola stagione. Fai clic sulla GIF per mostrare dove",
     "seasonalExclusives": "Esclusive stagionali",

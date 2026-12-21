@@ -530,7 +530,7 @@
   "huntPlanner": {
     "currentInGameState": "当前游戏状态：",
     "hideOtherPokemon": "隐藏这条路线上的其他神奇宝贝",
-    "includedEvolutions": "包含的演变：",
+    "includedEvolutions": "包含的进化前后形态：",
     "noAdditionalPokemon": "No additional Pokémon were found for this exact route window.",
     "noEncounters": "未找到所选过滤器的遭遇。",
     "noHorde": "没有部落",
@@ -541,7 +541,7 @@
     "priorityOrder": "优先顺序始终是",
     "priorityOrderDetails": "5x 部落 > 3x 部落 > 非部落",
     "rankedHuntSpot": "排名狩猎点",
-    "searchDescription": "使用最新的图鉴遭遇数据搜索神奇宝贝，对最佳狩猎地点进行排名。排名包括该神奇宝贝及其所有进化。",
+    "searchDescription": "使用最新的图鉴遭遇数据搜索神奇宝贝，对最佳狩猎地点进行排名。排名包括该神奇宝贝及其进化前后的形态。",
     "season": "季节",
     "seasonalExclusiveDescription": "只能在一个赛季中遭遇部落遭遇的神奇宝贝。单击 GIF 显示位置",
     "seasonalExclusives": "季节性独家优惠",

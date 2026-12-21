@@ -530,7 +530,7 @@
   "huntPlanner": {
     "currentInGameState": "現在のゲーム内の状態:",
     "hideOtherPokemon": "このルート上の他のポケモンを隠す",
-    "includedEvolutions": "含まれる進化:",
+    "includedEvolutions": "含まれる進化前・進化後:",
     "noAdditionalPokemon": "この正確なルート ウィンドウに追加のポケモンは見つかりませんでした。",
     "noEncounters": "選択したフィルターに一致するものは見つかりませんでした。",
     "noHorde": "大群なし",
@@ -541,7 +541,7 @@
     "priorityOrder": "優先順位は常に",
     "priorityOrderDetails": "5x ホード > 3x ホード > 非ホード",
     "rankedHuntSpot": "ランク付けされた狩場",
-    "searchDescription": "最新のポケモン図鑑遭遇データを使用して、ポケモンを検索して最適な狩場をランキングします。ランキングにはそのポケモンとそのすべての進化が含まれます。",
+    "searchDescription": "最新のポケモン図鑑遭遇データを使用して、ポケモンを検索して最適な狩場をランキングします。ランキングにはそのポケモンと進化前・進化後のポケモンが含まれます。",
     "season": "季節",
     "seasonalExclusiveDescription": "大群との遭遇が 1 シーズンのみに行われるポケモン。 GIF をクリックして場所を表示します",
     "seasonalExclusives": "季節限定品",

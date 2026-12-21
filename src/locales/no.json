@@ -530,7 +530,7 @@
   "huntPlanner": {
     "currentInGameState": "Nåværende tilstand i spillet:",
     "hideOtherPokemon": "Skjul andre Pokémon på denne ruten",
-    "includedEvolutions": "Inkluderte evolusjoner:",
+    "includedEvolutions": "Inkluderte utviklinger og forutviklinger:",
     "noAdditionalPokemon": "Ingen ekstra Pokémon ble funnet for akkurat dette rutevinduet.",
     "noEncounters": "Ingen møter funnet for de valgte filtrene.",
     "noHorde": "Ingen Horde",
@@ -541,7 +541,7 @@
     "priorityOrder": "Prioritetsrekkefølge er alltid",
     "priorityOrderDetails": "5x Horde > 3x Horde > Ikke-horde",
     "rankedHuntSpot": "rangert jaktsted",
-    "searchDescription": "Søk etter en Pokémon for å rangere de beste jaktstedene ved å bruke de nyeste Pokédex-dataene. Rangeringen inkluderer den Pokémonen og alle dens utviklinger.",
+    "searchDescription": "Søk etter en Pokémon for å rangere de beste jaktstedene ved å bruke de nyeste Pokédex-dataene. Rangeringen inkluderer den Pokémonen, dens forutviklinger og dens utviklinger.",
     "season": "Årstid",
     "seasonalExclusiveDescription": "Pokémon hvis hordemøter er tilgjengelige på bare én sesong. Klikk på GIF-en for å vise hvor",
     "seasonalExclusives": "Sesongbestemt eksklusivt",

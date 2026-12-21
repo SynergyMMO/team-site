@@ -6,6 +6,8 @@ import { useInGameClock } from '../../hooks/useInGameClock'
 import { getAssetUrl } from '../../utils/assets'
 import { getLocalPokemonGif, normalizePokemonName, onGifError } from '../../utils/pokemon'
 import pokemonData from '../../data/pokemmo_data/pokemon-data.json'
+import { collectEvolutionKeys } from './evolutionKeys'
+import { expandEncounterSeasons } from './encounterSeasons'
 import {
   buildSeasonalExclusives,
   getHordeType,
@@ -186,28 +188,6 @@ function buildPokemonIndex() {
   return { byKey, bySearch, options }
 }
 
-function collectEvolutionKeys(startKey, pokemonByKey) {
-  const visited = new Set()
-  const queue = [startKey]
-
-  while (queue.length > 0) {
-    const currentKey = queue.shift()
-    if (!currentKey || visited.has(currentKey)) continue
-    visited.add(currentKey)
-
-    const current = pokemonByKey.get(currentKey)
-    const evolutions = Array.isArray(current?.data?.evolutions) ? current.data.evolutions : []
-    evolutions.forEach((evolution) => {
-      const nextKey = normalizePokemonKey(evolution?.name)
-      if (nextKey && pokemonByKey.has(nextKey) && !visited.has(nextKey)) {
-        queue.push(nextKey)
-      }
-    })
-  }
-
-  return visited
-}
-
 function resolvePokemonKey(searchValue, pokemonIndex) {
   const normalized = normalizeSearch(searchValue)
   if (!normalized) return ''
@@ -223,12 +203,6 @@ function resolvePokemonKey(searchValue, pokemonIndex) {
 
   const fuzzyMatch = [...pokemonIndex.byKey.keys()].find(key => key.includes(normalizedKey))
   return fuzzyMatch || ''
-}
-
-function seasonMatchesFilter(season, selectedSeason) {
-  if (selectedSeason === 'All') return true
-  if (season === 'Any') return true
-  return season === selectedSeason
 }
 
 function getEncounterBaseChanceByPeriod(encounter) {
@@ -420,136 +394,135 @@ function buildHuntResults(
       ? PERIODS.reduce((sum, period) => sum + period.weight, 0)
       : (PERIOD_WEIGHT_BY_LABEL[timeFilter] || 1)
 
+  const encounters = []
   targetKeys.forEach((targetKey) => {
     const targetPokemon = pokemonIndex.byKey.get(targetKey)
     if (!targetPokemon) return
 
-    const encounters = Array.isArray(
+    const pokemonEncounters = Array.isArray(
       targetPokemon.data?.location_area_encounters
     )
       ? targetPokemon.data.location_area_encounters
       : []
 
-    encounters.forEach((encounter) => {
-      const season = normalizeSeason(encounter.season)
+    pokemonEncounters.forEach(encounter => encounters.push({ targetPokemon, encounter }))
+  })
 
-      if (!seasonMatchesFilter(season, seasonFilter)) return
+  expandEncounterSeasons(encounters, seasonFilter).forEach(({ targetPokemon, encounter, season }) => {
+    const region = String(
+    encounter.region_name || 'Unknown Region'
+    )
 
-      const region = String(
-        encounter.region_name || 'Unknown Region'
+    // location_id is the unique identifier.
+    const locationId = String(
+    encounter.location_id || ''
+    ).trim()
+
+    // location_name_full is only used for display.
+    const location = String(
+    encounter.location_name_full ||
+    encounter.location_name ||
+    ''
+    ).trim()
+
+    if (!locationId || !location) return
+
+    const method = String(
+    encounter.type || 'Unknown'
+    )
+
+    const hordeType = getHordeType(encounter)
+
+    PERIODS.forEach((period) => {
+    if (
+      timeFilter !== 'All' &&
+      period.label !== timeFilter
+    ) {
+      return
+    }
+
+    const rarityField =
+      encounter[`rarity_${period.id}`]
+
+    const baseChance = parseRarityPercent(
+      rarityField,
+      encounter
+    )
+
+    if (baseChance <= 0) return
+
+    const weightedChance =
+      baseChance *
+      period.weight *
+      HORDE_WEIGHT[hordeType]
+
+    // Use location_id instead of location name.
+    const spotKey = [
+      region,
+      locationId,
+      season,
+      period.label,
+      method,
+      hordeType,
+    ].join('|')
+
+    const current =
+      windowAggregate.get(spotKey) || {
+        id: spotKey,
+        region: region,
+        locationId: locationId,
+        location: location,
+        season: season,
+        period: period.label,
+        periodWeight: period.weight,
+        method: method,
+        hordeType: hordeType,
+        hordeRank: getHordeRank(hordeType),
+        weightedChance: 0,
+        baseChance: 0,
+        species: new Map(),
+        minLevel: Number.POSITIVE_INFINITY,
+        maxLevel: Number.NEGATIVE_INFINITY,
+      }
+
+    current.baseChance += baseChance
+    current.weightedChance += weightedChance
+
+    current.species.set(
+      targetPokemon.displayName,
+      (
+        current.species.get(
+          targetPokemon.displayName
+        ) || 0
+      ) + baseChance
+    )
+
+    const minLevel = Number(
+      encounter.min_level
+    )
+
+    const maxLevel = Number(
+      encounter.max_level
+    )
+
+    if (Number.isFinite(minLevel)) {
+      current.minLevel = Math.min(
+        current.minLevel,
+        minLevel
       )
+    }
 
-      // location_id is the unique identifier.
-      const locationId = String(
-        encounter.location_id || ''
-      ).trim()
-
-      // location_name_full is only used for display.
-      const location = String(
-        encounter.location_name_full ||
-        encounter.location_name ||
-        ''
-      ).trim()
-
-      if (!locationId || !location) return
-
-      const method = String(
-        encounter.type || 'Unknown'
+    if (Number.isFinite(maxLevel)) {
+      current.maxLevel = Math.max(
+        current.maxLevel,
+        maxLevel
       )
+    }
 
-      const hordeType = getHordeType(encounter)
-
-      PERIODS.forEach((period) => {
-        if (
-          timeFilter !== 'All' &&
-          period.label !== timeFilter
-        ) {
-          return
-        }
-
-        const rarityField =
-          encounter[`rarity_${period.id}`]
-
-        const baseChance = parseRarityPercent(
-          rarityField,
-          encounter
-        )
-
-        if (baseChance <= 0) return
-
-        const weightedChance =
-          baseChance *
-          period.weight *
-          HORDE_WEIGHT[hordeType]
-
-        // Use location_id instead of location name.
-        const spotKey = [
-          region,
-          locationId,
-          season,
-          period.label,
-          method,
-          hordeType,
-        ].join('|')
-
-        const current =
-          windowAggregate.get(spotKey) || {
-            id: spotKey,
-            region: region,
-            locationId: locationId,
-            location: location,
-            season: season,
-            period: period.label,
-            periodWeight: period.weight,
-            method: method,
-            hordeType: hordeType,
-            hordeRank: getHordeRank(hordeType),
-            weightedChance: 0,
-            baseChance: 0,
-            species: new Map(),
-            minLevel: Number.POSITIVE_INFINITY,
-            maxLevel: Number.NEGATIVE_INFINITY,
-          }
-
-        current.baseChance += baseChance
-        current.weightedChance += weightedChance
-
-        current.species.set(
-          targetPokemon.displayName,
-          (
-            current.species.get(
-              targetPokemon.displayName
-            ) || 0
-          ) + baseChance
-        )
-
-        const minLevel = Number(
-          encounter.min_level
-        )
-
-        const maxLevel = Number(
-          encounter.max_level
-        )
-
-        if (Number.isFinite(minLevel)) {
-          current.minLevel = Math.min(
-            current.minLevel,
-            minLevel
-          )
-        }
-
-        if (Number.isFinite(maxLevel)) {
-          current.maxLevel = Math.max(
-            current.maxLevel,
-            maxLevel
-          )
-        }
-
-        windowAggregate.set(
-          spotKey,
-          current
-        )
-      })
+    windowAggregate.set(
+      spotKey,
+      current
+    )
     })
   })
 

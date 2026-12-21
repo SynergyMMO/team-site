@@ -528,7 +528,7 @@
   "huntPlanner": {
     "currentInGameState": "현재 게임 내 상태:",
     "hideOtherPokemon": "이 루트의 다른 포켓몬 숨기기",
-    "includedEvolutions": "포함된 진화:",
+    "includedEvolutions": "포함된 진화 전후 포켓몬:",
     "noAdditionalPokemon": "이 정확한 경로 창에서는 추가 포켓몬이 발견되지 않았습니다.",
     "noEncounters": "선택한 필터에 대한 만남이 없습니다.",
     "noHorde": "호드 없음",
@@ -539,7 +539,7 @@
     "priorityOrder": "우선순위는 항상",
     "priorityOrderDetails": "5배 호드 > 3배 호드 > 비호드",
     "rankedHuntSpot": "순위 사냥 장소",
-    "searchDescription": "최신 Pokédex 만남 데이터를 사용하여 포켓몬을 검색하여 최고의 사냥 장소 순위를 매기세요. 순위에는 해당 포켓몬과 모든 진화가 포함됩니다.",
+    "searchDescription": "최신 Pokédex 만남 데이터를 사용하여 포켓몬을 검색하여 최고의 사냥 장소 순위를 매기세요. 순위에는 해당 포켓몬과 진화 전후 포켓몬이 포함됩니다.",
     "season": "계절",
     "seasonalExclusiveDescription": "한 시즌에만 무리를 만날 수 있는 포켓몬입니다. GIF를 클릭하여 위치를 표시하세요.",
     "seasonalExclusives": "계절별 독점 상품",
