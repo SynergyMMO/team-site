@@ -12,7 +12,7 @@ export default function CurrentMembers({ auth }) {
   const [detailsDraft, setDetailsDraft] = useState({ discord: '', details: '' });
   const [isSavingDetails, setIsSavingDetails] = useState(false);
   const [detailsError, setDetailsError] = useState('');
-  const [newPlayer, setNewPlayer] = useState({ name: '' });
+  const [newPlayer, setNewPlayer] = useState({ name: '', discord: '', details: '' });
   const [showMembers, setShowMembers] = useState(false);
   const [search, setSearch] = useState("");
 
@@ -95,7 +95,8 @@ export default function CurrentMembers({ auth }) {
     }
   };
 
-  const handleAdd = async () => {
+  const handleAdd = async event => {
+    event.preventDefault();
     if (!newPlayer.name.trim()) return;
 
     if (!auth || (!auth.username && !auth.name)) {
@@ -106,7 +107,7 @@ export default function CurrentMembers({ auth }) {
     try {
       const success = await db.addMember(newPlayer);
       if (!success) console.error("Failed to add member.");
-      setNewPlayer({ name: '' });
+      setNewPlayer({ name: '', discord: '', details: '' });
     } catch (err) {
       console.error("Failed to add member:", err);
     }
@@ -168,12 +169,34 @@ export default function CurrentMembers({ auth }) {
 
       <div style={{ marginTop: 24 }}>
         <h2>Add New Player</h2>
-        <input
-          placeholder="Name"
-          value={newPlayer.name}
-          onChange={e => setNewPlayer({ ...newPlayer, name: e.target.value })}
-        />
-        <button onClick={handleAdd}>Add</button>
+        <form className={styles.addPlayerForm} onSubmit={handleAdd}>
+          <label>
+            Name
+            <input
+              placeholder="Name"
+              value={newPlayer.name}
+              onChange={e => setNewPlayer({ ...newPlayer, name: e.target.value })}
+            />
+          </label>
+          <label>
+            Discord
+            <input
+              placeholder="Discord username"
+              value={newPlayer.discord}
+              onChange={e => setNewPlayer({ ...newPlayer, discord: e.target.value })}
+            />
+          </label>
+          <label>
+            Details
+            <textarea
+              placeholder="Additional member information"
+              value={newPlayer.details}
+              onChange={e => setNewPlayer({ ...newPlayer, details: e.target.value })}
+              rows={4}
+            />
+          </label>
+          <button type="submit">Add</button>
+        </form>
       </div>
 
       {detailsPlayer && (

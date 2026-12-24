@@ -90,3 +90,35 @@ input {
 .error {
   color: #ffb3b3;
 }
+
+.addPlayerForm {
+  display: grid;
+  max-width: 480px;
+  gap: 12px;
+}
+
+.addPlayerForm label {
+  display: block;
+  font-weight: 600;
+}
+
+.addPlayerForm input,
+.addPlayerForm textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  font: inherit;
+}
+
+.addPlayerForm textarea {
+  padding: 8px 10px;
+  border: 1px solid #b2bec3;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.addPlayerForm button {
+  justify-self: start;
+  margin-left: 0;
+}
