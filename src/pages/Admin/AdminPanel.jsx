@@ -24,7 +24,7 @@ export default function AdminPanel() {
   const { t } = useTranslation()
   const { auth } = useAdmin()
   const navigate = useNavigate()
-  const [activeTab, setActiveTab] = useState('osw')
+  const [activeTab, setActiveTab] = useState('add')
   const { toast, show: showToast, dismiss: dismissToast } = useToast()
 
   const db = useAdminDB(auth)

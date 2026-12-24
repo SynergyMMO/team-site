@@ -9,6 +9,9 @@ node_modules
 # Production
 /dist
 /build
+/backups/
+/scripts/backupDatabases.mjs
+/scripts/backupDatabases.test.mjs
 
 # Misc
 .DS_Store
