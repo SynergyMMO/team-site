@@ -118,9 +118,6 @@
     }
   ],
   "exampleHits": [
-    { "team": "cobalion", "player": "TimmyTwoTaper", "pokemon": "Cobalion", "points": 100 },
-    { "team": "terrakion", "player": "QuisbyTV", "pokemon": "Terrakion", "points": 50 },
-    { "team": "virizion", "player": "SheepieNei", "pokemon": "Virizion", "points": 25 }
   ],
   "typeMatchTuesdayTypes": ["", ""],
   "pokedexEntryBonus": [
