@@ -1306,7 +1306,7 @@
       "singleSaturdays": "单周六",
       "typeMatchTuesdays": "周二比赛类型"
     },
-    "bonusDaysDescription": "奖励日从 UTC+14 的午夜开始，到 UTC-12 的当天结束时结束，跨所有时区共持续 50 小时。",
+    "bonusDaysDescription": "奖励日从 UTC+6 的午夜开始，到 UTC-6 的当天结束时结束，跨所有时区共持续 36 小时。",
     "bonusDaysTitle": "奖励日",
     "bossLabel": "传奇老大",
     "bossPowerDescription": "每一次闪亮的打击都会增强其团队的力量。条形显示相对于领先团队的力量。",

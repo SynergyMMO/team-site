@@ -968,7 +968,7 @@
       "singleSaturdays": "Sábados individuales",
       "typeMatchTuesdays": "Martes de coincidencia de tipo"
     },
-    "bonusDaysDescription": "Los días de bonificación comienzan a medianoche en UTC+14 y terminan cuando acaba el día en UTC-12, con una duración de 50 horas en todas las zonas horarias.",
+    "bonusDaysDescription": "Los días de bonificación comienzan a medianoche en UTC+6 y terminan cuando acaba el día en UTC-6, con una duración de 36 horas en todas las zonas horarias.",
     "bonusDaysTitle": "Días de bonificación",
     "bossLabel": "Jefe legendario",
     "bossPowerDescription": "Cada variocolor atrapado potencia a su equipo. Las barras muestran el poder en relación con el equipo líder.",

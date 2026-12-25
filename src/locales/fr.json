@@ -1306,7 +1306,7 @@
       "singleSaturdays": "Les samedis célibataires",
       "typeMatchTuesdays": "Type Match les mardis"
     },
-    "bonusDaysDescription": "Les jours bonus commencent à minuit en UTC+14 et se terminent à la fin de la journée en UTC-12, pour une durée de 50 heures sur tous les fuseaux horaires.",
+    "bonusDaysDescription": "Les jours bonus commencent à minuit en UTC+6 et se terminent à la fin de la journée en UTC-6, pour une durée de 36 heures sur tous les fuseaux horaires.",
     "bonusDaysTitle": "Jours bonus",
     "bossLabel": "Patron légendaire",
     "bossPowerDescription": "Chaque coup brillant dynamise son équipe. Les barres montrent la puissance par rapport à l’équipe leader.",

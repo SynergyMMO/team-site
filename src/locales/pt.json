@@ -1299,7 +1299,7 @@
       "singleSaturdays": "Sábados Individuais",
       "typeMatchTuesdays": "Terças de Correspondência de Tipo"
     },
-    "bonusDaysDescription": "Os dias de bônus começam à meia-noite em UTC+14 e terminam quando o dia acaba em UTC-12, durando 50 horas em todos os fusos horários.",
+    "bonusDaysDescription": "Os dias de bônus começam à meia-noite em UTC+6 e terminam quando o dia acaba em UTC-6, durando 36 horas em todos os fusos horários.",
     "bonusDaysTitle": "Dias Bônus",
     "bossLabel": "Chefe lendário",
     "bossPowerDescription": "Cada shiny capturado potencializa sua equipe. As barras mostram o poder em relação à equipe líder.",

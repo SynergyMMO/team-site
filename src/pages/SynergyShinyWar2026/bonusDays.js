@@ -14,8 +14,8 @@ const bonusDays = {
 }
 
 export function getCurrentBonusDays(now = new Date()) {
-  const firstDay = Math.floor((now.getTime() - 12 * 60 * 60 * 1000) / DAY_MS)
-  const lastDay = Math.floor((now.getTime() + 14 * 60 * 60 * 1000) / DAY_MS)
+  const firstDay = Math.floor((now.getTime() - 6 * 60 * 60 * 1000) / DAY_MS)
+  const lastDay = Math.floor((now.getTime() + 6 * 60 * 60 * 1000) / DAY_MS)
   const active = []
 
   for (let day = firstDay; day <= lastDay; day++) {

@@ -1306,7 +1306,7 @@
       "singleSaturdays": "Single lørdager",
       "typeMatchTuesdays": "Type Kamp tirsdager"
     },
-    "bonusDaysDescription": "Bonusdager starter ved midnatt i UTC+14 og slutter når dagen er over i UTC-12. De varer i 50 timer på tvers av alle tidssoner.",
+    "bonusDaysDescription": "Bonusdager starter ved midnatt i UTC+6 og slutter når dagen er over i UTC-6. De varer i 36 timer på tvers av alle tidssoner.",
     "bonusDaysTitle": "Bonusdager",
     "bossLabel": "Legendarisk sjef",
     "bossPowerDescription": "Hvert skinnende treff styrker laget sitt. Søyler viser kraft i forhold til det ledende laget.",

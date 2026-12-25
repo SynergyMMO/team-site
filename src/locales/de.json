@@ -1306,7 +1306,7 @@
       "singleSaturdays": "Einzelne Samstage",
       "typeMatchTuesdays": "Geben Sie „Match Tuesdays“ ein"
     },
-    "bonusDaysDescription": "Bonustage beginnen um Mitternacht in UTC+14 und enden nach Ablauf des Tages in UTC-12. Über alle Zeitzonen dauern sie 50 Stunden.",
+    "bonusDaysDescription": "Bonustage beginnen um Mitternacht in UTC+6 und enden nach Ablauf des Tages in UTC-6. Über alle Zeitzonen dauern sie 36 Stunden.",
     "bonusDaysTitle": "Bonustage",
     "bossLabel": "Legendärer Boss",
     "bossPowerDescription": "Jeder glänzende Treffer stärkt sein Team. Balken zeigen die Stärke im Verhältnis zum führenden Team an.",

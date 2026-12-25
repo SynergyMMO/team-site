@@ -1306,7 +1306,7 @@
       "singleSaturdays": "Single Saturdays",
       "typeMatchTuesdays": "Type Match Tuesdays"
     },
-    "bonusDaysDescription": "Bonus days start at midnight in UTC+14 and end after the day passes in UTC-12, lasting 50 hours across all time zones.",
+    "bonusDaysDescription": "Bonus days start at midnight in UTC+6 and end after the day passes in UTC-6, lasting 36 hours across all time zones.",
     "bonusDaysTitle": "Bonus Days",
     "bossLabel": "Legendary boss",
     "bossPowerDescription": "Every shiny hit powers up its team. Bars show power relative to the leading team.",
