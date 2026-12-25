@@ -31,7 +31,7 @@ const EventSwarmsTab = () => {
   const inputRef = useRef(null);
 
   const activeSeason = lnyPokemon.seasons.find((season) => season.id === activeSeasonId);
-  const catchLevel = activeSeasonId === "halloween" ? 40 : 30;
+  const catchLevel = activeSeasonId === "lunar-new-year" ? 30 : 40;
   const seasonPokemon = activeSeason?.pokemon ?? [];
   const filteredPokemon = seasonPokemon.filter((poke) =>
     poke.name.toLowerCase().includes(search.toLowerCase())
@@ -82,7 +82,7 @@ const EventSwarmsTab = () => {
           </>
         )}
         <p className={styles.infoBoxMuted} style={{ marginTop: '0.5rem' }}>
-          Level Balls are an effective but expensive way to catch difficult Pokémon, and require a level 30 Pokémon to be most effective. Tick the checkbox to include them.
+          Level Balls are an effective but expensive way to catch difficult Pokémon, and require a level {catchLevel} Pokémon to be most effective. Tick the checkbox to include them.
         </p>
         <div className={styles.levelBallRow}>
           <label className={styles.levelBallLabel}>
