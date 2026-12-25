@@ -24,3 +24,25 @@ test('bonus day heading and names resolve to translated strings in every locale'
     }
   }
 })
+
+test('timer strings resolve with the English fallback in every locale', async () => {
+  const localesDir = new URL('../../locales/', import.meta.url)
+  const files = (await readdir(localesDir)).filter(file => file.endsWith('.json'))
+  const english = JSON.parse(await readFile(new URL('en.json', localesDir), 'utf8'))
+  const keys = ['bonusDayTimer', 'bonusStartsIn', 'bonusEndsIn', 'timerDuration']
+
+  for (const file of files) {
+    const language = file.slice(0, -5)
+    const translation = JSON.parse(await readFile(new URL(file, localesDir), 'utf8'))
+    const i18n = i18next.createInstance()
+    await i18n.init({
+      lng: language,
+      fallbackLng: 'en',
+      resources: { en: { translation: english }, [language]: { translation } },
+    })
+    for (const key of keys) {
+      const fullKey = `synergyShinyWar2026.${key}`
+      assert.equal(i18n.exists(fullKey), true, `${language}: missing ${fullKey}`)
+    }
+  }
+})

@@ -249,6 +249,27 @@
   gap: 14px;
 }
 
+.timerList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timerList li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px;
+  border-left: 3px solid #e7c68b;
+  background: rgba(220, 163, 90, 0.08);
+}
+
+.timerList strong { color: #e7c68b; }
+.timerList span { color: #eee8f2; font-variant-numeric: tabular-nums; }
+
 .bonusDay {
   padding: 16px;
   border-left: 3px solid #e7c68b;

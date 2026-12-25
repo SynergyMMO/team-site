@@ -1308,6 +1308,9 @@
     },
     "bonusDaysDescription": "Bonus days start at midnight in UTC+6 and end after the day passes in UTC-6, lasting 36 hours across all time zones.",
     "bonusDaysTitle": "Bonus Days",
+    "bonusDayTimer": "Bonus Day Timer",
+    "bonusEndsIn": "Active · ends in {{duration}}",
+    "bonusStartsIn": "Starts in {{duration}}",
     "bossLabel": "Legendary boss",
     "bossPowerDescription": "Every shiny hit powers up its team. Bars show power relative to the leading team.",
     "captain": "Captain",
@@ -1340,6 +1343,7 @@
     "teamColumns": "Team columns",
     "teamRoster": "Team roster",
     "teams": "Teams",
+    "timerDuration": "{{days}}d {{hours}}h {{minutes}}m {{seconds}}s",
     "tierPoints": {
       "10": "10 points",
       "15": "15 points",

@@ -5,7 +5,7 @@ import { useDatabase } from '../../hooks/useDatabase'
 import { useTierData } from '../../hooks/useTierData'
 import { getLocalPokemonGif, onGifError } from '../../utils/pokemon'
 import warData from '../../data/synergy-shiny-war-2026.json'
-import { getCurrentBonusDays } from './bonusDays'
+import { getBonusDayTimers, getCurrentBonusDays } from './bonusDays'
 import { buildTeamRoster, buildWarResults } from './warResults'
 import OpeningCutscene from './OpeningCutscene'
 import styles from './SynergyShinyWar2026.module.css'
@@ -60,6 +60,46 @@ function BonusDay({ name, description }) {
       <strong>{name}</strong>
       <p>{description}</p>
     </div>
+  )
+}
+
+function BonusDayTimer({ t, tuesdayTypes }) {
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    const interval = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(interval)
+  }, [])
+
+  return (
+    <section className={styles.infoSection}>
+      <details className={styles.scoringDetails}>
+        <summary className={styles.summaryHeading}>
+          <span>{t('synergyShinyWar2026.bonusDayTimer')}</span>
+          <span className={styles.summaryChevron} aria-hidden="true">▼</span>
+        </summary>
+        <div className={styles.scoringContent}>
+          <p className={styles.bonusDescription}>{t('synergyShinyWar2026.bonusDaysDescription')}</p>
+          <ul className={styles.timerList}>
+            {getBonusDayTimers(now).map(({ key, active, remaining }) => {
+              const seconds = Math.ceil(remaining / 1000)
+              const duration = t('synergyShinyWar2026.timerDuration', {
+                days: Math.floor(seconds / 86400),
+                hours: Math.floor(seconds % 86400 / 3600),
+                minutes: Math.floor(seconds % 3600 / 60),
+                seconds: seconds % 60,
+              })
+              return (
+                <li key={key}>
+                  <strong>{t(`synergyShinyWar2026.bonusDays.${key}`)}{key === 'typeMatchTuesdays' && tuesdayTypes ? ` (${tuesdayTypes})` : ''}</strong>
+                  <span>{t(`synergyShinyWar2026.${active ? 'bonusEndsIn' : 'bonusStartsIn'}`, { duration })}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </details>
+    </section>
   )
 }
 
@@ -151,6 +191,8 @@ export default function SynergyShinyWar2026() {
           <p>{t('synergyShinyWar2026.wipWarning')}</p>
         <div className={styles.divider} aria-hidden="true"><span>✦</span></div>
       </header>
+
+      <BonusDayTimer t={t} tuesdayTypes={tuesdayTypes} />
 
       <section className={styles.arena} aria-labelledby="bosses-heading">
         <div className={styles.sectionHeading}>
