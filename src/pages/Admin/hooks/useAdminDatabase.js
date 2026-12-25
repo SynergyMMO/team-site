@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { API } from '../../../api/endpoints';
 import generationData from '../../../data/generation.json';
 import oswCaughtData from '../../../data/osw-caught.json';
+import { saveShinyDatabase } from './saveShinyDatabase.js';
 
 
 
@@ -175,6 +176,14 @@ export default function useAdminDB(auth) {
   const [isMembersLoading, setIsMembersLoading] = useState(false);
     // ---------------- POST HELPER ----------------
   const postData = useCallback(async (endpoint, payload) => {
+    if (endpoint === API.updateDatabase) {
+      const result = await saveShinyDatabase(payload);
+      if (result?.success || result?.databaseSaved) {
+        if (result.databaseSaved) setDatabase(payload.data);
+        await queryClient.invalidateQueries({ queryKey: ['database'] });
+      }
+      return result;
+    }
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -184,9 +193,6 @@ export default function useAdminDB(auth) {
     const text = await res.text();
     let result;
     try { result = JSON.parse(text); } catch { return text; }
-    if (endpoint === API.updateDatabase && result?.success) {
-      await queryClient.invalidateQueries({ queryKey: ['database'] });
-    }
     return result;
   }, [queryClient]);
 

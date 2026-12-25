@@ -21,6 +21,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node src/utils/sitemap-builder.js && vite build && node scripts/prerender.mjs",
+    "build:admin-worker": "esbuild cloudflare/admin-worker.js --bundle --format=esm --platform=browser --outfile=dist/admin-worker.js",
     "preview": "vite preview",
     "sitemap": "node src/utils/sitemap-builder.js",
     "MergeData": "node scripts/mergeShinyData.js",
@@ -60,6 +61,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.0",
+    "esbuild": "^0.25.12",
     "express": "^4.18.2",
     "open": "^9.1.0",
     "puppeteer": "^24.2.0",

@@ -15,6 +15,7 @@ export const API = {
   adminAccessConfig: `${WORKER_BASE}/access-config`,
   updateAdminAccessConfig: `${WORKER_BASE}/update-access-config`,
   updateDatabase: `${WORKER_BASE}/update-database`,
+  updateShinyWarResults: `${WORKER_BASE}/update-synergy-shiny-war-2026`,
   updateStreamers: `${WORKER_BASE}/update-streamers`,
   bounties: `${WORKER_BASE}/bounties`,       
   updateBounties: `${WORKER_BASE}/update-bounties`,
