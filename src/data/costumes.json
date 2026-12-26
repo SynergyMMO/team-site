@@ -50,6 +50,41 @@
     }
   },
   {
+    "id": "446",
+    "name": "Munchlax",
+    "costume": "Costumed Munchlax",
+    "dexNumber": 446,
+    "files": { "front": "446-f-n-b", "back": "446-b-n-b" }
+  },
+  {
+    "id": "143",
+    "name": "Snorlax",
+    "costume": "Costumed Snorlax",
+    "dexNumber": 143,
+    "files": { "front": "143-f-n-b", "back": "143-b-n-b" }
+  },
+  {
+    "id": "147",
+    "name": "Dratini",
+    "costume": "Costumed Dratini",
+    "dexNumber": 147,
+    "files": { "front": "147-f-n-b", "back": "147-b-n-b" }
+  },
+  {
+    "id": "148",
+    "name": "Dragonair",
+    "costume": "Costumed Dragonair",
+    "dexNumber": 148,
+    "files": { "front": "148-f-n-b", "back": "148-b-n-b" }
+  },
+  {
+    "id": "149",
+    "name": "Dragonite",
+    "costume": "Costumed Dragonite",
+    "dexNumber": 149,
+    "files": { "front": "149-f-n-b", "back": "149-b-n-b" }
+  },
+  {
     "id": "443",
     "name": "Gible",
     "costume": "Pirate Gible",
@@ -98,6 +133,20 @@
       "front": "448-f-n-b",
       "back": "448-b-n-b"
     }
+  },
+  {
+    "id": "459",
+    "name": "Snover",
+    "costume": "Costumed Snover",
+    "dexNumber": 459,
+    "files": { "front": "459-f-n-f", "back": "459-b-n-f" }
+  },
+  {
+    "id": "460",
+    "name": "Abomasnow",
+    "costume": "Costumed Abomasnow",
+    "dexNumber": 460,
+    "files": { "front": "460-f-n-f", "back": "460-b-n-f" }
   },
     {
     "id": "215",

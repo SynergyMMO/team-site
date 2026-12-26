@@ -97,7 +97,7 @@
 }
 
 .costumeSprite {
-  transform: translateY(-48%) scale(2.5);
+  image-rendering: pixelated;
 }
 
 .clickable {

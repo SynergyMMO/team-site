@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom'
 import InfoBox from '../InfoBox/InfoBox'
 import costumesData from '../../data/costumes.json'
 import { getLocalPokemonGif, onGifError, getBasePokemonName } from '../../utils/pokemon'
+import { getAssetUrl } from '../../utils/assets'
+import { getBattleCostumePath } from '../../utils/costumeSprites'
 import styles from './ShinyItem.module.css'
 
 // Mapping of traits to CSS classes
@@ -16,15 +18,14 @@ const TRAIT_CLASSES = {
 // Mapping of icons — use base URL prefix for public asset paths
 const BASE = import.meta.env.BASE_URL || '/'
 const COSTUME_SPRITE_BASES = new Map(
-  costumesData.map(({ name, files }) => [name.toLowerCase(), files.front])
+  costumesData.map(costume => [costume.name.toLowerCase(), costume])
 )
 
 function getCostumeSpritePath(pokemon) {
-  const spriteBase = COSTUME_SPRITE_BASES.get(String(pokemon || '').trim().toLowerCase())
-  if (!spriteBase) return null
+  const costume = COSTUME_SPRITE_BASES.get(String(pokemon || '').trim().toLowerCase())
+  if (!costume) return null
 
-  const shinySpriteBase = spriteBase.replace('-n-', '-s-').replace(/-f$/, '-m')
-  return `${BASE}images/Shiny Showcase/costumes/${shinySpriteBase}-1.webp`
+  return getAssetUrl(getBattleCostumePath(costume, { shiny: true, gender: 'm' }))
 }
 
 const ICON_MAP = {

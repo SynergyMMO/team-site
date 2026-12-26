@@ -388,10 +388,25 @@
     "winter": "Winter"
   },
   "costumeViewer": {
+    "back": "Back",
+    "battleBack": "Show battle back sprite",
+    "battleSprite": "Battle sprite",
+    "choose": "Choose a Pokémon",
     "costume": "Costume",
+    "female": "Female",
+    "followerSprite": "follower sprite",
+    "followerSprites": "Follower sprites",
+    "front": "Front",
+    "gender": "Gender",
+    "male": "Male",
+    "left": "Left",
+    "monsterIcon": "Monster icon",
     "ninja": "Ninja",
     "pirate": "Pirate",
     "royal": "Royal",
+    "right": "Right",
+    "shiny": "Shiny",
+    "subtitle": "Explore battle sprites, followers and icons in every available style.",
     "title": "Costume Viewer"
   },
   "credits": {
