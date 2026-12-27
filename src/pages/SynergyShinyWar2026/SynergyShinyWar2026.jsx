@@ -6,7 +6,7 @@ import { useTierData } from '../../hooks/useTierData'
 import { getLocalPokemonGif, onGifError } from '../../utils/pokemon'
 import warData from '../../data/synergy-shiny-war-2026.json'
 import { getBonusDayTimers, getCurrentBonusDays } from './bonusDays'
-import { buildTeamRoster, buildWarResults } from './warResults'
+import { buildMvpRanking, buildTeamRoster, buildWarResults } from './warResults'
 import OpeningCutscene from './OpeningCutscene'
 import styles from './SynergyShinyWar2026.module.css'
 
@@ -135,6 +135,7 @@ export default function SynergyShinyWar2026() {
     () => data ? buildWarResults(data, warData.teams, tierPoints, tierLookup, warData.exampleHits, warData.pokedexEntryBonus) : null,
     [data, tierPoints, tierLookup]
   )
+  const mvps = useMemo(() => buildMvpRanking(results?.hits || []), [results])
   const teams = results?.teams || warData.teams.map(team => ({ ...team, roster: buildTeamRoster(team) }))
   const leadingScore = results ? Math.max(0, ...teams.map(team => team.points)) : 0
   const tuesdayTypes = warData.typeMatchTuesdayTypes.filter(Boolean).map(type =>
@@ -341,6 +342,7 @@ export default function SynergyShinyWar2026() {
           
           <button type="button" aria-pressed={hitView === 'teams'} onClick={() => setHitView('teams')}>{t('synergyShinyWar2026.teamColumns')}</button>
           <button type="button" aria-pressed={hitView === 'all'} onClick={() => setHitView('all')}>{t('synergyShinyWar2026.allHits')}</button>
+          <button type="button" aria-pressed={hitView === 'mvp'} onClick={() => setHitView('mvp')}>MVP</button>
         </div>
         {isPending ? (
           <div className={styles.empty} role="status">
@@ -364,7 +366,28 @@ export default function SynergyShinyWar2026() {
               )
             })}
           </div>
-        ) : results?.hits.length ? (
+        ) : hitView === 'mvp' && mvps.length ? (
+          <ol className={styles.mvpList}>
+            {mvps.map((member, index) => {
+              const team = teams.find(entry => entry.id === member.team)
+              return (
+                <li key={member.key} className={`${styles.mvp} ${index < 3 ? styles[`mvpRank${index + 1}`] : ''}`}>
+                  <span className={styles.mvpRank} aria-hidden="true">#{index + 1}</span>
+                  <div className={styles.mvpMember}>
+                    <strong>{member.name}</strong>
+                    <span>{team?.name || member.team}</span>
+                  </div>
+                  <div className={styles.mvpShinies}>
+                    {member.hits.map(hit => (
+                      <img key={hit.id} src={getLocalPokemonGif(hit.pokemon)} onError={onGifError(hit.pokemon)} alt={hit.pokemon} title={hit.pokemon} width="56" height="56" loading="lazy" />
+                    ))}
+                  </div>
+                  <strong className={styles.mvpPoints}>{member.points.toLocaleString()} {t('synergyShinyWar2026.pts')}</strong>
+                </li>
+              )
+            })}
+          </ol>
+        ) : hitView !== 'mvp' && results?.hits.length ? (
           <div className={styles.hitList}>
             {results.hits.map(hit => {
               const team = teams.find(entry => entry.id === hit.team)

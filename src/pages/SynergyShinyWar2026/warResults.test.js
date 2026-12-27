@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildTeamRoster, buildWarResults } from './warResults.js'
+import { buildMvpRanking, buildTeamRoster, buildWarResults } from './warResults.js'
 import { calculateShinyPoints } from '../../utils/points.js'
 
 const teams = [
@@ -9,6 +9,23 @@ const teams = [
 ]
 const tierPoints = { 'Tier 1': 45, 'Tier 5': 10 }
 const tierLookup = { pikachu: 'Tier 5', eevee: 'Tier 1' }
+
+test('ranks members by their combined hit points, including zero-point and example hits', () => {
+  const hits = [
+    { id: '1', team: 'cobalion', player: ' Captain ', pokemon: 'Pikachu', points: 10 },
+    { id: '2', team: 'virizion', player: 'Other', pokemon: 'Eevee', points: 45 },
+    { id: '3', team: 'cobalion', player: 'CAPTAIN', pokemon: 'Eevee', points: 50, example: true },
+    { id: '4', team: 'cobalion', player: 'Hunter', pokemon: 'Pikachu', points: 0 },
+    { id: '5', team: 'virizion', player: 'Other', pokemon: 'Pikachu', points: 0 },
+  ]
+  const ranking = buildMvpRanking(hits)
+  assert.deepEqual(ranking.map(member => [member.name, member.points, member.hits.map(hit => hit.id)]), [
+    ['Captain', 60, ['1', '3']],
+    ['Other', 45, ['2', '5']],
+    ['Hunter', 0, ['4']],
+  ])
+  assert.deepEqual(buildMvpRanking([]), [])
+})
 
 test('scores captain and roster catches once, filters UTC boundaries, and sorts by points', () => {
   const database = {

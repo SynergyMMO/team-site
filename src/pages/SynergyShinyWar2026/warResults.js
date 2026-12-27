@@ -36,6 +36,20 @@ export function buildTeamRoster(team, hits = null) {
   return [...members.values()].sort((a, b) => b.points - a.points)
 }
 
+export function buildMvpRanking(hits) {
+  const members = new Map()
+  for (const hit of hits) {
+    const key = `${hit.team}:${hit.player.trim().toLowerCase()}`
+    if (!members.has(key)) {
+      members.set(key, { key, name: hit.player.trim(), team: hit.team, points: 0, hits: [] })
+    }
+    const member = members.get(key)
+    member.points += hit.points
+    member.hits.push(hit)
+  }
+  return [...members.values()].sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
+}
+
 export function buildWarResults(database, teams, tierPoints, tierLookup, exampleHits = [], pokedexEntryBonus = []) {
   const players = new Map(
     Object.entries(database).map(([name, data]) => [name.trim().toLowerCase(), { name, data }])
