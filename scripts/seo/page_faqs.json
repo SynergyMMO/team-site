@@ -443,6 +443,20 @@
         "question": "Are broken particles handled specially?",
         "answer": "Broken particles display a notice instead of the video so you know if a particle is currently broken in-game and does not show correctly."
       }
+    ],
+    "/ball-animation-viewer": [
+      {
+        "question": "What is the Ball Animation Viewer?",
+        "answer": "The Ball Animation Viewer lets you browse and watch PokeMMO Poké Ball animations."
+      },
+      {
+        "question": "Can I control the animation playback speed?",
+        "answer": "Yes. Choose from 50%, 75%, 100%, 150%, or 200% playback speed."
+      },
+      {
+        "question": "How do I switch between ball animations?",
+        "answer": "Select a ball from the picker or use the Previous and Next buttons."
+      }
     ]
   },
   "DYNAMIC_FAQS": {

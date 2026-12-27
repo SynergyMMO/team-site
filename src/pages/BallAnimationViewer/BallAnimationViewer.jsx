@@ -35,10 +35,11 @@ const BALLS = BALL_NAMES.map((name) => ({
   id: name,
   fileName: `${name}BALL.mp4`,
   iconFileName: `${name}ball.webp`,
-  label: `${name === 'poke' ? 'Poké' : name[0].toUpperCase() + name.slice(1)} Ball`,
 }))
 
 const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.5, 2]
+
+const getBallLabel = (ball, t) => t(`ballAnimationViewer.balls.${ball.id}`)
 
 export default function BallAnimationViewer() {
   const { t } = useTranslation()
@@ -47,8 +48,8 @@ export default function BallAnimationViewer() {
   const videoRef = useRef(null)
 
   useDocumentHead({
-    title: 'Ball Animation Viewer - Team Synergy',
-    description: 'Browse and watch PokeMMO Poké Ball animations, with playback and speed controls.',
+    title: t('ballAnimationViewer.metaTitle'),
+    description: t('ballAnimationViewer.metaDescription'),
     canonicalPath: '/ball-animation-viewer',
     robots: 'index, follow',
   })
@@ -69,16 +70,18 @@ export default function BallAnimationViewer() {
     <div className={styles.container}>
       <header className={styles.pageHeader}>
         <h1>{t('navigation.ballAnimations')}</h1>
-        <p>Browse and watch all {BALLS.length} available Poké Ball animations.</p>
+        <p>{t('ballAnimationViewer.description', { count: BALLS.length })}</p>
       </header>
 
       <div className={styles.creditBanner}>
-        Thanks to Mysto for recording the videos and for the idea for this viewer.
+        {t('ballAnimationViewer.credit')}
       </div>
 
       <div className={styles.layout}>
         <section className={styles.catalog} aria-labelledby="ball-list-heading">
-          <h2 id="ball-list-heading">Available Balls <span>{BALLS.length}</span></h2>
+          <h2 id="ball-list-heading">
+            {t('ballAnimationViewer.availableBalls')} <span>{BALLS.length}</span>
+          </h2>
           <div className={styles.ballGrid}>
             {BALLS.map((ball) => (
               <button
@@ -98,17 +101,22 @@ export default function BallAnimationViewer() {
                     />
                   )}
                 </span>
-                <span className={styles.ballName}>{ball.label}</span>
+                <span className={styles.ballName}>{getBallLabel(ball, t)}</span>
               </button>
             ))}
           </div>
         </section>
 
-        <section className={styles.viewer} aria-label={`${selectedBall.label} animation`}>
+        <section
+          className={styles.viewer}
+          aria-label={t('ballAnimationViewer.selectedAnimation', {
+            ball: getBallLabel(selectedBall, t),
+          })}
+        >
           <header className={styles.viewerHeader}>
             <div>
-              <span className={styles.viewerEyebrow}>Ball animation</span>
-              <h2>{selectedBall.label}</h2>
+              <span className={styles.viewerEyebrow}>{t('ballAnimationViewer.animation')}</span>
+              <h2>{getBallLabel(selectedBall, t)}</h2>
             </div>
             <div className={styles.navigation}>
               <button type="button" onClick={() => selectAdjacentBall(-1)}>
@@ -132,12 +140,15 @@ export default function BallAnimationViewer() {
               preload="metadata"
               playsInline
             >
-              Your browser does not support the video tag.
+              {t('ballAnimationViewer.videoUnsupported')}
             </video>
           </div>
 
-          <div className={styles.speedControls} aria-label="Playback speed">
-            <span>Playback speed</span>
+          <div
+            className={styles.speedControls}
+            aria-label={t('ballAnimationViewer.playbackSpeed')}
+          >
+            <span>{t('ballAnimationViewer.playbackSpeed')}</span>
             {PLAYBACK_SPEEDS.map((speed) => (
               <button
                 key={speed}
