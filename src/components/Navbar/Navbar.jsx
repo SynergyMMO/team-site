@@ -42,6 +42,7 @@ const NAV_ITEMS = [
       { to: '/shiny-odds/', labelKey: 'navigation.shinyOdds' },
       { to: '/sprite-recolour/', labelKey: 'navigation.spriteRecolour' },
       { to: '/particle-viewer/', labelKey: 'navigation.particleViewer' },
+      { to: '/ball-animation-viewer/', labelKey: 'navigation.ballAnimations' },
       { to: '/costume-viewer/', labelKey: 'navigation.costumeViewer' },
     ]
   },

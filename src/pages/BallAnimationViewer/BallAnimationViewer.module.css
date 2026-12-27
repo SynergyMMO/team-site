@@ -1,0 +1,264 @@
+.container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(112, 92, 210, 0.15), transparent 38%),
+    radial-gradient(ellipse at 0% 35%, rgba(64, 112, 190, 0.1), transparent 42%);
+}
+
+.pageHeader {
+  margin-bottom: 1rem;
+}
+
+.pageHeader h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+.pageHeader p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.creditBanner {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(156, 175, 255, 0.32);
+  border-radius: 12px;
+  background: linear-gradient(110deg, rgba(102, 126, 234, 0.2), rgba(71, 63, 125, 0.16));
+  color: #e5e9ff;
+  box-shadow: 0 8px 28px rgba(5, 8, 24, 0.2);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.catalog,
+.viewer {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid rgba(200, 205, 255, 0.16);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(35, 38, 75, 0.82), rgba(16, 19, 40, 0.84));
+  box-shadow: 0 18px 45px rgba(2, 5, 20, 0.28), inset 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+.catalog h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+}
+
+.catalog h2 span {
+  color: #b6c3ff;
+  font-size: 0.85rem;
+}
+
+.ballGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-height: 700px;
+  overflow-y: auto;
+  padding: 0.15rem 0.35rem 0.15rem 0.1rem;
+  scrollbar-color: #756cae rgba(255, 255, 255, 0.05);
+  scrollbar-width: thin;
+}
+
+.ballGrid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ballGrid::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ballGrid::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #aaa0ed, #6d64a4) padding-box;
+}
+
+.ballButton {
+  display: flex;
+  min-width: 0;
+  min-height: 64px;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.ballButton:hover {
+  transform: translateY(-2px);
+  border-color: rgba(182, 195, 255, 0.5);
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(255, 255, 255, 0.06));
+  box-shadow: 0 8px 20px rgba(6, 8, 28, 0.22);
+}
+
+.ballButton.active {
+  transform: translateY(-1px);
+  border-color: #9cafff;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.34), rgba(82, 71, 139, 0.25));
+  box-shadow: 0 0 0 1px rgba(156, 175, 255, 0.12), 0 8px 24px rgba(73, 73, 174, 0.2);
+}
+
+.ballIconFrame {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(207, 212, 255, 0.14);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 194, 255, 0.14), rgba(255, 255, 255, 0.025) 70%);
+}
+
+.ballIcon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.ballName {
+  min-width: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.viewerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.viewerHeader h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.7rem;
+}
+
+.viewerEyebrow {
+  color: #b6c3ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.navigation,
+.speedControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navigation button,
+.speedControls button {
+  min-height: 40px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(190, 183, 255, 0.42);
+  border-radius: 9px;
+  background: linear-gradient(145deg, #655b98, #45406f);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(5, 7, 25, 0.2), inset 0 1px rgba(255, 255, 255, 0.12);
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.navigation button:hover,
+.speedControls button:hover,
+.speedControls button.speedActive {
+  transform: translateY(-1px);
+  border-color: #c7d0ff;
+  background: linear-gradient(145deg, #796fb1, #554d87);
+  box-shadow: 0 7px 18px rgba(5, 7, 25, 0.3), inset 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.ballButton:focus-visible,
+.navigation button:focus-visible,
+.speedControls button:focus-visible {
+  outline: 2px solid #d7ddff;
+  outline-offset: 3px;
+}
+
+.animationPreview {
+  display: grid;
+  min-height: 320px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(190, 183, 255, 0.13);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(94, 82, 156, 0.23), transparent 58%),
+    linear-gradient(145deg, rgba(9, 12, 29, 0.96), rgba(25, 24, 52, 0.92));
+  box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.28);
+}
+
+.animationPreview video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.speedControls {
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.speedControls button {
+  min-width: 58px;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ballGrid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    max-height: 230px;
+  }
+
+  .viewerHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .animationPreview {
+    min-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ballButton,
+  .navigation button,
+  .speedControls button {
+    transition: none;
+  }
+}

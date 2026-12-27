@@ -42,7 +42,7 @@ export default function ParticleViewer() {
     if (videoRef.current) {
       videoRef.current.playbackRate = playbackSpeed
     }
-  }, [playbackSpeed])
+  }, [playbackSpeed, selectedParticle])
 
   useEffect(() => {
     if (!videoRef.current) {
@@ -88,19 +88,30 @@ export default function ParticleViewer() {
     setSelectedParticle(particle)
   }
 
+  const selectAdjacentParticle = (direction) => {
+    const currentIndex = particlesData.findIndex(
+      (particle) => particle.name === selectedParticle.name,
+    )
+    const nextIndex = (currentIndex + direction + particlesData.length) % particlesData.length
+    handlePlayVideo(particlesData[nextIndex])
+  }
+
   return (
     <div className={styles.container}>
-      <h1>{t('particleViewer.title')}</h1>
+      <header className={styles.pageHeader}>
+        <h1>{t('particleViewer.title')}</h1>
+        <p>Explore in-game particle effects from PokeMMO. Select a particle to view its animation.</p>
+      </header>
+
       <div className={styles.creditBanner}>
         <p>Special thanks to Dracula for helping me record the particles.</p>
         <p>Special thanks to Coffee (IGN Evolution) for lending us the Pokemon!</p>
       </div>
 
-      {/* Legend */}
-      <div className={styles.legend}>
+      <div className={styles.legend} role="note">
         <div className={styles.legendItem}>
-          <img 
-            src={getAssetUrl('images/Shiny Showcase/egg.png')} 
+          <img
+            src={getAssetUrl('images/Shiny Showcase/egg.png')}
             alt="Breed Only"
             className={styles.legendIcon}
           />
@@ -108,133 +119,101 @@ export default function ParticleViewer() {
         </div>
       </div>
 
-      <p className={styles.description}>
-        Explore in-game particle effects from PokeMMO. Select a particle to view its animation.
-      </p>
-      {/* Particles List placed under description, compact grid to fit on one page */}
-      <div className={styles.particlesList}>
-        <h3>Available Particles</h3>
-        <div className={styles.particlesGrid}>
-          {particlesData.map((particle, index) => (
-            <button
-              key={index}
-              className={`${styles.particleItem} ${
-                selectedParticle?.name === particle.name ? styles.active : ''
-              }`}
-              onClick={() => handlePlayVideo(particle)}
-            >
-              <div className={styles.iconContainer}>
-                {particle.icon && (
-                  <img 
-                    src={getAssetUrl(`images/particles_icon/${particle.icon}`)} 
-                    alt={particle.name}
-                    className={styles.particleIcon}
-                  />
-                )}
-              </div>
-              {particle.breed && (
-                <img 
-                  src={getAssetUrl('images/Shiny Showcase/egg.png')} 
-                  alt="Breed Only"
-                  className={styles.breedIcon}
-                />
-              )}
-              <div className={styles.particleName}>{particle.name}</div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className={styles.mainContent}>
-        {/* Video Player Section */}
-        <div className={styles.videoSection}>
-          <div className={styles.videoFrame}>
-            {selectedParticle && (
-              <>
-                <div className={styles.videoFrameHeader}>
-                  <h2>{selectedParticle.name}</h2>
-                </div>
-                <div className={styles.videoPlayer}>
-                  {selectedParticle.broken ? (
-                    <div className={styles.brokenNotice}>
-                      This particle is currently broken in game and does not display correctly.
-                    </div>
-                  ) : (
-                    <>
-                      <video
-                        ref={videoRef}
-                        src={getParticleVideoUrl(selectedParticle.name)}
-                        width="100%"
-                        height="auto"
-                        controls
-                        autoPlay
-                        muted
-                        loop
-                        preload="auto"
-                        playsInline
-                      >
-                        Your browser does not support the video tag.
-                      </video>
-                      <div className={styles.hiddenPreloadVideos} aria-hidden="true">
-                        {getAdjacentVideoUrls().map((href) => (
-                          <video
-                            key={href}
-                            src={href}
-                            muted
-                            preload="auto"
-                            playsInline
-                            className={styles.hiddenPreloadVideo}
-                          />
-                        ))}
-                      </div>
-                    </>
+      <div className={styles.layout}>
+        <section className={styles.catalog} aria-labelledby="particle-list-heading">
+          <h2 id="particle-list-heading">
+            Available Particles <span>{particlesData.length}</span>
+          </h2>
+          <div className={styles.particlesGrid}>
+            {particlesData.map((particle) => (
+              <button
+                key={particle.name}
+                type="button"
+                className={`${styles.particleItem} ${
+                  selectedParticle?.name === particle.name ? styles.active : ''
+                }`}
+                onClick={() => handlePlayVideo(particle)}
+                aria-pressed={selectedParticle?.name === particle.name}
+              >
+                <span className={styles.iconContainer}>
+                  {particle.icon && (
+                    <img
+                      src={getAssetUrl(`images/particles_icon/${particle.icon}`)}
+                      alt=""
+                      className={styles.particleIcon}
+                      loading="lazy"
+                    />
                   )}
-                </div>
-                <div className={styles.videoFrameFooter}>
-                  <button 
-                    className={styles.navButton}
-                    onClick={() => {
-                      const currentIndex = particlesData.findIndex(p => p.name === selectedParticle.name)
-                      const prevIndex = currentIndex === 0 ? particlesData.length - 1 : currentIndex - 1
-                      handlePlayVideo(particlesData[prevIndex])
-                    }}
-                  >
-                    ◀ {t('common.previous')}
-                  </button>
-                  <button 
-                    className={styles.navButton}
-                    onClick={() => {
-                      const currentIndex = particlesData.findIndex(p => p.name === selectedParticle.name)
-                      const nextIndex = currentIndex === particlesData.length - 1 ? 0 : currentIndex + 1
-                      handlePlayVideo(particlesData[nextIndex])
-                    }}
-                  >
-                    {t('common.next')} ▶
-                  </button>
-                </div>
-                <div className={styles.speedControls}>
-                  <span className={styles.speedLabel}>Playback Speed</span>
-                  {[0.5, 0.75, 1, 1.5, 2].map((speed) => (
-                    <button
-                      key={speed}
-                      className={`${styles.speedButton} ${playbackSpeed === speed ? styles.speedButtonActive : ''}`}
-                      onClick={() => setPlaybackSpeed(speed)}
-                      type="button"
-                    >
-                      {speed * 100}%
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
+                  {particle.breed && (
+                    <img
+                      src={getAssetUrl('images/Shiny Showcase/egg.png')}
+                      alt=""
+                      className={styles.breedIcon}
+                    />
+                  )}
+                </span>
+                <span className={styles.particleName}>{particle.name}</span>
+              </button>
+            ))}
           </div>
-          {selectedParticle && (
-            <div className={styles.particleInfo}>
+        </section>
+
+        <section className={styles.viewer} aria-label={`${selectedParticle.name} particle animation`}>
+          <header className={styles.viewerHeader}>
+            <div>
+              <span className={styles.viewerEyebrow}>
+                Particle {particlesData.findIndex((particle) => particle.name === selectedParticle.name) + 1} of {particlesData.length}
+              </span>
               <h2>{selectedParticle.name}</h2>
               <p>{selectedParticle.description}</p>
             </div>
-          )}
-        </div>
+            <div className={styles.navigation}>
+              <button type="button" onClick={() => selectAdjacentParticle(-1)}>
+                {t('common.previous')}
+              </button>
+              <button type="button" onClick={() => selectAdjacentParticle(1)}>
+                {t('common.next')}
+              </button>
+            </div>
+          </header>
+
+          <div className={styles.animationPreview}>
+            {selectedParticle.broken ? (
+              <div className={styles.brokenNotice}>
+                This particle is currently broken in game and does not display correctly.
+              </div>
+            ) : (
+              <video
+                key={selectedParticle.name}
+                ref={videoRef}
+                src={getParticleVideoUrl(selectedParticle.name)}
+                controls
+                autoPlay
+                muted
+                loop
+                preload="metadata"
+                playsInline
+              >
+                Your browser does not support the video tag.
+              </video>
+            )}
+          </div>
+
+          <div className={styles.speedControls} aria-label="Playback speed">
+            <span className={styles.speedLabel}>Playback speed</span>
+            {[0.5, 0.75, 1, 1.5, 2].map((speed) => (
+              <button
+                key={speed}
+                className={`${styles.speedButton} ${playbackSpeed === speed ? styles.speedButtonActive : ''}`}
+                onClick={() => setPlaybackSpeed(speed)}
+                type="button"
+                aria-pressed={playbackSpeed === speed}
+              >
+                {speed * 100}%
+              </button>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   )
