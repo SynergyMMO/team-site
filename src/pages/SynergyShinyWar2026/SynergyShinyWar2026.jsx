@@ -91,7 +91,7 @@ function BonusDayTimer({ t, tuesdayTypes }) {
               })
               return (
                 <li key={key}>
-                  <strong>{t(`synergyShinyWar2026.bonusDays.${key}`)}{key === 'typeMatchTuesdays' && tuesdayTypes ? ` (${tuesdayTypes})` : ''}</strong>
+                  <strong>{t(`synergyShinyWar2026.bonusDays.${key}`)}{active && key === 'typeMatchTuesdays' && tuesdayTypes ? ` (${tuesdayTypes})` : ''}</strong>
                   <span>{t(`synergyShinyWar2026.${active ? 'bonusEndsIn' : 'bonusStartsIn'}`, { duration })}</span>
                 </li>
               )
