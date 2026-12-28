@@ -22,6 +22,25 @@ export default function PlayerStatsDropdown({ winners, data }) {
     }
   }, [isOpen])
 
+  const formatCaughtDate = (date) => {
+    const parsed = new Date(date)
+    if (Number.isNaN(parsed.getTime())) return null
+    return parsed.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+    })
+  }
+
+  const formatWeekRange = (range) => {
+    if (!range) return null
+    const firstDate = formatCaughtDate(range.firstDate)
+    const lastDate = formatCaughtDate(range.lastDate)
+    if (!firstDate || !lastDate) return null
+    return `${firstDate} to ${lastDate} (${range.days} ${range.days === 1 ? 'day' : 'days'})`
+  }
+
   const stats = [
     {
       title: 'The Luckiest Player!',
@@ -69,6 +88,7 @@ export default function PlayerStatsDropdown({ winners, data }) {
       player: winners.mostInWeek,
       value: `${winners.mostInWeek.mostInWeekCount} shinies`,
       pokemons: winners.mostInWeek.mostInWeekPokemons,
+      weekRange: formatWeekRange(winners.mostInWeek.mostInWeekRange),
     },
   ]
 
@@ -100,6 +120,11 @@ export default function PlayerStatsDropdown({ winners, data }) {
                 {stat.pokemons && stat.pokemons.length > 0 && (
                   <div className={styles.pokemons}>
                     {t('common.pokemon')}: <strong>{stat.pokemons.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(', ')}</strong>
+                  </div>
+                )}
+                {stat.weekRange && (
+                  <div className={styles.route}>
+                    Dates: <strong>{stat.weekRange}</strong>
                   </div>
                 )}
                 {stat.route && (

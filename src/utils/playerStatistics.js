@@ -1,5 +1,6 @@
 import tierPokemon from '../data/tier_pokemon.json'
 import generationData from '../data/generation.json'
+import { getMostInWeek } from './mostInWeek.js'
 
 const BLACKLISTED_PLAYERS = new Set([
 ])
@@ -487,39 +488,6 @@ const getLocationComparisonKey = (locationLabel) => {
     .trim()
 }
 
-const getMostInWeek = (shinyEntries) => {
-  if (shinyEntries.length === 0) return { count: 0, pokemons: [] }
-
-  const datesWithShinies = shinyEntries
-    .filter((s) => s.date_caught)
-    .map((s) => ({
-      date: new Date(s.date_caught),
-      pokemon: s.Pokemon,
-    }))
-    .sort((a, b) => a.date - b.date)
-
-  if (datesWithShinies.length === 0) return { count: 0, pokemons: [] }
-
-  let maxInWeek = 0
-  let maxWeekPokemons = []
-
-  for (let i = 0; i < datesWithShinies.length; i++) {
-    const weekStart = datesWithShinies[i].date
-    const weekEnd = new Date(weekStart.getTime() + 7 * 24 * 60 * 60 * 1000)
-
-    const shiniesInWeek = datesWithShinies.filter(
-      (s) => s.date >= weekStart && s.date <= weekEnd
-    )
-
-    if (shiniesInWeek.length > maxInWeek) {
-      maxInWeek = shiniesInWeek.length
-      maxWeekPokemons = shiniesInWeek.map((s) => s.pokemon)
-    }
-  }
-
-  return { count: maxInWeek, pokemons: maxWeekPokemons }
-}
-
 export const getPlayerRanks = (data, playerName, externalData = {}) => {
   const stats = calculatePlayerStatistics(data)
   if (!stats || !playerName) return null
@@ -854,6 +822,7 @@ export const calculatePlayerStatistics = (data) => {
       topRoute,
       mostInWeekCount: weekData.count,
       mostInWeekPokemons: weekData.pokemons,
+      mostInWeekRange: weekData.range,
       singleEncounterCount,
       horde5xCount,
       fishingCount,

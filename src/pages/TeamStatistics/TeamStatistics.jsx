@@ -33,6 +33,26 @@ function formatPokemonName(name) {
     .join(' ')
 }
 
+function formatCaughtDate(date) {
+  const parsed = new Date(date)
+  if (Number.isNaN(parsed.getTime())) return null
+
+  return parsed.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
+function formatWeekRange(range) {
+  if (!range) return null
+  const firstDate = formatCaughtDate(range.firstDate)
+  const lastDate = formatCaughtDate(range.lastDate)
+  if (!firstDate || !lastDate) return null
+  return `${firstDate} to ${lastDate} (${range.days} ${range.days === 1 ? 'day' : 'days'})`
+}
+
 const PLAYER_LEADERBOARD_SECTIONS = [
   {
     key: 'luckiest',
@@ -85,7 +105,13 @@ const PLAYER_LEADERBOARD_SECTIONS = [
     titleKey: 'statistics.mostInWeek',
     subtitleKey: 'statistics.mostInWeekSubtitle',
     value: (entry) => `${entry.mostInWeekCount} shinies`,
-    extra: (entry) => entry.mostInWeekPokemons?.length ? `Pokemon: ${entry.mostInWeekPokemons.map(formatPokemonName).join(', ')}` : null,
+    extra: (entry) => {
+      const range = formatWeekRange(entry.mostInWeekRange)
+      const pokemon = entry.mostInWeekPokemons?.length
+        ? `Pokemon: ${entry.mostInWeekPokemons.map(formatPokemonName).join(', ')}`
+        : null
+      return [pokemon, range].filter(Boolean).join(' | ')
+    },
   },
   {
     key: 'mostSingleEncounters',
