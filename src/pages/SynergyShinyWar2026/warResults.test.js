@@ -291,12 +291,14 @@ test('sold and mystery ball catches ignore selected bonus days', () => {
   const result = buildWarResults({
     Captain: { shinies: {
       sold: { Pokemon: 'Pikachu', '2026 Team War': 'Yes', Sold: 'Yes', '2026 War Fishing Friday': 'Yes' },
+      safariFlee: { Pokemon: 'Sunkern', '2026 Team War': 'Yes', Safari: 'Yes', Sold: 'Yes', '2026 War Safari Sunday': 'Yes' },
       mystery: { Pokemon: 'Pikachu', '2026 Team War': 'Yes', MysteriousBall: 'Yes', '2026 War Safari Sunday': 'Yes' },
     } },
   }, teams, tierPoints, tierLookup)
 
   assert.deepEqual(result.hits.map(hit => hit.breakdown), [
     [{ source: 'MysteriousBall', points: 3 }],
+    [{ source: 'Flee', points: 1 }],
     [{ source: 'Sold', points: 0 }],
   ])
 })

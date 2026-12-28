@@ -73,7 +73,9 @@ export function buildWarResults(database, teams, tierPoints, tierLookup, example
       for (const [id, shiny] of Object.entries(player.data.shinies || {})) {
         if (!shiny.Pokemon || !isWarShiny(shiny)) continue
         let breakdown
-        if (shiny.Sold?.toLowerCase() === 'yes' || shiny.Flee?.toLowerCase() === 'yes') {
+        if (shiny.Safari?.toLowerCase() === 'yes' && shiny.Sold?.toLowerCase() === 'yes') {
+          breakdown = [{ source: 'Flee', points: 1 }]
+        } else if (shiny.Sold?.toLowerCase() === 'yes' || shiny.Flee?.toLowerCase() === 'yes') {
           breakdown = calculateShinyPointBreakdown(shiny, warTierPoints, tierLookup)
         } else if (shiny.MysteriousBall?.toLowerCase() === 'yes') {
           breakdown = [{ source: 'MysteriousBall', points: MYSTERY_BALL_POINTS }]
