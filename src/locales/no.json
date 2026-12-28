@@ -1421,7 +1421,7 @@
       "swarmPoints": "+5 poeng"
     },
     "traitBonuses": "Egenskapsbonuser",
-    "typeMatchDescription": "Typer vil bli valgt tilfeldig, hver skinnende matching av disse typene er verdt +1 poeng",
+    "typeMatchDescription": "Typer vil bli valgt tilfeldig, hver skinnende matching av disse typene er verdt +2 poeng",
     "unavailable": "Utilgjengelig",
     "waitingToRetry": "Venter på å prøve å laste inn presentasjonsresultater på nytt...",
     "wipWarning": "Denne siden er WIP og kan endres før arrangementet starter"

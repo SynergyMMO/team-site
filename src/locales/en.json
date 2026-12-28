@@ -1447,7 +1447,7 @@
       "swarmPoints": "+5 points"
     },
     "traitBonuses": "Trait Bonuses",
-    "typeMatchDescription": "Types will be selected at random, every shiny matching these types are worth +1 Points",
+    "typeMatchDescription": "Types will be selected at random, every shiny matching these types are worth +2 Points",
     "unavailable": "Unavailable",
     "waitingToRetry": "Waiting to retry loading showcase results...",
     "wipWarning": "This page is WIP and may be changed before the event begins"

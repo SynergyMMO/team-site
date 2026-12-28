@@ -1414,7 +1414,7 @@
       "swarmPoints": "+5 pontos"
     },
     "traitBonuses": "Bônus de Características",
-    "typeMatchDescription": "Os tipos serão selecionados aleatoriamente, cada shiny correspondente a esses tipos vale +1 Pontos",
+    "typeMatchDescription": "Os tipos serão selecionados aleatoriamente, cada shiny correspondente a esses tipos vale +2 Pontos",
     "unavailable": "Indisponível",
     "waitingToRetry": "Aguardando nova tentativa para carregar resultados do showcase...",
     "wipWarning": "Esta página está em desenvolvimento e pode ser alterada antes do início do evento"

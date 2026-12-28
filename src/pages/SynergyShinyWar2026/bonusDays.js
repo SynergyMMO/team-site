@@ -1,7 +1,7 @@
 const DAY_MS = 24 * 60 * 60 * 1000
 const OFFSET_MS = 6 * 60 * 60 * 1000
 export const WAR_BONUS_DAYS = [
-  { field: '2026 War Type Match Tuesday', key: 'typeMatchTuesdays', points: 1, weekday: 2 },
+  { field: '2026 War Type Match Tuesday', key: 'typeMatchTuesdays', points: 2, weekday: 2 },
   { field: '2026 War Fishing Friday', key: 'fishingFriday', points: 3, weekday: 5 },
   { field: '2026 War Single Saturday', key: 'singleSaturdays', points: 6, weekday: 6 },
   { field: '2026 War Safari Sunday', key: 'safariSunday', points: 10, weekday: 0 },

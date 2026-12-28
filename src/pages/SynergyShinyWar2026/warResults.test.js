@@ -276,15 +276,15 @@ test('adds only selected bonus days and shows all sources in team and roster tot
     { source: 'Tier 5', points: 10 },
     { source: 'Safari', points: 5 },
     { source: 'PokedexEntry', points: 10 },
-    { source: 'typeMatchTuesdays', points: 1 },
+    { source: 'typeMatchTuesdays', points: 2 },
     { source: 'fishingFriday', points: 3 },
     { source: 'singleSaturdays', points: 6 },
     { source: 'safariSunday', points: 10 },
   ])
-  assert.equal(result.hits[0].points, 45)
+  assert.equal(result.hits[0].points, 46)
   assert.equal(result.hits[1].points, 20)
-  assert.equal(result.teams[0].points, 65)
-  assert.equal(result.teams[0].roster[0].points, 65)
+  assert.equal(result.teams[0].points, 66)
+  assert.equal(result.teams[0].roster[0].points, 66)
 })
 
 test('sold and mystery ball catches ignore selected bonus days', () => {

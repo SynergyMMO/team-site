@@ -1421,7 +1421,7 @@
       "swarmPoints": "+5 点"
     },
     "traitBonuses": "特质加成",
-    "typeMatchDescription": "类型将被随机选择，每一个与这些类型匹配的闪亮都值得+1积分",
+    "typeMatchDescription": "类型将被随机选择，每一个与这些类型匹配的闪亮都值得+2积分",
     "unavailable": "不可用",
     "waitingToRetry": "正在等待重试加载展示结果...",
     "wipWarning": "此页面尚未完成，可能会在活动开始前更改"

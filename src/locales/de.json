@@ -1421,7 +1421,7 @@
       "swarmPoints": "+5 Punkte"
     },
     "traitBonuses": "Eigenschaftsboni",
-    "typeMatchDescription": "Die Typen werden nach dem Zufallsprinzip ausgewählt. Jeder Shiny, der zu diesen Typen passt, ist +1 Punkte wert",
+    "typeMatchDescription": "Die Typen werden nach dem Zufallsprinzip ausgewählt. Jeder Shiny, der zu diesen Typen passt, ist +2 Punkte wert",
     "unavailable": "Nicht verfügbar",
     "waitingToRetry": "Warten auf einen erneuten Versuch, die Präsentationsergebnisse zu laden …",
     "wipWarning": "Diese Seite ist in Bearbeitung und kann vor Beginn der Veranstaltung geändert werden"

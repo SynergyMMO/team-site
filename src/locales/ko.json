@@ -1414,7 +1414,7 @@
       "swarmPoints": "+5점"
     },
     "traitBonuses": "특성 보너스",
-    "typeMatchDescription": "유형은 무작위로 선택되며, 이러한 유형과 일치하는 모든 빛나는 항목은 +1 포인트의 가치가 있습니다.",
+    "typeMatchDescription": "유형은 무작위로 선택되며, 이러한 유형과 일치하는 모든 빛나는 항목은 +2 포인트의 가치가 있습니다.",
     "unavailable": "없는",
     "waitingToRetry": "Showcase 결과를 다시 로드하는 중입니다...",
     "wipWarning": "이 페이지는 WIP이며 이벤트가 시작되기 전에 변경될 수 있습니다."

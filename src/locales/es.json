@@ -1083,7 +1083,7 @@
       "swarmPoints": "+5 puntos"
     },
     "traitBonuses": "Bonificaciones de características",
-    "typeMatchDescription": "Los tipos se seleccionarán aleatoriamente, cada variocolor que coincida con estos tipos vale +1 punto",
+    "typeMatchDescription": "Los tipos se seleccionarán aleatoriamente, cada variocolor que coincida con estos tipos vale +2 puntos",
     "unavailable": "No disponible",
     "waitingToRetry": "Esperando para reintentar cargar los resultados de la vitrina...",
     "wipWarning": "Esta página está en desarrollo y puede ser alterada antes del inicio del evento"
