@@ -1,6 +1,16 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { getBonusDayTimers, getCurrentBonusDays } from './bonusDays.js'
+import { getBonusDayTimers, getCurrentBonusDays, getTypeMatchTuesdayWeek } from './bonusDays.js'
+
+test('displays the current Tuesday types until the bonus window ends', () => {
+  const weeks = [
+    { date: '2026-12-29', types: ['Dark', 'Ice'] },
+    { date: '2027-01-05', types: [] },
+  ]
+  assert.equal(getTypeMatchTuesdayWeek(weeks, new Date('2026-12-28T18:00:00Z')), weeks[0])
+  assert.equal(getTypeMatchTuesdayWeek(weeks, new Date('2026-12-30T05:59:59Z')), weeks[0])
+  assert.equal(getTypeMatchTuesdayWeek(weeks, new Date('2026-12-30T06:00:00Z')), weeks[1])
+})
 
 test('bonus days start at UTC+6 midnight and end at UTC-6 midnight', () => {
   assert.deepEqual(getCurrentBonusDays(new Date('2026-07-02T17:59:59Z')), [])

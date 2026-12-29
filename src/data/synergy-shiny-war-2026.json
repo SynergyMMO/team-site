@@ -121,7 +121,16 @@
   ],
   "exampleHits": [
   ],
-  "typeMatchTuesdayTypes": ["Dark", "Ice"],
+  "typeMatchTuesdayWeeks": [
+    {
+      "date": "2026-12-29",
+      "types": ["Dark", "Ice"]
+    },
+    {
+      "date": "2027-01-05",
+      "types": []
+    }
+  ],
   "pokedexEntryBonus": [
     "Mime Jr",
     "Mr Mime",

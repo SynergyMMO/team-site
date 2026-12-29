@@ -5,7 +5,7 @@ import { useDatabase } from '../../hooks/useDatabase'
 import { useTierData } from '../../hooks/useTierData'
 import { getLocalPokemonGif, onGifError } from '../../utils/pokemon'
 import warData from '../../data/synergy-shiny-war-2026.json'
-import { getBonusDayTimers, getCurrentBonusDays } from './bonusDays'
+import { getBonusDayTimers, getCurrentBonusDays, getTypeMatchTuesdayWeek } from './bonusDays'
 import { buildMvpRanking, buildTeamRoster, buildWarResults } from './warResults'
 import OpeningCutscene from './OpeningCutscene'
 import styles from './SynergyShinyWar2026.module.css'
@@ -132,13 +132,14 @@ export default function SynergyShinyWar2026() {
   const { tierPoints, tierLookup } = useTierData()
   const [hitView, setHitView] = useState('teams')
   const results = useMemo(
-    () => data ? buildWarResults(data, warData.teams, tierPoints, tierLookup, warData.exampleHits, warData.pokedexEntryBonus) : null,
+    () => data ? buildWarResults(data, warData.teams, tierPoints, tierLookup, warData.exampleHits, warData.pokedexEntryBonus, warData.typeMatchTuesdayWeeks) : null,
     [data, tierPoints, tierLookup]
   )
   const mvps = useMemo(() => buildMvpRanking(results?.hits || []), [results])
   const teams = results?.teams || warData.teams.map(team => ({ ...team, roster: buildTeamRoster(team) }))
   const leadingScore = results ? Math.max(0, ...teams.map(team => team.points)) : 0
-  const tuesdayTypes = warData.typeMatchTuesdayTypes.filter(Boolean).map(type =>
+  const tuesdayWeek = getTypeMatchTuesdayWeek(warData.typeMatchTuesdayWeeks)
+  const tuesdayTypes = (tuesdayWeek?.types || []).filter(Boolean).map(type =>
     t(`types.${type.toLowerCase()}`, type.charAt(0).toUpperCase() + type.slice(1).toLowerCase())
   ).join(', ')
 

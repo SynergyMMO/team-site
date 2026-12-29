@@ -287,6 +287,48 @@ test('adds only selected bonus days and shows all sources in team and roster tot
   assert.equal(result.teams[0].roster[0].points, 66)
 })
 
+test('scores each matching Type Match Tuesday type using the hit week', () => {
+  const result = buildWarResults({
+    Captain: { shinies: {
+      weekOne: {
+        Pokemon: 'Sneasel',
+        date_caught: '2026-12-28',
+        '2026 War Type Match Tuesday': 'Yes',
+      },
+      weekTwo: {
+        Pokemon: 'Sneasel',
+        date_caught: '2027-01-05T12:00:00Z',
+        '2026 War Type Match Tuesday': 'Yes',
+      },
+      lateWeekOne: {
+        Pokemon: 'Sneasel',
+        date_caught: '2026-12-30',
+        '2026 War Type Match Tuesday': 'Yes',
+      },
+      unselected: {
+        Pokemon: 'Sneasel',
+        date_caught: '2026-12-28',
+        '2026 War Type Match Tuesday': 'No',
+      },
+    } },
+  }, teams, { ...tierPoints, 'Tier 4': 15 }, { ...tierLookup, sneasel: 'Tier 4' }, [], [], [
+    { date: '2026-12-29', types: ['Dark', 'Ice'] },
+    { date: '2027-01-05', types: ['Dark', 'Water'] },
+  ])
+
+  assert.deepEqual(result.hits.map(hit => hit.points), [19, 19, 17, 15])
+  assert.deepEqual(
+    result.hits.map(hit => hit.breakdown.filter(({ source }) => source === 'typeMatchTuesdays')),
+    [
+      [{ source: 'typeMatchTuesdays', points: 4 }],
+      [{ source: 'typeMatchTuesdays', points: 4 }],
+      [{ source: 'typeMatchTuesdays', points: 2 }],
+      [],
+    ]
+  )
+  assert.equal(result.teams[0].points, 70)
+})
+
 test('sold and mystery ball catches ignore selected bonus days', () => {
   const result = buildWarResults({
     Captain: { shinies: {

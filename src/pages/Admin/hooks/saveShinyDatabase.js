@@ -19,7 +19,8 @@ export async function saveShinyDatabase(payload) {
       tierPoints,
       tierLookup,
       warData.exampleHits,
-      warData.pokedexEntryBonus
+      warData.pokedexEntryBonus,
+      warData.typeMatchTuesdayWeeks
     ),
   }
   const response = await fetch(API.updateDatabase, {

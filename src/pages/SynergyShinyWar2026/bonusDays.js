@@ -9,6 +9,12 @@ export const WAR_BONUS_DAYS = [
 
 const bonusDays = Object.fromEntries(WAR_BONUS_DAYS.map(({ weekday, key }) => [weekday, key]))
 
+export function getTypeMatchTuesdayWeek(weeks, now = new Date()) {
+  const time = now.getTime()
+  return weeks.find(({ date }) => time < Date.parse(`${date}T00:00:00Z`) + DAY_MS + OFFSET_MS)
+    || weeks[weeks.length - 1]
+}
+
 export function getCurrentBonusDays(now = new Date()) {
   const firstDay = Math.floor((now.getTime() - OFFSET_MS) / DAY_MS)
   const lastDay = Math.floor((now.getTime() + OFFSET_MS) / DAY_MS)
