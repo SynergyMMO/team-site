@@ -365,5 +365,14 @@
       "changefreq": "monthly",
       "priority": "0.6"
     }
+  },
+  "/cosmetic-viewer": {
+    "title": "Cosmetic Viewer - PokeMMO Character Outfits | Team Synergy",
+    "description": "Browse PokeMMO cosmetics and preview character outfits in different views.",
+    "image": "https://synergymmo.com/images/openGraph.jpg",
+    "sitemap": {
+      "changefreq": "monthly",
+      "priority": "0.6"
+    }
   }
 }

@@ -22,6 +22,7 @@
     "dev": "vite",
     "build": "node src/utils/sitemap-builder.js && vite build && node scripts/prerender.mjs",
     "build:admin-worker": "esbuild cloudflare/admin-worker.js --bundle --format=esm --platform=browser --outfile=dist/admin-worker.js",
+    "update:cosmetic-data": "node scripts/updateCosmeticData.mjs",
     "preview": "vite preview",
     "sitemap": "node src/utils/sitemap-builder.js",
     "MergeData": "node scripts/mergeShinyData.js",

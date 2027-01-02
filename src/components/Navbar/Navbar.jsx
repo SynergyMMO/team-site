@@ -44,6 +44,7 @@ const NAV_ITEMS = [
       { to: '/particle-viewer/', labelKey: 'navigation.particleViewer' },
       { to: '/ball-animation-viewer/', labelKey: 'navigation.ballAnimations' },
       { to: '/costume-viewer/', labelKey: 'navigation.costumeViewer' },
+      { to: '/cosmetic-viewer/', labelKey: 'navigation.cosmeticViewer' },
     ]
   },
   { to: '/themes/', labelKey: 'navigation.themes' },

@@ -1,0 +1,194 @@
+[
+ {
+  "name": "White",
+  "hex": "#fbfbfb"
+ },
+ {
+  "name": "Light Grey",
+  "hex": "#e0e0e1"
+ },
+ {
+  "name": "Silver",
+  "hex": "#c1d3cc"
+ },
+ {
+  "name": "Grey",
+  "hex": "#bbbbbe"
+ },
+ {
+  "name": "Slate",
+  "hex": "#9c9ca4"
+ },
+ {
+  "name": "Charcoal",
+  "hex": "#5f5f66"
+ },
+ {
+  "name": "Sky Blue",
+  "hex": "#8abdfa"
+ },
+ {
+  "name": "Blue",
+  "hex": "#7facd4"
+ },
+ {
+  "name": "Periwinkle",
+  "hex": "#768dd5"
+ },
+ {
+  "name": "Cyan",
+  "hex": "#91dbe7"
+ },
+ {
+  "name": "Aqua",
+  "hex": "#76d3d9"
+ },
+ {
+  "name": "Steel Teal",
+  "hex": "#71c4bf"
+ },
+ {
+  "name": "Mint",
+  "hex": "#87edb6"
+ },
+ {
+  "name": "Teal",
+  "hex": "#74d59c"
+ },
+ {
+  "name": "Sea Green",
+  "hex": "#5eba95"
+ },
+ {
+  "name": "Light Green",
+  "hex": "#9cf28b"
+ },
+ {
+  "name": "Green",
+  "hex": "#89dd72"
+ },
+ {
+  "name": "Deep Green",
+  "hex": "#58c166"
+ },
+ {
+  "name": "Lime",
+  "hex": "#bbe180"
+ },
+ {
+  "name": "Grass",
+  "hex": "#a0d270"
+ },
+ {
+  "name": "Olive Green",
+  "hex": "#84b05b"
+ },
+ {
+  "name": "Khaki",
+  "hex": "#cfcd79"
+ },
+ {
+  "name": "Chartreuse",
+  "hex": "#bbd860"
+ },
+ {
+  "name": "Olive",
+  "hex": "#becc50"
+ },
+ {
+  "name": "Yellow",
+  "hex": "#fad575"
+ },
+ {
+  "name": "Gold",
+  "hex": "#facf59"
+ },
+ {
+  "name": "Amber",
+  "hex": "#faba5f"
+ },
+ {
+  "name": "Orange",
+  "hex": "#f7a15f"
+ },
+ {
+  "name": "Tangerine",
+  "hex": "#fa9949"
+ },
+ {
+  "name": "Red Orange",
+  "hex": "#f17a4f"
+ },
+ {
+  "name": "Tan",
+  "hex": "#dabc82"
+ },
+ {
+  "name": "Bronze",
+  "hex": "#bb9153"
+ },
+ {
+  "name": "Brown",
+  "hex": "#a86743"
+ },
+ {
+  "name": "Salmon",
+  "hex": "#fa7b5f"
+ },
+ {
+  "name": "Coral",
+  "hex": "#fa624e"
+ },
+ {
+  "name": "Red",
+  "hex": "#fa5556"
+ },
+ {
+  "name": "Light Pink",
+  "hex": "#faa0ac"
+ },
+ {
+  "name": "Pink",
+  "hex": "#f691a0"
+ },
+ {
+  "name": "Rose",
+  "hex": "#f67998"
+ },
+ {
+  "name": "Blush",
+  "hex": "#faa3c6"
+ },
+ {
+  "name": "Hot Pink",
+  "hex": "#f88db7"
+ },
+ {
+  "name": "Magenta",
+  "hex": "#e788bc"
+ },
+ {
+  "name": "Orchid",
+  "hex": "#eba7f5"
+ },
+ {
+  "name": "Purple",
+  "hex": "#bc88e3"
+ },
+ {
+  "name": "Deep Purple",
+  "hex": "#bf76c9"
+ },
+ {
+  "name": "Lavender",
+  "hex": "#c5abf0"
+ },
+ {
+  "name": "Periwinkle Violet",
+  "hex": "#b29ce1"
+ },
+ {
+  "name": "Violet",
+  "hex": "#a08ae1"
+ }
+]

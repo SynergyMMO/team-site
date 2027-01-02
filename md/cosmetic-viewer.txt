@@ -1,0 +1,45 @@
+PokeMMO Cosmetic Viewer
+=======================
+
+A static app with no backend, database or third-party API calls. It lives in
+src/pages/CosmeticViewer/cosmetic-viewer-app/ and the site's /cosmetic-viewer page shows it
+in an iframe.
+
+Files (in src/pages/CosmeticViewer/cosmetic-viewer-app/)
+  index.html, app.js      the wardrobe (six views, randomizer, dye palette, "New items" list)
+  review.html, review.js  QA gallery: every item of a slot in all six views, with animated previews
+  catalog.json            item database + which sprite cells compose each view
+  fixes.json, fixes.js    hand-checked corrections applied on top of catalog.json
+  extra-sprites/*.png    original sprite layers missing from the exported sheets
+  dyes.json               the 8x6 in-game dye palette (edit hex values here if they need tuning)
+  sheets/*.png            one sprite sheet per cosmetic (~2.5 MB total), extracted from the
+                          PokeMMO client's addons.pak with permission
+
+Source data
+  scripts/cosmetic-viewer/addons.pak is the raw client file. The site does not use it, so it
+  is kept outside the app folder and ignored by git; keep your own backup.
+
+Deploy
+  Nothing extra: the cosmeticViewerApp plugin in vite.config.js serves the folder at
+  /cosmetic-viewer-app/ in dev and copies it into dist/ on build.
+
+Updating after a PokeMMO patch
+  Re-run the exporter from the tools repo (poc/export_web.py) against the new client files,
+  then replace catalog.json and sheets/ in the app folder.  Newly added items get the "New" tag automatically
+  after bumping NEW_FROM in export_web.py.  fixes.json is not overwritten by an export;
+  run `node --test scripts/cosmeticViewerFrames.test.mjs` to check it still matches the data.
+
+Fixing a broken animation
+  Add an entry to the app folder's fixes.json: item key (from catalog.json), then
+  view, then one list of sheet cells per animation step. Use {"c": cell, "x": dx, "y": dy}
+  to move a sprite. No scripts or image editing needed. Check the result in the viewer.
+  An optional name field corrects the displayed name.
+  An extraSheet entry can append cells from extra-sprites/ when an exported sheet
+  is missing a source layer; set b:true on layers drawn behind the character.
+
+Notes
+  * Search filters the equipment lists. Choose a suggestion with the mouse or arrow keys,
+    then press Apply or Enter to equip it; otherwise the first match is applied.
+  * Items tagged "(NPC only)" have no summary-screen sprites in the game data; Male/Female
+    views show a caption for them.
+  * Items tagged "(base)" are hairstyles/eyes/faces selectable in character creation, not items.

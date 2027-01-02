@@ -49,6 +49,9 @@ nul
 
 eng.traineddata
 
+# Raw PokeMMO client data, used only as exporter input
+scripts/cosmetic-viewer/addons.pak
+
 src/data/pokemmo_data/pokemon-data-save.json
 
 merged_shiny_data.json

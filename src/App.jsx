@@ -49,6 +49,7 @@ const SpriteRecolour = lazy(() => import('./pages/SpriteRecolour/SpriteRecolour'
 const ParticleViewer = lazy(() => import('./pages/ParticleViewer/ParticleViewer'));
 const BallAnimationViewer = lazy(() => import('./pages/BallAnimationViewer/BallAnimationViewer'));
 const CostumeViewer = lazy(() => import('./pages/CostumeViewer/CostumeViewer'));
+const CosmeticViewer = lazy(() => import('./pages/CosmeticViewer/CosmeticViewer'));
 const NotFound = lazy(() => import('./pages/NotFound/NotFound'))
 
 export default function App() {
@@ -156,6 +157,7 @@ export default function App() {
             <Route path="/particle-viewer" element={<ParticleViewer />} />
             <Route path="/ball-animation-viewer" element={<BallAnimationViewer />} />
             <Route path="/costume-viewer" element={<CostumeViewer />} />
+            <Route path="/cosmetic-viewer" element={<CosmeticViewer />} />
             <Route path="/admin" element={<AdminLogin />} />
             <Route path="/admin/panel" element={<AdminPanel />} />
             <Route path="*" element={<NotFound />} />
