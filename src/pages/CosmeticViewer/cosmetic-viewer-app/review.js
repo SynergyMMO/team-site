@@ -110,10 +110,7 @@
     document.getElementById("count").textContent = `${list.length} items`;
     for (const it of list) {
       const el = document.createElement("div"); el.className = "item"; el.dataset.key = it.key;
-      const src = Object.values(it.source || {});
-      const nO = src.filter(s => s === "oracle").length, nR = src.filter(s => s === "rule").length, nH = src.length - nO - nR;
-      const calTag = ` · <b style="color:${nH ? '#ffb366' : '#7fe3a0'}">oracle ${nO} · rule ${nR} · guessed ${nH}</b>`;
-      el.innerHTML = `<h3>${it.name} <small>#${it.game_ids.join(",") || "base"} · L${it.layers}${it.anim ? " · anim" : ""}${calTag}</small></h3>
+      el.innerHTML = `<h3>${it.name}</h3>
         <div class="views">${VIEWS.map(v => `<div><canvas data-view="${v}"></canvas>${VIEW_LABEL[v]}</div>`).join("")}</div>`;
       grid.appendChild(el); observer.observe(el);
     }

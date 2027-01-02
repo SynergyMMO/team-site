@@ -182,7 +182,7 @@
       name.textContent = it.name;
       const meta = document.createElement("span");
       meta.className = "suggestion-meta";
-      meta.textContent = cat.slots[it.slot] + (it.game_ids.length ? ` · ${it.game_ids.join(", ")}` : " · base");
+      meta.textContent = cat.slots[it.slot];
       option.append(name, meta);
       option.onpointerdown = e => { if (e.pointerType === "mouse") e.preventDefault(); };
       option.onclick = () => selectSuggestion(it);
@@ -240,9 +240,9 @@
       c.dyeBox.hidden = !it.colorable;
       c.dyeBox.querySelector(".cur").style.background = "";
       c.dyeBox.querySelectorAll(".swatches button").forEach(b => b.classList.toggle("sel", !b.dataset.hex));
-      c.info.textContent = `Item ID ${it.game_ids.join(", ") || "-"} · addon ${it.slot}/${it.addon_id}` +
-        (it.anim ? ` · animated ${it.anim.seq.length} steps @ ${it.anim.ms}ms` : "") +
-        (it.colorable ? " · dyeable" : "");
+      c.info.textContent =
+        (it.anim ? `Animated ${it.anim.seq.length} steps @ ${it.anim.ms}ms` : "") +
+        (it.colorable ? `${it.anim ? " · " : ""}Dyeable` : "");
     }
     c.sel.value = key || "";
     document.getElementById("equipped").textContent =
