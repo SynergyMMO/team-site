@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmetic Viewer</title>
+<style>
+  :root { color-scheme:dark; --bg:#0b1020; --panel:#111a2d; --card:#172238; --line:#2b3d5d; --text:#e8efff; --muted:#a0b0ca; --accent:#82aaff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; color:var(--text);
+         background:var(--bg); min-height:100vh; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 24px 16px; }
+  header h1 { margin:0; font-size:32px; letter-spacing:-.03em; }
+  header p { margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.5; }
+  header > div:last-child { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+  button, select, input { font:inherit; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:38px; background:#192740; color:var(--text); border:1px solid #3c5378; border-radius:7px; padding:9px 14px; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s, border-color .15s, box-shadow .15s; }
+  .btn:hover:not(:disabled) { background:#243754; border-color:var(--accent); box-shadow:0 0 16px #588dff30; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline:2px solid #93c5fd; outline-offset:2px; }
+  select, .search input { background:#0d1729; color:var(--text); border:1px solid #3a4d6c; border-radius:6px; }
+  select { cursor:pointer; }
+  select option { background:#111c30; color:var(--text); }
+  input[type=checkbox] { accent-color:#75a7ff; }
+  main { display:grid; grid-template-columns:minmax(0, 430px) minmax(0, 1fr); align-items:start; gap:16px; padding:0 16px 24px; }
+  .panel { min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; box-shadow:0 12px 30px #03081750, inset 0 1px #ffffff08; }
+  .eyebrow { font-size:10px; font-weight:700; letter-spacing:.14em; color:#84b6f5; text-transform:uppercase; }
+  .panel h2 { margin:4px 0 14px; font-size:18px; display:flex; gap:8px; justify-content:space-between; align-items:baseline; }
+  .panel h2 small { font-size:11px; color:var(--muted); font-weight:400; }
+  .views { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .view { min-width:0; }
+  .view label { display:block; color:#c6d6ee; font-size:12px; margin-bottom:5px; }
+  .view .box { background:#0b1424; border:1px solid #263a57; border-radius:8px; min-height:190px; padding:6px; display:flex; align-items:flex-end; justify-content:center; }
+  canvas { image-rendering:pixelated; image-rendering:crisp-edges; max-width:100%; }
+  .slots { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+  .card { min-width:0; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; transition:border-color .15s, background .15s; }
+  .card:focus-within { background:#1b2a43; border-color:#668dca; }
+  .card h3 { margin:0 0 8px; color:#dce8fa; font-size:13px; }
+  .card select, .card input[type=text] { width:100%; min-width:0; padding:8px; font-size:13px; }
+  .card .row { display:flex; gap:8px; align-items:center; margin-top:6px; font-size:11px; color:var(--muted); flex-wrap:wrap; }
+  .card .row select { width:auto; }
+  .pick { display:flex; gap:8px; align-items:center; }
+  .pick select.item { flex:1; min-width:0; }
+  .dye { position:relative; }
+  .dye .cur { width:34px; height:34px; border:1px solid #6582a8; border-radius:6px; background:repeating-linear-gradient(45deg,#263a57 0 4px,#405674 4px 8px); cursor:pointer; padding:0; }
+  .dye .pop { display:none; position:absolute; right:0; top:38px; z-index:5; background:#111c30; border:1px solid #526c92; border-radius:8px; padding:8px; box-shadow:0 8px 24px #000a; }
+  .dye.open .pop { display:block; }
+  .swatches { display:grid; grid-template-columns:repeat(8, 22px); gap:3px; }
+  .swatches button { width:22px; height:22px; border:1px solid #ffffff50; border-radius:3px; padding:0; cursor:pointer; }
+  .swatches button.sel { outline:2px solid #e8efff; outline-offset:1px; }
+  .swatches button.none { background:repeating-linear-gradient(45deg,#263a57 0 4px,#405674 4px 8px); }
+  select.btn { padding:8px 10px; }
+  .base { display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center; margin-bottom:14px; font-size:12px; color:var(--muted); }
+  .base select { padding:5px 6px; }
+  .search { position:relative; margin-bottom:14px; }
+  .search-controls { display:flex; gap:8px; }
+  .search input { flex:1; min-width:0; padding:10px; font-size:13px; }
+  .search input::placeholder { color:#91a1bb; }
+  .suggestions { position:absolute; z-index:10; top:calc(38px + 6px); left:0; right:0; max-height:260px; overflow-y:auto; margin:0; padding:5px; list-style:none; background:#101c30; border:1px solid #526c92; border-radius:8px; box-shadow:0 12px 28px #000b; }
+  .suggestions[hidden] { display:none; }
+  .suggestions li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 10px; border-radius:5px; color:var(--text); font-size:13px; cursor:pointer; }
+  .suggestions li:hover, .suggestions li[aria-selected="true"] { background:#263c5e; }
+  .suggestions .suggestion-meta { flex-shrink:0; color:#a0b7d6; font-size:11px; }
+  .search-status { margin:6px 0 0; color:var(--muted); font-size:12px; }
+  .search-status:empty { display:none; }
+  @media (max-width: 900px) {
+    header { align-items:flex-start; flex-direction:column; gap:12px; padding:16px; }
+    header > div:last-child { justify-content:flex-start; }
+    main { grid-template-columns:minmax(0, 1fr); padding:8px 12px 20px; }
+  }
+  @media (max-width: 560px) {
+    header h1 { font-size:26px; }
+    .slots { grid-template-columns:minmax(0, 1fr); }
+    .view .box { min-height:150px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Cosmetic Viewer</h1>
+  </div>
+  <div>
+    <select class="btn" id="newItems" title="New items"><option value="">New items…</option></select>
+    <a class="btn" href="review.html">Review gallery</a>
+    <button class="btn" id="randomize">Randomize outfit</button>
+    <button class="btn" id="reset">Reset</button>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <div class="eyebrow">Character preview</div>
+    <h2>Character views <small id="equipped">0 items equipped</small></h2>
+    <div class="base">
+      <label>Skin <select id="skin"></select></label>
+      <label><input type="checkbox" id="animate" checked> Animate</label>
+      <label><input type="checkbox" id="handInBattle"> Hand items in battle</label>
+
+    </div>
+    <div class="views" id="views"></div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">Outfit builder</div>
+    <h2>Equipment <small id="count"></small></h2>
+    <form class="search" id="searchForm">
+      <div class="search-controls">
+        <input id="search" role="combobox" aria-label="Search cosmetics" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggestions" autocomplete="off" placeholder="Filter cosmetics by name or item id...">
+        <button class="btn" id="applySearch" type="submit" disabled>Apply</button>
+      </div>
+      <ul class="suggestions" id="searchSuggestions" role="listbox" aria-label="Matching cosmetics" hidden></ul>
+      <p class="search-status" id="searchStatus" role="status"></p>
+    </form>
+    <div class="slots" id="slots"></div>
+  </section>
+</main>
+<script src="fixes.js"></script>
+<script>document.write('<script src="app.js?v=' + Date.now() + '"><\/script>')</script>
+</body>
+</html>
