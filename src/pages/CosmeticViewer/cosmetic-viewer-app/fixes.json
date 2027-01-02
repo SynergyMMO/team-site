@@ -1,12 +1,12 @@
 {
   "5_68": {
     "name": "Glistening Blue Wings",
-    "extraSheet": { "sheet": "extra-sprites/5_68-battle-back.png", "cells": [[80, 80]] },
+    "extraSheet": { "sheet": "/images/cosmetics/extra-sprites/5_68-battle-back.png", "cells": [[80, 80]] },
     "battle": [[{ "c": 34, "b": true }, 0]]
   },
   "5_73": {
     "name": "Glistening Purple Wings",
-    "extraSheet": { "sheet": "extra-sprites/5_73-battle-back.png", "cells": [[80, 80]] },
+    "extraSheet": { "sheet": "/images/cosmetics/extra-sprites/5_73-battle-back.png", "cells": [[80, 80]] },
     "battle": [[{ "c": 34, "b": true }, 0]]
   },
   "7_2": {

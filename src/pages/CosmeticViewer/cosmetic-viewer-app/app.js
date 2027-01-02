@@ -1,4 +1,4 @@
-/* Cosmetic Viewer - composites PokeMMO cosmetic layers on canvas from catalog.json + sheets/ */
+/* Cosmetic Viewer - composites PokeMMO cosmetic layers on canvas from catalog.json + public sheet images */
 (async function () {
   const PINK = [255, 20, 147];
   const HAIR = 2, HAT = 1;
